@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ellwork, archive clothing measured by hand</title>
+<meta name="description" content="A made-up archive store: past-season pieces from twelve labels, each measured flat, graded for wear and checked by a person.">
+<meta name="theme-color" content="#f3f3f2">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#app" onclick="event.preventDefault();var m=document.getElementById('app');m.focus();m.scrollIntoView()">Skip to content</a>
+<header class="top" data-top>
+  <a class="mark" href="#/" aria-label="Ellwork, home">Ellwork</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/shop" data-nav="shop">Shop</a>
+    <a href="#/labels" data-nav="labels">Labels</a>
+    <a href="#/portraits" data-nav="portraits">Portraits</a>
+    <a href="#/sell" data-nav="sell">Sell to us</a>
+  </nav>
+  <div class="tools">
+    <a class="tool fit-link" href="#/fit" data-nav="fit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16.5 16.5 3l4.5 4.5L7.5 21z M7 12.5l2 2 M9.5 10l1.5 1.5 M12 7.5l2 2"/></svg><span>Your fit</span></a>
+    <button class="tool bag-btn" type="button" data-bag-open aria-label="Bag, 0 pieces"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6z M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bag-n" data-bag-n>0</span></button>
+    <button class="tool menu-btn" type="button" data-menu-open aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16 M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="tape" aria-hidden="true"><div class="tape-in" data-tape></div></div>
+  <div class="foot-in">
+    <div class="foot-lead">
+      <p class="foot-big">Not sure about a size? Measure a piece you own, and every page tells you the difference.</p>
+      <a class="btn light" href="#/fit">Save your measurements</a>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h2 class="foot-h">Shop</h2>
+        <a href="#/shop">All pieces</a><a href="#/labels">Labels</a><a href="#/portraits">Portraits</a><a href="#/shop?fit=1">Close to your fit</a>
+      </div>
+      <div>
+        <h2 class="foot-h">Help</h2>
+        <a href="#/fit">How to measure</a><a href="#/grades">What the grades mean</a><a href="#/sell">Sell to us</a><a href="#/orders">Your orders</a>
+      </div>
+      <p class="foot-note">Ellwork is a made-up store for a design portfolio. The labels, pieces, prices and people are invented. Photos are from Unsplash, used under its free licence. Nothing you type here leaves your browser.</p>
+    </div>
+    <div class="foot-base"><a class="foot-mark" href="#/">Ellwork</a><button class="link light" type="button" data-totop>Back to top</button></div>
+  </div>
+</footer>
+
+<dialog class="sheet bag" id="bag" aria-labelledby="bag-h">
+  <div class="sheet-head"><h2 id="bag-h">Your bag</h2><button class="x" type="button" data-close aria-label="Close bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sheet-body" data-bag-body></div>
+</dialog>
+
+<dialog class="sheet menu" id="menu" aria-label="Menu">
+  <div class="sheet-head"><span class="mark">Ellwork</span><button class="x" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav class="menu-nav" aria-label="Menu">
+    <a href="#/shop">Shop</a><a href="#/labels">Labels</a><a href="#/portraits">Portraits</a><a href="#/sell">Sell to us</a><a href="#/fit">Your fit</a><a href="#/orders">Your orders</a>
+  </nav>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

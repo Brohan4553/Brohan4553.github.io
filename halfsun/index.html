@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halfsun Records</title>
+<meta name="description" content="A made-up independent record label: twenty-seven artists, twenty-eight records, a tour with seat maps for every venue, and booking for promoters and brands.">
+<meta name="theme-color" content="#0c1823">
+<link rel="preload" href="fonts/sofia-xc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#app" onclick="event.preventDefault();var m=document.getElementById('app');m.focus();m.scrollIntoView()">Skip to content</a>
+<header class="top" data-top>
+  <a class="mark" href="#/" aria-label="Halfsun Records, home">Halfsun</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/artists" data-nav="artists">Artists</a>
+    <a href="#/releases" data-nav="releases">Releases</a>
+    <a href="#/tour" data-nav="tour">Tour</a>
+    <a href="#/venues" data-nav="venues">Venues</a>
+    <a href="#/book" data-nav="book">Book an artist</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" href="#/tickets" data-nav="tickets" aria-label="Your tickets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V4H3z M14 4v16" transform="translate(0 1)"/></svg><span class="tool-t">Your tickets</span><span class="tick-n" data-tick-n hidden></span></a>
+    <button class="tool menu-btn" type="button" data-menu-open aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16 M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-shows"><h2 class="foot-big">Next shows</h2><div class="fstubs" data-foot-shows></div><a class="btn light" href="#/tour">Every date</a></div>
+    <div class="foot-cols">
+      <div><h2 class="foot-h">Label</h2><a href="#/artists">Artists</a><a href="#/releases">Releases</a><a href="#/tour">Tour</a><a href="#/venues">Venues</a></div>
+      <div><h2 class="foot-h">Work with us</h2><a href="#/book">Book an artist</a><a href="#/tickets">Your tickets</a></div>
+      <p class="foot-note">Halfsun Records is a made-up label for a design portfolio. The artists, records, venues and dates are invented, and no real tickets are sold. The music you hear is a short sketch generated in your browser, not a recording. Photos are from Unsplash, used under its free licence.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="player" data-player hidden>
+  <img class="pl-cover" data-pl-cover alt="">
+  <div class="pl-text"><b data-pl-title></b><span data-pl-sub></span></div>
+  <div class="pl-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <button class="pl-btn" type="button" data-pl-prev aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12 M18 6l-8 6 8 6z"/></svg></button>
+  <button class="pl-btn pl-main" type="button" data-pl-toggle aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true" data-pl-icon><path d="M8 5v14 M16 5v14"/></svg></button>
+  <button class="pl-btn" type="button" data-pl-next aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12 M6 6l8 6-8 6z"/></svg></button>
+  <button class="pl-btn" type="button" data-pl-close aria-label="Stop and close player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="pl-bar" aria-hidden="true"><span data-pl-prog></span></div>
+</div>
+
+<dialog class="sheet" id="menu" aria-label="Menu">
+  <div class="sheet-head"><span class="mark">Halfsun</span><button class="x" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav class="menu-nav" aria-label="Menu"><a href="#/artists">Artists</a><a href="#/releases">Releases</a><a href="#/tour">Tour</a><a href="#/venues">Venues</a><a href="#/book">Book an artist</a><a href="#/tickets">Your tickets</a></nav>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+<script src="data.js"></script>
+<script src="venues.js"></script>
+<script src="sketch.js"></script>
+<script src="motion.js"></script>
+<script src="more.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

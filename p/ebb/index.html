@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ebb</title>
+<meta name="description" content="Ebb, a concept crypto wallet that says in plain words where your coins are going before they go. Working prototype with sample data.">
+<meta name="theme-color" content="#13070a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="w.css">
+</head>
+<body data-v="home">
+<div class="field" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="top">
+  <a class="logo" href="#home" aria-label="Ebb, home"><span class="mk" aria-hidden="true"><i></i><i></i><i></i></span>ebb</a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#home" data-tab="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18"/></svg><span>Wallet</span></a>
+    <a href="#act" data-tab="act"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Activity</span></a>
+    <a href="#swap" data-tab="swap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v14M7 4 3 8M7 4l4 4M17 20V6M17 20l-4-4M17 20l4-4"/></svg><span>Swap</span></a>
+    <a href="#send" data-tab="send"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span>Send</span></a>
+    <a href="#card" data-tab="card"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg><span>Card</span></a>
+  </nav>
+  <div class="who"><span class="note">Concept, sample data</span>
+    <button class="avb" id="avb" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><span class="av" id="av" aria-hidden="true">RH</span><span class="vh">Wallet menu</span><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="menu" id="menu" hidden></div>
+  </div>
+</header>
+<div class="wrap"><main id="app" tabindex="-1"></main></div>
+<div id="sheet" class="sheet" hidden><div class="scrim" data-close></div><div class="pane" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div></div>
+<script src="../kit.js"></script>
+<script src="wdata.js"></script>
+<script src="w.js"></script>
+<script src="w2.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+'use strict';
+/* Portfolio v2: a hero that opens on the work, five projects stacked as you scroll, an index with filters,
+   and a fuller case study (Elsewhere first). All project data comes from work.js and work2.js. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const main = $('#main'), amb = $('.amb'), live = $('#live');
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), small = matchMedia('(max-width: 899px)');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), by = id => WORK.find(w => w.id === id), N = WORK.length;
+const NW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'][N] || String(N), NWc = NW[0].toUpperCase() + NW.slice(1);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const src = n => `img/${n}.webp`, dims = n => SIZE[n] ? `width="${SIZE[n][0]}" height="${SIZE[n][1]}"` : '';
+const mob = n => /-m\d|-m-|^p-/.test(n);
+const im = (n, alt = '', x = 'loading="lazy"') => `<img src="${src(n)}" alt="${esc(alt)}" ${dims(n)} decoding="async" ${x}>`;
+const cur = (el, on, v = 'true') => on ? el.setAttribute('aria-current', v) : el.removeAttribute('aria-current');
+const SV = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC = { r: SV('<path d="m9 5 7 7-7 7"/>'), l: SV('<path d="m15 5-7 7 7 7"/>'), d: SV('<path d="m5 9 7 7 7-7"/>'), ps: SV('<path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>'), pl: SV('<path class="f" d="M8 4.5 19 12 8 19.5z"/>'), cp: SV('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>') };
+
+/* ---------- content */
+const FEAT = ['drop', 'orvane', 'elsewhere', 'verity', 'flowstate'];
+const V2CASE = ['drop', 'elsewhere', 'ellwork', 'halfsun', 'tendwell', 'habitat', 'rally'];
+const caseHref = id => V2CASE.includes(id) ? `#${id}` : `cases.html#${id}`;
+const build = w => w.path || `${w.id}/index.html`;
+const GROUPS = [['all', 'All'], ['shop', 'Shops and booking', ['drop', 'ellwork', 'orvane', 'halfsun', 'elsewhere', 'habitat']], ['tool', 'Tools and back office', ['tendwell', 'verity', 'flowstate', 'mindspace']], ['app', 'Everyday apps', ['ebb', 'rally']]];
+const SVC = [
+  ['Product design', ['Shops and marketplaces', 'Booking flows', 'Back-office tools'], 'elsewhere'],
+  ['UX', ['Finding the real problem', 'User flows', 'UX reviews'], 'verity'],
+  ['UI and design systems', ['Visual direction', 'Components and states', 'Prototypes'], 'orvane'],
+  ['Front-end builds', ['AI-assisted builds', 'Responsive web', 'Handoff to developers'], 'flowstate']
+];
+const TOOLS = ['Figma', 'FigJam', 'Claude', 'Gemini', 'ChatGPT', 'ClickUp', 'Lovable'];
+const STEPS = [['Understand', 'Find the real problem, who has it, and what limits the answer.'], ['Design and prototype', 'Map the flow, design the screens, and prototype the parts worth testing.'], ['Build and hand over', 'Build a working version, then hand over the screens, parts and states your team needs.']];
+const FAQ = [
+  ['Can I hire you for freelance work?', 'Yes. Email me with what you are building and when you need it, and I will reply with how I would approach it.'],
+  ['Do you build what you design?', 'Yes. Every project on this site has a working build made with AI-assisted development, so you can try the flows instead of looking at pictures of them.'],
+  ['Can you work with my developers?', 'Yes. I hand over the flows, the screens, the parts they are made of and the states each part can be in, and I stay involved while it is built.'],
+  ['Do you redesign existing products?', 'Yes. I start by going through the current product and noting where people get stuck, then redesign those parts first.'],
+  ['Are these real products?', 'No. They are concepts I started myself. The brands, people, prices and reviews inside them are made up, and each case study says what it is based on.'],
+  ['Do you work remotely?', 'Yes.']
+];
+
+/* the screens of each v2 case study, grouped the way the product is used */
+const GAL = {
+  elsewhere: [['Find a trip', ['ew-web', 'ew-web-when', 'ew-web-price', 'ew-web-trips', 'ew-web-trip']], ['Book', ['ew-web-dates', 'ew-web-people', 'ew-web-review']], ['My trips', ['ew-web-my', 'ew-web-change']], ['Phone', ['ew-m-home', 'ew-m-trip', 'ew-m-days', 'ew-m-people', 'ew-m-extras', 'ew-m-review', 'ew-m-sum', 'ew-m-done', 'ew-m-cancel']]]
+};
+const CAP = {
+  'ew-web': 'Home: what a trip is, said first, then Find a trip', 'ew-web-when': 'When can you go: each bar is one departure, month by month', 'ew-web-price': 'Where the money goes: one price taken apart for one person', 'ew-web-trips': 'All trips, filtered to five days or fewer, each with its next date that has room', 'ew-web-trip': 'A trip page: the place, a short summary, and the price with a date to pick', 'ew-web-dates': 'Every date with its price, places left and whether it is going ahead', 'ew-web-people': 'Three travellers: two rooms or three, each showing what it adds, with the total beside', 'ew-web-review': 'Review: pay €750 now or all of it, with the date the rest is due', 'ew-web-my': 'My trips: what is paid, what is left and by when', 'ew-web-change': 'Moving the date: each date shows what would be left to pay',
+  'ew-m-home': 'Home on a phone', 'ew-m-trip': 'A trip on a phone: length, group size and pace under the name', 'ew-m-days': 'Day by day, with the first day opened', 'ew-m-people': 'Travellers and rooms', 'ew-m-extras': 'Extras: nights, a pickup and free cancellation, each with its cost', 'ew-m-review': 'Review before paying', 'ew-m-sum': 'The summary, opened from the total bar', 'ew-m-done': 'Booked, with what was paid and when the rest is due', 'ew-m-cancel': 'Cancelling: what is kept and what comes back, before the button'
+};
+const JOURN = {
+  elsewhere: [
+    ['Finding a trip', 'Most of the work happens before anyone books: deciding whether a trip suits them, and when to go.', [
+      ['ew-m-home', 'What a trip is, said first', 'Twelve people at most, a guide who lives there, every room booked. Then one button: Find a trip.', '#/'],
+      ['ew-m-trip', 'Length, group and pace first', 'Under the name: how many days, how many people at most and how easy it is. The price and first date sit at the bottom.', '#/trip/kyoto-slow'],
+      ['ew-m-days', 'Every day, before paying', 'Where you sleep, the meals, and what is in the price, one day at a time.', '#/trip/kyoto-slow']]],
+    ['Booking for a group', 'A price per person sharing has to become a price for these people, in these rooms.', [
+      ['ew-m-people', 'Three people, two rooms', 'Rooms are a choice. Each option shows what it adds, and the total at the bottom changes with it.'],
+      ['ew-m-extras', 'Extras with their cost', 'A night before or after, a pickup and free cancellation each say what they cost before you tick them.'],
+      ['ew-m-review', 'Check, then pay a deposit', 'Everything on one page, then pay €750 now or all of it, with the date the rest is due.'],
+      ['ew-m-sum', 'The total, one tap away', 'On a phone the total sits in a bar at the bottom and opens to show what it is made of.']]],
+    ['After booking', 'Plans change. The money is shown before anything changes.', [
+      ['ew-m-done', 'Booked, with what happens next', 'The booking reference, what you paid, and the date the rest is due.'],
+      ['ew-m-cancel', 'The refund, before you cancel', 'What you paid, what is kept and what comes back, shown before you press Cancel.']]]
+  ]
+};
+
+if (window.MORE) { Object.assign(GAL, MORE.gal); Object.assign(CAP, MORE.cap); Object.assign(JOURN, MORE.journ) }
+
+/* ---------- pieces */
+const tags = w => `<ul class="tg"><li>${w.kind}</li><li>2026</li><li>Concept</li></ul>`;
+const FACT = w => [['Field', w.kind], ['Scope', w.tags.filter(t => t !== 'Build').join(', ')], ['Format', 'Phone and desktop'], ['Status', 'Concept with a working build']];
+const mock = (w, eager) => `<div class="mk" style="--c:${w.c}" aria-hidden="true"><div class="mk-bg">${im('c-' + w.id + '-d', '', eager ? 'fetchpriority="high"' : 'loading="lazy"')}</div><div class="mk-d">${im(w.strip.find(n => !mob(n)), '', eager ? '' : 'loading="lazy"')}</div><div class="mk-p">${im('p-' + w.id, '', eager ? '' : 'loading="lazy"')}</div></div>`;
+const panel = (w, i) => `<li class="slot" style="--i:${i}"><article class="pn" style="--c:${w.c}" aria-labelledby="pn-${w.id}"><div class="pn-t">${tags(w)}<h3 id="pn-${w.id}">${w.name}</h3><p class="pn-l">${w.line}</p><dl class="fx">${FACT(w).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="acts"><a class="btn pr" href="${caseHref(w.id)}">Read the case study ${IC.r}</a><a class="btn" href="${build(w)}">${w.open}</a></div></div>${mock(w, i === 0)}<i class="pn-dim" aria-hidden="true"></i></article></li>`;
+const card = w => `<li><a class="cd" href="${caseHref(w.id)}" style="--c:${w.c}">${mock(w)}<div class="cd-t">${tags(w)}<h2>${w.name}</h2><p>${w.line}</p><span class="lk">Read the case study ${IC.r}</span></div></a></li>`;
+const contact = () => `<footer class="end" id="contact-s"><div class="fog" aria-hidden="true"><canvas></canvas></div><div class="end-in wrap"><h2 tabindex="-1">Let’s work together.</h2><p class="ld">Tell me what you are building and when you need it.</p><div class="mail"><a href="mailto:${CONTACT.email}">${CONTACT.email.replace('@', '<wbr>@')}</a><button type="button" class="btn" data-copy>${IC.cp}<span>Copy address</span></button></div><p class="fine">Every project here is a concept I started myself. The brands, people, prices and reviews inside them are made up.</p><div class="fn"><nav aria-label="Projects"><ul>${WORK.map(w => `<li><a href="${caseHref(w.id)}">${w.name}</a></li>`).join('')}</ul></nav><nav aria-label="Pages"><ul><li><a href="#home">Home</a></li><li><a href="#work">Work</a></li><li><a href="#about">About</a></li></ul></nav><p>Muhammad Burhan<br>Product designer and builder</p></div></div></footer>`;
+
+/* ---------- pages */
+const V = {};
+V.home = () => `<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-t wrap">
+    <p class="st"><i></i>Open to freelance and full-time work</p>
+    <h1 id="hero-h" tabindex="-1"><span class="ln"><span>Product designer</span></span> <span class="ln"><span>and builder.</span></span></h1>
+    <div class="hero-b"><p class="lead">I design web and mobile products from the first question to a working build, and use AI-assisted development to build what I design.</p><div class="acts"><a class="btn pr" href="#work-s">See selected work</a><a class="btn" href="#contact">Email me</a></div></div>
+  </div>
+  <div class="rail-w"><ul class="rail" tabindex="0" aria-label="All ${NW} projects. Scroll sideways or use the arrows.">${WORK.map((w, i) => `<li style="--i:${i}"><a class="rc" href="${caseHref(w.id)}" style="--c:${w.c}">${mock(w, i < 3)}<span class="rc-t"><b>${w.name}</b><span>${w.kind}</span></span></a></li>`).join('')}</ul>
+  <div class="rail-c wrap"><div class="rail-p" aria-hidden="true"><i></i></div><button type="button" class="ib" data-rail="-1" aria-label="Earlier projects" disabled>${IC.l}</button><button type="button" class="ib" data-rail="1" aria-label="More projects">${IC.r}</button></div></div>
+</section>
+<section class="sel" id="work-s" aria-labelledby="sel-h"><div class="sh wrap"><h2 id="sel-h">Selected work</h2><p class="ld">Five of ${NW} projects. Each has a case study and a build you can open.</p></div>
+  <ol class="stk wrap">${FEAT.map((id, i) => panel(by(id), i)).join('')}</ol>
+  <div class="wrap more"><a class="btn" href="#work">All ${NW} projects ${IC.r}</a></div></section>
+<section class="abt wrap" id="about-s" aria-label="About"><p class="big">I design web and mobile products <span class="chp">end to end</span>, from the first question to a <span class="chp">working build</span>. I use <span class="chp">AI-assisted development</span> to build what I design, so every project here is something you can open and try.</p></section>
+<section class="do wrap" aria-labelledby="do-h"><h2 id="do-h">What I do</h2><p class="ld">Product design and front-end builds for teams that need a flow designed and working, from apps and dashboards to websites.</p>
+  <ul class="svc">${SVC.map(([n, l, id]) => `<li><h3>${n}</h3><ul class="sl">${l.map(x => `<li>${x}</li>`).join('')}</ul><a class="ev" href="${caseHref(id)}">Seen in ${by(id).name} ${IC.r}</a></li>`).join('')}</ul></section>
+<section class="tl wrap" aria-labelledby="tl-h"><h2 id="tl-h">Tools I use</h2><ul class="chips">${TOOLS.map(t => `<li>${t}</li>`).join('')}</ul></section>
+<section class="hw wrap" aria-labelledby="hw-h"><h2 id="hw-h">How I work</h2><ol class="steps">${STEPS.map(([t, x], i) => `<li><span class="n">${i + 1}</span><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol></section>
+<section class="fq wrap" aria-labelledby="fq-h"><h2 id="fq-h">Questions</h2><div class="qa">${FAQ.map(([q, a]) => `<details><summary>${q}${IC.d}</summary><p>${a}</p></details>`).join('')}</div></section>
+${contact()}`;
+
+let WF = 'all';
+V.work = () => { const g = GROUPS.find(x => x[0] === WF), list = g[2] ? WORK.filter(w => g[2].includes(w.id)) : WORK;
+  return `<div class="pg wrap"><a class="bk" href="#home">${IC.l} Home</a><h1 tabindex="-1">Work</h1><p class="ld">${NWc} projects I started myself. Each has a case study and a working build.</p>
+  <div class="chips flt" role="group" aria-label="Show projects">${GROUPS.map(([k, n, ids]) => `<button type="button" data-wf="${k}" aria-pressed="${k === WF}">${n} <span>${ids ? ids.length : N}</span></button>`).join('')}</div>
+  <p class="cnt" role="status">${list.length} projects</p><ul class="grid">${list.map(card).join('')}</ul></div>${contact()}`; };
+
+V.study = w => { const c = CASE[w.id], J = JOURN[w.id] || [], nx = WORK[(WORK.indexOf(w) + 1) % N];
+  const S = [['s-overview', 'Overview'], ['s-problem', 'The problem'], ['s-who', 'Who it is for'], ['s-flow', 'The user flow'], ['s-ia', 'How it is organised'], ['s-solution', 'The solution'], ...J.map((j, i) => [`s-j${i}`, j[0]]), ['s-decisions', 'Decisions'], ['s-system', 'Design system'], ['s-structure', 'Structure first'], ['s-outcome', 'Outcome'], ['s-next', 'What I would test next']];
+  const sec = (id, t, body, x = '') => `<section class="cs-s ${x}" id="${id}" aria-labelledby="${id}-h"><h2 id="${id}-h">${t}</h2>${body}</section>`;
+  return `<article class="cs" style="--c:${w.c};--ac:${c.tx || '#fff'}">
+  <header class="cs-h wrap"><a class="bk" href="#work">${IC.l} All work</a>${tags(w)}<h1 tabindex="-1">${w.name}</h1><p class="lead">${w.line}</p><div class="acts"><a class="btn pr" href="${build(w)}">${w.open}</a><a class="btn" href="#s-j0" data-to="s-j0">See the journeys</a></div></header>
+  ${gallery(w)}
+  <div class="wrap"><dl class="fx2">${[['Role', c.facts[0][1]], ['Timeline', '2026'], ['Field', w.kind], ['Audience', `<ul class="mini">${c.users.map(u => `<li>${u[0]}</li>`).join('')}</ul>`], ['Scope', w.tags.join(', ')], ['Status', 'Concept with a working build']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
+  <div class="cs-b wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><ol>${S.map(([id, t]) => `<li><a href="#${id}" data-to="${id}">${t}</a></li>`).join('')}</ol></nav><div class="cs-m">
+  ${sec('s-overview', 'Overview', `<p class="say">${w.hook}</p>`)}
+  ${sec('s-problem', 'The problem', `<p>${w.problem}</p>${w.src && w.src[0] ? `<p class="aux">${w.src[0]} <a href="${w.src[2]}" target="_blank" rel="noopener">${w.src[1]}</a></p>` : ''}<ul class="pains">${c.pains.map(([t, x]) => `<li><h3>${t}</h3><p>${x}</p></li>`).join('')}</ul>`)}
+  ${sec('s-who', 'Who it is for', `<p>${w.who}</p><div class="ppl">${c.users.map(([n, d, needs]) => `<div class="pp"><h3>${n}</h3><p>${d}</p><ul>${needs.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div><p class="aux">These are concept assumptions to test, not findings from interviews.</p>`)}
+  ${sec('s-flow', 'The user flow', flow(c))}
+  ${sec('s-ia', 'How it is organised', `<div class="tree"><b class="root">${c.ia[0]}</b><ul>${c.ia[1].map(([n, k]) => `<li><b>${n}</b><ul>${k.map(x => `<li>${x}</li>`).join('')}</ul></li>`).join('')}</ul></div>${c.iaPic ? `<figure class="iap">${im(c.iaPic[0], c.iaPic[1])}<figcaption>${c.iaPic[1]}</figcaption></figure>` : ''}`)}
+  ${sec('s-solution', 'The solution', `<p>${w.name} rests on ${w.dec.length} decisions, each shown below with what it costs:</p><ol class="dl">${w.dec.map(d => `<li>${d[0]}</li>`).join('')}</ol>`)}
+  ${J.map(([t, x, items], i) => sec(`s-j${i}`, t, `<p>${x}</p><div class="jn" data-jn><div class="jn-ph" aria-hidden="true"><div class="phn">${items.map((it, k) => `<img class="${k ? '' : 'on'}" src="${src(it[0])}" alt="" ${dims(it[0])} loading="lazy" decoding="async">`).join('')}</div></div><ol class="jn-l">${items.map(([n, h, d, hash], k) => `<li class="${k ? '' : 'on'}" data-k="${k}"><span class="n">${k + 1}</span><div><h3>${h}</h3><p>${d}</p>${hash ? `<a class="lk" href="${build(w)}${hash}">Open this screen in the build ${IC.r}</a>` : ''}<span class="jn-im">${im(n, `${w.name} on a phone: ${h}`)}</span></div></li>`).join('')}</ol></div>`, 'cs-j')).join('')}
+  ${sec('s-decisions', 'Decisions, and what they cost', w.dec.map(([h, t, no, i, alt, cost]) => `<div class="dc"><div class="dc-im ${mob(i) ? 'm' : ''}">${im(i, alt)}</div><div><h3>${h}</h3><p>${t}</p>${no ? `<p class="aux"><b>Not chosen</b> ${no}</p>` : ''}${cost ? `<p class="aux"><b>What it costs</b> ${cost}</p>` : ''}</div></div>`).join(''))}
+  ${sec('s-system', 'Design system', `<ul class="pal">${c.sys.colors.map(([h, n]) => `<li><i style="background:${h}"></i><b>${n}</b><span>${h}</span></li>`).join('')}</ul><div class="typ">${c.sys.fonts.map(([f, , use]) => `<div class="ty"><span class="aa" style="font-family:'${f}'">Aa</span><div><b>${f}</b><p>${use}</p><p class="abc" style="font-family:'${f}'">ABCDEFGHIJKLM abcdefghijklm 0123456789</p></div></div>`).join('')}</div><h3>Parts</h3><ul class="chips">${c.sys.parts.map(p => `<li>${p}</li>`).join('')}</ul>`)}
+  ${sec('s-structure', 'Structure first', `<p>The same screens with colour, type and photos taken out. If the layout works in grey, it works in colour.</p><div class="wf">${c.wire.map(n => `<figure class="${mob(n) ? 'm' : ''}">${im(n, `${w.name} as a wireframe`)}</figure>`).join('')}</div>`)}
+  ${sec('s-outcome', 'Outcome', `<p>${w.name} is a concept with a working build. It has not launched and has no users yet.</p><h3>What exists</h3><ul class="dlv"><li>A working build on phone and desktop: ${c.ia[1].map(x => x[0].toLowerCase()).join(', ')}</li><li>The user flow, the structure and wireframes</li><li>A small design system: colours, type and the parts listed above</li></ul><h3>What it is based on</h3><p>${w.basis}</p>`)}
+  ${sec('s-next', 'What I would test next', `<p>Proposed measures. Nothing here has been run yet.</p><ul class="tst">${w.next.map(([q, m]) => `<li><b>${q}</b><span>${m}</span></li>`).join('')}</ul>`)}
+  </div></div>
+  <section class="nx wrap" aria-label="Next case study"><p>Next case study</p><ol class="stk one">${panel(nx, 9)}</ol></section>
+</article>${contact()}`; };
+
+const flow = c => { const main = c.uflow.filter(s => !s[1] || s[1] === 'd'), yes = c.uflow.find(s => s[1] === 'y'), no = c.uflow.find(s => s[1] === 'n');
+  return `<ol class="ufl">${main.map(([t, k], i) => `<li class="${k === 'd' ? 'dd' : ''}"><span class="n">${k === 'd' ? '?' : i + 1}</span>${t}</li>`).join('')}</ol>${yes ? `<div class="ubr"><p class="y"><b>Yes</b>${yes[0]}</p><p class="no"><b>No</b>${no ? no[0] + ', then checks again' : ''}</p></div>` : ''}` };
+const gallery = w => { const G = GAL[w.id]; return `<section class="gal wrap" data-gal="${w.id}" data-f="${small.matches ? G.length - 1 : 0}" data-i="0" aria-label="Screens from ${w.name}"><div class="chips flt" role="group" aria-label="Show screens from">${G.map(([n, a], i) => `<button type="button" data-gf="${i}" aria-pressed="${!i}">${n} <span>${a.length}</span></button>`).join('')}</div><div class="gst" tabindex="0" aria-roledescription="carousel" aria-label="Screens. Use the left and right arrow keys."><figure class="gfr"></figure><div class="gct"><button type="button" class="ib" data-gs="-1" aria-label="Previous screen">${IC.l}</button><span class="gn"></span><button type="button" class="ib" data-gs="1" aria-label="Next screen">${IC.r}</button></div></div></section>`; };
+function galDraw(box, dir = 0) { const G = GAL[box.dataset.gal], f = +box.dataset.f, set = G[f][1], i = (+box.dataset.i + set.length) % set.length, n = set[i]; box.dataset.i = i;
+  $('.gfr', box).innerHTML = `<div class="${mob(n) ? 'phn' : 'brw'}${dir && !calm.matches ? ' in' : ''}">${im(n, CAP[n] || '', 'decoding="async"')}</div><figcaption>${CAP[n] || ''}</figcaption>`;
+  $('.gn', box).textContent = `${i + 1} of ${set.length}`;
+  $$('[data-gf]', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.gf == f)); }
+
+/* ---------- the row of projects in the hero: pictures drift against the scroll, the light takes the colour of the first card */
+const Rail = (() => { let rail = null, q = false, ro = null;
+  const draw = () => { q = false; if (!rail || !rail.isConnected) return; const r = rail.getBoundingClientRect(), max = rail.scrollWidth - rail.clientWidth, cards = rail.children; let first = null;
+    for (const li of cards) { const b = li.getBoundingClientRect(); if (b.right < r.left - 40 || b.left > r.right + 40) continue; if (!first && b.right > r.left + b.width * .5) first = li;
+      if (!calm.matches) li.firstElementChild.style.setProperty('--o', clamp(((b.left + b.width / 2) - (r.left + r.width / 2)) / r.width, -1, 1).toFixed(3)) }
+    const w = rail.parentElement, p = $('.rail-p i', w), f = max > 0 ? rail.scrollLeft / max : 0; if (p) p.style.transform = `translateX(${(f * (100 / Math.max(.01, rail.clientWidth / rail.scrollWidth) - 100)).toFixed(2)}%)`;
+    $$('[data-rail]', w).forEach(b => b.disabled = b.dataset.rail < 0 ? rail.scrollLeft < 4 : rail.scrollLeft > max - 4);
+    if (first) setAmb(first.firstElementChild.style.getPropertyValue('--c'), true) };
+  const ask = () => { if (!q) { q = true; requestAnimationFrame(draw) } };
+  return { on(root) { rail = $('.rail', root); ro?.disconnect(); if (!rail) return; rail.addEventListener('scroll', ask, { passive: true });
+      const size = () => { const p = $('.rail-p i', rail.parentElement); if (p) p.style.width = (100 * Math.min(1, rail.clientWidth / rail.scrollWidth)).toFixed(2) + '%'; ask() };
+      ro = new ResizeObserver(size); ro.observe(rail); size() },
+    step(d) { if (!rail) return; const c = rail.firstElementChild, g = parseFloat(getComputedStyle(rail).columnGap) || 0, n = Math.max(1, Math.floor(rail.clientWidth / (c.offsetWidth + g)) - 1);
+      rail.scrollBy({ left: d * n * (c.offsetWidth + g), behavior: calm.matches ? 'auto' : 'smooth' }) } } })();
+
+/* ---------- ambient light: takes the colour of what is on screen */
+const setAmb = (c, quiet) => { if (!quiet || !amb.dataset.lock) amb.style.setProperty('--amb', c) };
+
+/* ---------- scroll: stacked panels, ambient colour, contents spy, journeys */
+let slots = [], tops = [], queued = false;
+const measure = () => { slots = $$('.stk:not(.one) .slot', main); tops = slots.map(s => parseFloat(getComputedStyle(s).top) || 0) };
+const stackOn = () => !small.matches && !calm.matches && innerHeight >= 600;
+function onScroll() { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; $('.hd').classList.toggle('sc', scrollY > 24);
+  if (!slots.length) return; const on = stackOn();
+  const cover = slots.map((s, j) => { const r = s.getBoundingClientRect(); return on ? clamp(1 - (r.top - tops[j]) / Math.max(1, r.height)) : 0 });
+  slots.forEach((s, i) => { let d = 0; for (let j = i + 1; j < slots.length; j++) d += cover[j]; const pn = s.firstElementChild; pn.style.transform = d > .001 ? `scale(${(1 - .05 * d).toFixed(4)})` : ''; const dim = pn.lastElementChild; dim.style.opacity = (Math.min(1, d) * .6).toFixed(3) }) }) }
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', () => { measure(); onScroll() });
+
+let spies = [];
+function watch(root) { spies.forEach(o => o.disconnect()); spies = [];
+  // ambient colour from the panel in view
+  const pns = $$('.slot', root); if (pns.length) { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { amb.dataset.lock = 1; setAmb(e.target.firstElementChild.style.getPropertyValue('--c')) } }), { rootMargin: '-45% 0px -45% 0px' }); pns.forEach(p => o.observe(p)); spies.push(o) }
+  const hero = $('.hero', root); if (hero) { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { delete amb.dataset.lock; setAmb(WORK[0].c, true) } }, { threshold: .4 }); o.observe(hero); spies.push(o) }
+  // contents: mark the section being read
+  const toc = $$('.toc a', root); if (toc.length) { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) toc.forEach(a => cur(a, a.dataset.to === e.target.id, 'location')) }), { rootMargin: '-30% 0px -65% 0px' }); $$('.cs-s', root).forEach(s => o.observe(s)); spies.push(o) }
+  // journeys: the step in the middle of the screen drives the phone
+  $$('[data-jn]', root).forEach(jn => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) jnSet(jn, +e.target.dataset.k) }), { rootMargin: '-48% 0px -48% 0px' }); $$('.jn-l > li', jn).forEach(li => o.observe(li)); spies.push(o) });
+}
+const jnSet = (jn, k) => { $$('.jn-l > li', jn).forEach(li => li.classList.toggle('on', +li.dataset.k === k)); $$('.jn-ph img', jn).forEach((m, i) => m.classList.toggle('on', i === k)) };
+
+/* ---------- router */
+let CUR = '';
+function go() { let h = location.hash.slice(1) || 'home'; if (h === 'main') return main.focus();
+  let to = null; if (h === 'contact') { to = 'contact-s'; h = CUR === 'work' ? 'work' : CUR.startsWith('study:') ? CUR.slice(6) : 'home' }
+  else if (h === 'about' || h === 'work-s') { to = h === 'about' ? 'about-s' : 'work-s'; h = 'home' }
+  const w = by(h), page = w && V2CASE.includes(w.id) ? 'study:' + w.id : h === 'work' ? 'work' : 'home';
+  if (page !== CUR) { CUR = page; main.innerHTML = page === 'work' ? V.work() : page === 'home' ? V.home() : V.study(w);
+    document.title = (page === 'home' ? '' : (w ? `${w.name} case study, ` : 'Work, ')) + 'Muhammad Burhan' + (page === 'home' ? ', product designer and builder' : '');
+    amb.style.setProperty('--amb', w ? CASE[w.id].tx || w.c : WORK[0].c); delete amb.dataset.lock;
+    if (w && CASE[w.id].sys && !document.getElementById('cf-' + w.id)) { const l = document.createElement('link'); l.id = 'cf-' + w.id; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?' + CASE[w.id].sys.fonts.map(f => 'family=' + f[1]).join('&') + '&display=swap'; document.head.append(l) }
+    $$('[data-gal]', main).forEach(b => galDraw(b)); Rail.on(main); measure(); watch(main);
+    typeof Fog !== 'undefined' && Fog.on($('.fog', main));
+    if (!to) { scrollTo(0, 0); $('h1', main)?.focus({ preventScroll: true }) } onScroll() }
+  else if (!to) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' })
+  if (to) { const t = document.getElementById(to); if (t) { t.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); setTimeout(() => $('h2', t)?.focus({ preventScroll: true }), calm.matches ? 0 : 600) } }
+  const nav = to === 'contact-s' ? 'contact' : to === 'about-s' ? 'about' : page === 'work' || page.startsWith('study') ? 'work' : 'home';
+  $$('[data-nav]').forEach(a => cur(a, a.dataset.nav === nav, 'page')) }
+addEventListener('hashchange', go);
+
+/* ---------- events */
+document.addEventListener('click', e => { const t = e.target.closest('button, a'); if (!t) return;
+  const hr = t.getAttribute('href'); if (hr && hr[0] === '#' && !t.dataset.to && (hr === location.hash || (hr === '#home' && !location.hash))) { e.preventDefault(); go(); return }
+  if (t.dataset.to) { const s = document.getElementById(t.dataset.to); if (s) { e.preventDefault(); s.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); $('h2', s)?.focus({ preventScroll: true }) } return }
+  if (t.dataset.copy !== undefined) { navigator.clipboard?.writeText(CONTACT.email).then(() => { $('span', t).textContent = 'Copied'; live.textContent = 'Email address copied'; setTimeout(() => { $('span', t).textContent = 'Copy address' }, 2200) }); return }
+  if (t.dataset.rail) { Rail.step(+t.dataset.rail); return }
+  if (t.dataset.wf) { WF = t.dataset.wf; const y = scrollY; main.innerHTML = V.work(); scrollTo(0, y); typeof Fog !== 'undefined' && Fog.on($('.fog', main)); $(`[data-wf="${WF}"]`, main).focus(); return }
+  const gal = t.closest('[data-gal]'); if (gal && t.dataset.gf) { gal.dataset.f = t.dataset.gf; gal.dataset.i = 0; galDraw(gal, 1); return }
+  if (gal && t.dataset.gs) { gal.dataset.i = +gal.dataset.i + +t.dataset.gs; galDraw(gal, +t.dataset.gs); return }
+});
+document.addEventListener('keydown', e => { const g = e.target.closest?.('.gst'); if (g && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); const box = g.closest('[data-gal]'); box.dataset.i = +box.dataset.i + (e.key === 'ArrowRight' ? 1 : -1); galDraw(box, 1) } });
+document.addEventListener('click', e => { const li = e.target.closest('.jn-l > li'); if (li && !e.target.closest('a')) jnSet(li.closest('[data-jn]'), +li.dataset.k) });
+
+go();

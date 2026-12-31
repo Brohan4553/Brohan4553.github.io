@@ -1,0 +1,495 @@
+/* Drop home: the old home page motion, scoped under .oh. Built by tools/oh_css.py from tools/olddrop + tools/oh_base.css. */
+.oh .ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; white-space: nowrap }
+.oh .ln > span { display: block }
+.oh .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden }
+@media (hover: hover) { .oh .b:hover { transform: translateY(-1px) } .oh .b.l:hover { background: color-mix(in srgb, currentColor 18%, transparent) } }
+.oh .b { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 17px; border-radius: 12px; font-weight: 560; font-size: 15px; background: var(--w); color: #0a0f0c; text-decoration: none; transition: transform .3s var(--e), background .25s, opacity .25s }
+.oh .b:active { transform: scale(.97) }
+.oh .b.g { background: rgba(255, 255, 255, .14); color: #fff; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px) }
+.oh .b.l { background: color-mix(in srgb, currentColor 11%, transparent); color: inherit }
+.oh .b:disabled { opacity: .45; cursor: default; transform: none }
+.oh .bs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px }
+.oh .film { position: relative; height: 980vh }
+.oh .pin canvas, .oh .pin .still { position: absolute; inset: 0; width: 100%; height: 100% }
+.oh .pin .still { object-fit: cover; object-position: 50% 37% }
+.oh .on .still { visibility: hidden }
+.oh .film.flat canvas { display: none }
+.oh .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(5, 9, 7, .82), rgba(5, 9, 7, 0) 52%), linear-gradient(to bottom, rgba(5, 9, 7, .45), rgba(5, 9, 7, 0) 18%) }
+.oh .cap { position: absolute; left: var(--p); bottom: calc(var(--p) + 8px); visibility: hidden }
+.oh .cap:first-of-type { visibility: visible }
+.oh .cap h1 { font-size: clamp(42px, 5.45vw, 90px) }
+.oh .cap h2 { font-size: clamp(35px, 4.64vw, 77px) }
+.oh .cap p { max-width: 27em; margin-top: 16px; font-size: 17px; color: rgba(255, 255, 255, .86) }
+.oh .cap.r { left: auto; right: var(--p) }
+.oh .otag { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0 }
+.oh .otag b { position: absolute; left: 0; bottom: 12px; transform: translateX(-50%); padding: 5px 11px; border-radius: 9px; background: var(--i); color: #1b0400; font-weight: 600; font-size: 14px; white-space: nowrap }
+.oh .clock { position: absolute; right: var(--p); bottom: calc(var(--p) + 4px); font-size: clamp(51px, 8.12vw, 137px); letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; opacity: 0 }
+.oh .lose { height: 300vh; background: var(--g) }
+.oh .lose .pin { display: grid; grid-template-rows: auto 1fr auto; padding: 88px var(--p) var(--p); gap: 26px }
+.oh .lose h2 { font-size: clamp(33px, 4.52vw, 72px) }
+.oh .oft { position: relative; background: #b4bbc2; color: #0b100e }
+.oh .oft .pin { position: relative; min-height: 700px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 96px var(--p) 14px }
+.oh .fe { position: relative; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px 40px; padding: 10px 16px; border-radius: 16px; background: rgba(255, 255, 255, .56); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); font-size: 14px }
+.oh .fe nav { display: flex; flex-wrap: wrap; gap: 2px 20px; font-weight: 560 }
+.oh .fe nav a { padding: 10px 0 }
+.oh .fe p { max-width: 46em; font-size: 13px; line-height: 1.45 }
+.oh dialog form .b { width: 100%; margin-top: 10px }
+@media (max-width: 820px) { .oh .film { height: 860vh } .oh .cap, .oh .cap.r { left: var(--p); right: var(--p) } .oh .cap h1 { font-size: clamp(30px, 9.2vw, 52px) } .oh .cap h2 { font-size: clamp(29px, 8.6vw, 44px) } .oh .cap p { font-size: 16px; margin-top: 12px } .oh .shade { background: linear-gradient(to top, rgba(5, 9, 7, .94), rgba(5, 9, 7, .55) 28%, rgba(5, 9, 7, 0) 56%), linear-gradient(to bottom, rgba(5, 9, 7, .5), rgba(5, 9, 7, 0) 16%) } .oh .film .clock { bottom: auto; top: 74px; font-size: 54px } .oh .lose { height: 270vh } .oh .lose .pin { padding: 78px var(--p) 20px; gap: 16px } .oh .oft .pin { min-height: 720px; height: auto; padding-top: 330px } .oh .fe { flex-direction: column; align-items: start; background: rgba(255, 255, 255, .76) } }
+.oh .hd2 { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 0 calc(var(--p) - 8px) 26px }
+.oh .hd2 h2 { font-size: clamp(33px, 4.52vw, 72px); max-width: 15em }
+.oh .hd2 .b { flex: none }
+.oh .sw1 { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; margin-left: auto; font-weight: 560 }
+.oh .sw1 i { width: 46px; height: 28px; border-radius: 9px; background: rgba(255, 255, 255, .2); position: relative; transition: background .3s }
+.oh .sw1 i::after { content: ''; position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; border-radius: 6px; background: #fff; transition: transform .35s var(--e) }
+.oh .sw1[aria-checked=true] i { background: var(--i) }
+.oh .sw1[aria-checked=true] i::after { transform: translateX(18px) }
+@media (max-width: 820px) { .oh .hd2 { display: block; padding-bottom: 20px } .oh .hd2 .b { margin-top: 16px } .oh .sw1 { margin-left: 2px } }
+@media (prefers-reduced-motion: reduce) { .oh .film { height: 100svh } .oh .clock, .oh .film .otag { display: none } }
+@media (min-width: 821px) { .oh .b { font-size: 16px; min-height: 48px; padding: 0 22px } }
+.oh .lose { height: 340vh; background: var(--k) }
+.oh .lose .pin { display: block; padding: 0; gap: 0 }
+.oh .ev3, .oh .ev3 figure { position: absolute; inset: 0; margin: 0 }
+.oh .ev3 figure { overflow: hidden }
+.oh .ev3 picture { display: contents }
+.oh .ev3 figure + figure { visibility: hidden; clip-path: inset(100% 0 0 0) }
+.oh .ev3 img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); transform-origin: 50% 70%; will-change: transform }
+.oh .ev3 i { position: absolute; inset: 0; background: #050907; opacity: 0; pointer-events: none }
+.oh .lsh { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, rgba(5, 9, 7, .74), rgba(5, 9, 7, .2) 58%, rgba(5, 9, 7, 0)), linear-gradient(to top, rgba(5, 9, 7, .78), rgba(5, 9, 7, 0) 52%) }
+.oh .ltx { position: absolute; left: var(--p); right: var(--p); bottom: calc(var(--p) + 4px); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: end; gap: 22px 40px }
+.oh .lq { grid-column: 2; grid-row: 1 / span 2; position: relative; width: 4.3em; height: 1.04em; overflow: hidden; font-size: clamp(110px, 15vw, 280px); line-height: 1.04; letter-spacing: -.06em; font-variant-numeric: tabular-nums }
+.oh .lq b { position: absolute; right: 0; bottom: 0; white-space: nowrap; font-weight: 440; font-stretch: 100%; will-change: transform, opacity }
+.oh .lq b + b { opacity: 0 }
+.oh .lhs { display: grid }
+.oh .lh { grid-area: 1 / 1; align-self: end; will-change: transform, opacity }
+.oh .lh + .lh { opacity: 0 }
+.oh .lh h2 { font-size: clamp(36px, 4.6vw, 80px); max-width: 11em }
+.oh .lh p { margin-top: 16px; max-width: 29em; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.45; color: rgba(255, 255, 255, .86) }
+.oh .ldots { display: flex; align-items: center; gap: 10px; font-weight: 560; font-size: 16px }
+.oh .ldots span { margin-right: 8px }
+.oh .ldots i { position: relative; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .9) }
+.oh .ldots i::after { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: #ffd34d; transform: scale(var(--f, 0)) }
+.oh .ldots i:first-of-type { --f: 1 }
+.oh .oft { position: relative; background: var(--k); color: #fff; padding: clamp(96px, 15vh, 170px) 0 0 }
+.oh .oft .pin { all: unset }
+.oh .fw { padding: 0 var(--p) }
+.oh .fh { font-size: clamp(42px, 6.6vw, 118px); max-width: 12.5em; line-height: .98; letter-spacing: -.042em }
+.oh .oft .fe { position: static; display: block; margin-top: clamp(90px, 13vh, 150px); padding: 0 var(--p) 20px; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; font-size: inherit; overflow: hidden }
+.oh .oft .fe nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--p); font-weight: 520 }
+.oh .oft .fe nav a { display: flex; align-items: center; gap: 18px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .16); font-size: clamp(22px, 2.3vw, 40px); font-stretch: 112%; letter-spacing: -.022em }
+.oh .oft .fe nav img { flex: none; width: 54px; height: 68px; border-radius: 10px; object-fit: cover; transition: transform .5s var(--e) }
+@media (hover: hover) { .oh .oft .fe nav a:hover img { transform: rotate(-4deg) scale(1.08) } }
+.oh .oft .wm { max-width: none; margin: clamp(40px, 7vh, 90px) 0 0 -.04em; font-size: clamp(130px, 36vw, 720px); font-weight: 760; font-stretch: 125%; letter-spacing: -.07em; line-height: .8; padding-bottom: .06em; white-space: nowrap; will-change: transform }
+.oh .oft .ofine { margin-top: 22px; max-width: 60em; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .6) }
+@media (max-width: 820px) { .oh .lose { height: 320vh } .oh .ltx { grid-template-columns: minmax(0, 1fr); gap: 14px; bottom: calc(var(--p) + 6px) } .oh .lq { grid-column: 1; grid-row: 1; font-size: 27vw; width: auto } .oh .lq b { right: auto; left: 0 } .oh .lh h2 { font-size: clamp(30px, 8.6vw, 44px) } .oh .lh p { font-size: 16px; margin-top: 10px } .oh .ldots { font-size: 14.5px } .oh .lsh { background: linear-gradient(to top, rgba(5, 9, 7, .9), rgba(5, 9, 7, .55) 45%, rgba(5, 9, 7, 0) 78%) } .oh .oft { padding-top: 80px } .oh .fh { font-size: clamp(36px, 10.4vw, 52px) } .oh .oft .fe { flex-direction: unset; align-items: unset; background: none } .oh .oft .fe nav { grid-template-columns: minmax(0, 1fr) } .oh .oft .fe nav a { font-size: 24px; padding: 12px 0 } .oh .oft .fe nav img { width: 44px; height: 55px } .oh .oft .wm { font-size: 37vw } }
+@media (prefers-reduced-motion: reduce) { .oh .ev3 img { transform: none } }
+.oh .ln { white-space: normal }
+.oh .ofine { position: relative; z-index: 2 }
+@media (min-aspect-ratio: 5/4) { .oh .ev3 figure:nth-child(1) img { object-position: 52% 30% !important } .oh .ev3 figure:nth-child(2) img { object-position: 60% 0% !important } .oh .ev3 figure:nth-child(3) img { object-position: 50% 40% !important } }
+.oh .ar { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .12); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: background .25s, opacity .25s, transform .4s var(--e) }
+.oh .ar svg { width: 19px }
+.oh .ar.l svg { transform: rotate(90deg) }
+.oh .ar.r svg { transform: rotate(-90deg) }
+.oh .ar:active { transform: scale(.9) }
+.oh .ar:disabled { opacity: .28; cursor: default }
+@media (hover: hover) { .oh .ar:not(:disabled):hover { background: rgba(255, 255, 255, .24) } }
+.oh .stg { position: relative; padding: clamp(84px, 11vh, 120px) var(--p) clamp(50px, 8vh, 100px); background: var(--k); overflow: hidden }
+.oh .sgh { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: clamp(18px, 3vh, 34px) }
+.oh .sgh h2 { font-size: clamp(36px, 3.6vw, 62px); max-width: 16em }
+.oh .sgh p { max-width: 21em; font-size: 17px; color: rgba(255, 255, 255, .74); padding-bottom: .4em }
+.oh .sgv { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 70px); align-items: center }
+.oh .sgp { position: relative; height: clamp(330px, calc(100svh - 372px), 780px); container-type: inline-size; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none }
+.oh .drag .sgp { cursor: grabbing }
+.oh .sgf { position: absolute; left: 0; top: 0; width: 63cqw; height: 100%; margin: 0; border-radius: var(--r); overflow: hidden; background: var(--g); transform-origin: 0 50%; opacity: 0; pointer-events: none; transform: translate3d(40cqw, 0, 0) scale(.7);
+  transition: transform 1.05s cubic-bezier(.7, 0, .15, 1), opacity .7s var(--e), border-radius 1s var(--e) }
+.oh .sgf img { width: 100%; height: 100%; object-fit: cover; transform-origin: var(--o, 50% 50%); transform: scale(calc(var(--z, 1) * 1.16)); transition: transform 1.6s cubic-bezier(.2, .8, .2, 1) }
+.oh .sgf::after { content: ''; position: absolute; inset: 0; background: #050907; opacity: .5; transition: opacity .9s var(--e); pointer-events: none }
+.oh .sgf[data-s=on] { z-index: 5; opacity: 1; pointer-events: auto; transform: translate3d(var(--dx, 0px), 0, 0) rotate(var(--dr, 0deg)) }
+.oh .sgf[data-s=on] img { transform: scale(var(--z, 1)) }
+.oh .sgf[style*='--o'] img { object-position: var(--o) !important }
+.oh .sgf[data-s=on]::after { opacity: 0 }
+.oh .sgf[data-s=nx], .oh .sgf[data-s=nx2] { pointer-events: auto; cursor: pointer }
+.oh .sgf[data-s=nx] { z-index: 4; opacity: 1; transform: translate3d(42cqw, 0, 0) scale(.81); border-radius: 26px }
+.oh .sgf[data-s=nx]::after { opacity: .28 }
+.oh .sgf[data-s=nx2] { z-index: 3; opacity: 1; transform: translate3d(57cqw, 0, 0) scale(.66); border-radius: 30px }
+.oh .sgf[data-s=nx2]::after { opacity: .5 }
+.oh .sgf[data-s=pv] { z-index: 6; opacity: 0; transform: translate3d(-34cqw, 0, 0) rotate(-5deg) scale(1.03); transition: transform .95s cubic-bezier(.6, 0, .2, 1), opacity .55s ease-in }
+.oh .stg[data-dir=b] .sgf[data-s=on] { transition: transform 1.1s cubic-bezier(.16, 1, .3, 1), opacity .45s ease-out, border-radius 1s var(--e) }
+.oh .stg[data-dir=b] .sgf[data-s=pv] { transition: none }
+.oh .drag .sgf[data-s=on] { transition: none }
+.oh .sga { position: absolute; z-index: 8; left: calc(63cqw - 112px); bottom: 14px; display: flex; gap: 8px }
+.oh .sga .ar { background: #fff; color: #0b0f0d; box-shadow: 0 8px 22px rgba(0, 0, 0, .28) }
+.oh .sga .ar:disabled { opacity: .5 }
+@media (hover: hover) { .oh .sga .ar:not(:disabled):hover { background: #e7e7e4 } }
+.oh .sgi { display: grid; align-self: stretch; align-content: center }
+.oh .sgx { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .45s, visibility 0s .45s }
+.oh .sgx.on { opacity: 1; visibility: visible; transition: opacity .3s .2s, visibility 0s }
+.oh .sgk { font-size: 15px; color: rgba(255, 255, 255, .66) }
+.oh .sgk b { color: #fff; font-weight: 600 }
+.oh .sgx h3 { margin-top: 10px; font-size: clamp(38px, 3.8vw, 66px) }
+.oh .sgx .ln > span { transform: translate3d(0, 108%, 0); transition: transform .3s ease-in }
+.oh .sgx.on .ln > span { transform: none; transition: transform 1s var(--e) .28s }
+.oh .sgx.on .ln:nth-child(2) > span { transition-delay: .36s }
+.oh .sgx.on .ln:nth-child(3) > span { transition-delay: .44s }
+.oh .sgl { margin-top: 16px; max-width: 25em; font-size: 17px; color: rgba(255, 255, 255, .8) }
+.oh .sgz { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px }
+.oh .sgz div { min-width: 82px; padding: 9px 13px; border-radius: 12px; background: rgba(255, 255, 255, .08); transform: translate3d(0, 14px, 0); opacity: 0; transition: transform .7s var(--e), opacity .5s }
+.oh .sgx.on .sgz div { transform: none; opacity: 1 }
+.oh .sgx.on .sgz div:nth-child(2) { transition-delay: .05s }
+.oh .sgx.on .sgz div:nth-child(3) { transition-delay: .1s }
+.oh .sgx.on .sgz div:nth-child(4) { transition-delay: .15s }
+.oh .sgx.on .sgz div { transition-delay: .5s }
+.oh .sgz dt { font-size: 13px; color: rgba(255, 255, 255, .66) }
+.oh .sgz dd { font-weight: 600 }
+.oh .sgz .me { background: var(--c); color: #0a0f0c }
+.oh .sgz .me dt { color: inherit; opacity: .7 }
+.oh .sgx .bs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px }
+.oh .sgt { position: relative; display: flex; gap: 4px; margin-top: clamp(16px, 2.6vh, 30px); overflow-x: auto; scrollbar-width: none; padding-bottom: 8px }
+.oh .sgt::-webkit-scrollbar { display: none }
+.oh .sgt button { flex: 1 0 auto; display: flex; align-items: center; gap: 12px; padding: 7px 14px 7px 7px; border-radius: 14px; text-align: left; font-size: 15px; color: rgba(255, 255, 255, .62); transition: color .3s, background .3s }
+.oh .sgt button[aria-pressed=true] { color: #fff; background: rgba(255, 255, 255, .07) }
+.oh .sgt img { width: 42px; height: 52px; border-radius: 9px; object-fit: cover; transition: transform .6s var(--e) }
+.oh .sgt button[aria-pressed=true] img { transform: scale(1.08) rotate(-3deg) }
+.oh .sgu { position: absolute; left: 0; bottom: 0; height: 2px; border-radius: 2px; background: #fff; transition: transform .7s var(--e), width .7s var(--e) }
+@media (hover: hover) { .oh .sgt button:hover { color: #fff } }
+.oh .sld { padding: clamp(60px, 9vh, 110px) 0; background: var(--k); overflow: hidden }
+.oh .sdh { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 0 var(--p) 26px }
+.oh .sdh h2 { font-size: clamp(34px, 4.2vw, 70px); max-width: 12em }
+.oh .sdc { display: flex; align-items: center; gap: 8px; flex: none }
+.oh .sdt { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(250px, 25vw, 400px); column-gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--p); padding: 0 var(--p) 4px; scrollbar-width: none; cursor: grab }
+.oh .sdt::-webkit-scrollbar { display: none }
+.oh .sdt.grab { cursor: grabbing; scroll-snap-type: none }
+.oh .sdt.grab a { pointer-events: none }
+.oh .sdt:focus-visible { outline-offset: -2px }
+.oh .sdk { display: block; scroll-snap-align: start; transform-origin: 50% 100% }
+.oh .sdk > * { translate: 70px 0; opacity: 0 }
+.oh .sld.seen .sdk > * { translate: 0; opacity: 1; transition: translate 1.1s var(--e) var(--d), opacity .8s var(--d) }
+.oh .sld.seen .sdk > :nth-child(n+2) { transition-delay: calc(var(--d) + .08s) }
+.oh .sdi { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: var(--r); overflow: hidden; background: var(--g); isolation: isolate }
+.oh .sdi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translate3d(var(--px, 0%), 0, 0) scale(1.14); transition: filter .5s }
+.oh .sdi .dy1 { z-index: 1 }
+.oh .sdn { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 16px }
+.oh .sdn b { font-weight: 560 }
+.oh .sdn em { font-style: normal; color: rgba(255, 255, 255, .7) }
+.oh .sdq { display: block; margin-top: 2px; font-size: 14px; color: rgba(255, 255, 255, .6) }
+.oh .sdp { position: relative; height: 2px; margin: 26px var(--p) 0; border-radius: 2px; background: rgba(255, 255, 255, .14); overflow: hidden }
+.oh .sdp i { position: absolute; left: 0; top: 0; height: 100%; width: 20%; border-radius: 2px; background: #fff }
+@media (hover: hover) { .oh .sdk:hover .sdi img { filter: brightness(1.06) } }
+.oh .swc { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 8px }
+.oh .swc button { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50% }
+.oh .swc i { width: 24px; height: 24px; border-radius: 50%; background: var(--s); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); transition: transform .4s var(--e), box-shadow .3s }
+.oh .swc [aria-pressed=true] i { box-shadow: 0 0 0 2px var(--k), 0 0 0 4px #fff; transform: scale(.86) }
+.oh .swc.nm { gap: 6px; margin-top: 12px }
+.oh .swc.nm button { width: auto; height: 44px; display: flex; gap: 10px; padding: 0 16px 0 10px; border-radius: 12px; background: rgba(255, 255, 255, .08); transition: background .3s }
+.oh .swc.nm [aria-pressed=true] { background: rgba(255, 255, 255, .18) }
+.oh .sw1 { margin-top: 12px; font-size: 14px; color: rgba(255, 255, 255, .62) }
+.oh .skf { display: block }
+.oh .sko .sdn a { display: contents }
+.oh .oft { padding-top: clamp(72px, 10vh, 120px) }
+.oh .ftop { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 70px); align-items: end }
+.oh .ftop .fh { font-size: clamp(40px, 4.7vw, 86px) }
+@media (max-width: 820px) { .oh .stg { padding-top: 96px } .oh .sgh { display: block } .oh .sgh h2 { font-size: clamp(36px, 10vw, 50px) } .oh .sgh p { margin-top: 10px; font-size: 16px } .oh .sgv { grid-template-columns: minmax(0, 1fr); gap: 22px } .oh .sgp { height: min(62svh, 560px); min-height: 360px } .oh .sgf { width: 74cqw } .oh .sgf[data-s=nx] { transform: translate3d(31cqw, 0, 0) scale(.84) } .oh .sgf[data-s=nx2] { transform: translate3d(46cqw, 0, 0) scale(.7) } .oh .sga { left: calc(74cqw - 108px); bottom: 12px } .oh .sgx h3 { font-size: clamp(36px, 10vw, 48px) } .oh .sgl { font-size: 16px } .oh .sgt { margin: 22px calc(var(--p) * -1) 0; padding: 0 var(--p) 8px } .oh .sgt button { flex: none } .oh .sgt span { display: none } .oh .sgt button { padding: 6px } .oh .sdh { display: block } .oh .sdh h2 { font-size: clamp(32px, 9vw, 44px) } .oh .sdc { margin-top: 18px } .oh .sdt { grid-auto-columns: 74vw } .oh .ftop { grid-template-columns: minmax(0, 1fr); gap: 22px } .oh .ftop .fh { font-size: clamp(34px, 9.6vw, 46px) } }
+@media (prefers-reduced-motion: reduce) { .oh .sgf, .oh .sgf img, .oh .sgx, .oh .sgx .ln > span, .oh .sgz div, .oh .sgu, .oh .sdk > * { transition: none !important } .oh .sdk > * { translate: 0; opacity: 1 } }
+@media (min-width: 1100px) { .oh .b { min-height: 52px; padding: 0 22px; font-size: 17px; border-radius: 13px } .oh .cap p { font-size: 19px } .oh .ofine { font-size: 15px } .oh .fe { font-size: 16px } .oh .fe p { font-size: 15px } .oh .otag b { font-size: 16px } }
+.oh .sdk { transition-property: clip-path, transform, box-shadow }
+@media (hover: hover) { .oh .sdk:hover img { transform: scale(1.06); transition-duration: .9s } }
+@media (min-width: 1100px) { .oh .cap h1 { font-size: clamp(46px, 5.2vw, 100px); max-width: 46vw } .oh .cap h2 { font-size: clamp(38px, 5.5vw, 96px) } .oh .sdh h2, .oh .lose h2 { font-size: clamp(38px, 5.4vw, 92px) } .oh .sdt { grid-auto-columns: clamp(300px, 31vw, 520px) } }
+.oh .dps { padding: clamp(90px, 13vh, 150px) var(--p) clamp(30px, 5vh, 60px) }
+.oh .dps .hd2 { padding-left: 0; padding-right: 0 }
+.oh .dps h2 { max-width: 15em; font-size: clamp(34px, 4.6vw, 80px); line-height: 1; letter-spacing: -.04em; font-weight: 640; font-stretch: 108% }
+.oh .dpr { display: flex; gap: 10px; height: min(74vh, 760px) }
+.oh .dp { position: relative; flex: 1 1 0; min-width: 0; border-radius: var(--r); overflow: hidden; background: #15181a; transition: flex-grow .9s var(--e) }
+.oh .dpi, .oh .dpi img { position: absolute; inset: 0; width: 100%; height: 100% }
+.oh .dpi img { object-fit: cover; transition: transform 1.4s var(--e) }
+.oh .dp::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .62)); pointer-events: none }
+.oh .dpn { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 18px; display: flex; justify-content: space-between; align-items: end; gap: 10px }
+.oh .dpn b { font-size: clamp(30px, 3.2vw, 56px); font-weight: 660; font-stretch: 115%; letter-spacing: -.04em; line-height: .95 }
+.oh .dpn em { font-style: normal; font-size: 15px; color: rgba(255, 255, 255, .8); white-space: nowrap }
+.oh .dpl { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: clamp(70px, 7vw, 100px); max-width: 22em; font-size: 16px; line-height: 1.35; opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .7s var(--e) }
+@media (hover: hover) and (min-width: 821px) { .oh .dpr:hover .dp { flex-grow: .78 } .oh .dpr .dp:hover, .oh .dpr .dp:focus-visible { flex-grow: 1.9 } .oh .dp:hover .dpl, .oh .dp:focus-visible .dpl { opacity: 1; transform: none; transition-delay: .2s } .oh .dp:hover .dpi img { transform: scale(1.04) } }
+.oh .kds { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 70px); padding: clamp(60px, 9vh, 110px) var(--p) clamp(90px, 13vh, 150px) }
+.oh .kdf { position: sticky; top: 92px; align-self: start; height: min(76vh, 740px); border-radius: var(--r); overflow: hidden; background: #15181a }
+.oh .kdf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); clip-path: inset(0 0 100% 0); transition: opacity .5s, transform 1.2s var(--e), clip-path .9s cubic-bezier(.7, 0, .2, 1) }
+.oh .kdf img.on { z-index: 1; opacity: 1; transform: none; clip-path: inset(0) }
+.oh .kdf img.was { z-index: 0; opacity: 1; transform: none; clip-path: inset(0); transition: none }
+.oh .kdl h2 { font-size: clamp(30px, 3.4vw, 56px); letter-spacing: -.035em; font-weight: 640; margin-bottom: clamp(18px, 3vh, 36px) }
+.oh .kdl ul { list-style: none; margin: 0; padding: 0 }
+.oh .kdl a { display: flex; align-items: baseline; gap: 16px; padding: clamp(20px, 4.2vh, 44px) 0; border-top: 1px solid rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .42); transition: color .4s }
+.oh .kdl li:last-child a { border-bottom: 1px solid rgba(255, 255, 255, .14) }
+.oh .kdl b { font-size: clamp(30px, 4.4vw, 76px); font-weight: 620; font-stretch: 110%; letter-spacing: -.045em; line-height: 1; transition: transform .6s var(--e) }
+.oh .kdl em { margin-left: auto; font-style: normal; font-size: 16px; font-variant-numeric: tabular-nums }
+.oh .kdl a.on { color: #fff }
+.oh .kdl a.on b { transform: translateX(14px) }
+.oh .kdt { display: none }
+@media (max-width: 820px) { .oh .dpr { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6px } .oh .dp { aspect-ratio: 3 / 4 } .oh .dpn { left: 12px; right: 12px; bottom: 12px; display: block } .oh .dpn em { display: block; margin-top: 4px; font-size: 13.5px } .oh .dpl { display: none } .oh .dpn b { font-size: 27px } .oh .kds { grid-template-columns: minmax(0, 1fr) } .oh .kdf { display: none } .oh .kdt { display: block; flex: none; width: 54px; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; align-self: center } .oh .kdt img { width: 100%; height: 100%; object-fit: cover } .oh .kdl a { align-items: center; color: #fff; padding: 12px 0 } .oh .kdl a.on b { transform: none } .oh .kdl b { font-size: 26px } }
+@media (prefers-reduced-motion: reduce) { .oh .kdf img { transition: opacity .2s } .oh .kdf img.on { transform: none } }
+.oh .oft .fw { padding: 0 var(--p) }
+.oh .ftop { align-items: end }
+.oh .fqk { display: flex; flex-wrap: wrap; gap: 8px; justify-self: end }
+.oh .fcols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 50px); margin-top: clamp(56px, 9vh, 100px); padding-top: clamp(24px, 4vh, 40px); border-top: 1px solid rgba(255, 255, 255, .14) }
+.oh .fcols h3 { font-size: 15px; font-weight: 520; color: rgba(255, 255, 255, .55); margin-bottom: 10px }
+.oh .fcols ul { list-style: none; margin: 0; padding: 0 }
+.oh .fcols a { display: inline-flex; min-height: 40px; align-items: center; font-size: clamp(18px, 1.5vw, 23px); font-weight: 520; letter-spacing: -.01em; transition: opacity .25s }
+@media (hover: hover) { .oh .fcols ul:hover a { opacity: .5 } .oh .fcols ul:hover a:hover { opacity: 1 } }
+.oh .oft .wm { display: flex; overflow: hidden }
+.oh .oft .wm > span { display: block; overflow: hidden; padding-bottom: .04em }
+.oh .oft .wm > span > span { display: block; transform-origin: 0 100%; will-change: transform }
+@media (max-width: 820px) { .oh .fqk { justify-self: start } .oh .fcols { grid-template-columns: 1fr 1fr; gap: 26px 16px } .oh .fcols a { font-size: 17px } }
+@media (prefers-reduced-motion: reduce) { .oh .oft .wm > span > span { transform: none !important } .oh .fcols nav { opacity: 1 !important; transform: none !important } }
+@media (prefers-reduced-motion: reduce) { .oh .dp, .oh .dpi img, .oh .kdf img, .oh .kdl a, .oh .kdl b { transition: none !important } }
+
+/* ---------- hand-written: the dark home page, its header and the light band ---------- */
+.oh { --k: #050907; --w: #fff; --i: #ff5a3c; --p: clamp(16px, 2.4vw, 36px); --e: cubic-bezier(.22, 1, .36, 1); --r: 20px; background: var(--k); color: var(--w) }
+.oh h1, .oh h2, .oh h3 { margin: 0; font-weight: 560; letter-spacing: -.03em; line-height: 1.03; text-wrap: balance }
+/* display headings: condensed grotesk after the Gaultier shop's display face, sentence case */
+.oh h1, .oh h2 { font-family: var(--disp); font-stretch: 55%; font-weight: 570; letter-spacing: -.005em; line-height: 1 }
+.oh .dps h2, .oh .kdl h2, .oh .fh { font-family: var(--disp); font-stretch: 55%; font-weight: 570; letter-spacing: -.005em; line-height: 1 }
+.oh :where(p, figure, dl, dd) { margin: 0 }
+.oh :where(ul, dl) { padding: 0; list-style: none }
+.oh a { color: inherit; text-decoration: none }
+.oh :where(button) { font: inherit; color: inherit; border: 0; background: none; cursor: pointer }
+.oh img { display: block; max-width: 100% }
+.oh svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.oh :focus-visible { outline: 2px solid var(--i); outline-offset: 3px }
+.oh .ar { border-radius: 12px }
+.oh .sgc { margin-top: 12px; font-size: 15px; color: rgba(255, 255, 255, .7) }
+.oh .sgz .me { background: #fff; color: #0a0f0c }
+
+
+/* the page under the home */
+body[data-page=home] { background: #050907 }
+body[data-page=home] main.enter > * { animation: none }
+body[data-page=home] .hd { position: fixed; top: 8px; left: 8px; right: 8px; height: 52px; border: 0; border-radius: 16px; background: transparent; color: #fff; padding-inline: calc(var(--pad) - 8px); transition: background-color .4s ease, color .35s ease }
+body.oh-gl .hd { background: rgba(8, 13, 11, .42); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5) }
+body.oh-dk .hd { color: #0b100e }
+body.oh-dk.oh-gl .hd { background: rgba(255, 255, 255, .62) }
+body[data-page=home] .tl b { background: #fff; color: #0b100e }
+body.oh-dk .tl b { background: #141414; color: #fff }
+@media (hover: hover) and (pointer: fine) { body[data-page=home] .nv a:not([aria-current]):hover, body[data-page=home] .tl:hover { background: color-mix(in srgb, currentColor 12%, transparent) } }
+@media (prefers-reduced-motion: reduce) { body[data-page=home] .hd { transition: none } }
+
+/* a pair of tall photos, then four pieces with every size on the card: structure from the Gaultier shop,
+   motion from the earlier Drop (photos wipe up from the bottom, cards come in one after another) */
+.oh .gpr { padding: clamp(60px, 9vh, 110px) 0 0 }
+.oh .gpe { display: grid; grid-template-columns: 1fr 1fr; gap: 2px }
+.oh .gpx { position: relative; display: block; height: min(92svh, 980px); overflow: hidden; background: #15181a }
+.oh .gpm, .oh .gpm img { position: absolute; inset: 0; width: 100%; height: 100% }
+.oh .gpm img { object-fit: cover; transform: scale(1.08); clip-path: inset(100% 0 0 0); transition: clip-path 1.1s cubic-bezier(.7, 0, .2, 1), transform 1.6s var(--e) }
+.oh .gpe.seen .gpm img { clip-path: inset(0); transform: none }
+.oh .gpe.seen .gpx + .gpx .gpm img { transition-delay: .12s }
+.oh .gpx::after { content: ""; position: absolute; inset: 0 0 auto; height: 34%; background: linear-gradient(rgba(5, 9, 7, .62), rgba(5, 9, 7, 0)); pointer-events: none }
+.oh .gpc { position: absolute; z-index: 1; left: var(--p); top: calc(var(--p) + 60px); font-size: clamp(18px, 1.5vw, 24px); font-weight: 560; letter-spacing: -.015em; text-shadow: 0 1px 14px rgba(0, 0, 0, .35) }
+.oh .gpg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid rgba(255, 255, 255, .14) }
+.oh .gpg li { border-right: 1px solid rgba(255, 255, 255, .14) }
+.oh .gpg li:last-child { border-right: 0 }
+.oh .gpg a { display: block; padding: 0 0 22px }
+.oh .gpg li > a > * { translate: 0 40px; opacity: 0 }
+.oh .gpg.seen li > a > * { translate: 0; opacity: 1; transition: translate 1s var(--e) var(--d), opacity .7s var(--d) }
+.oh .gpi { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--g) }
+.oh .gpi img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--e) }
+.oh .gpt { display: flex; justify-content: space-between; gap: 12px; padding: 14px var(--p) 0 }
+.oh .gpt b { font-weight: 560 }
+.oh .gpt em { font-style: normal; font-weight: 560 }
+.oh .gpk { display: block; padding: 2px var(--p) 0; font-size: 14px; color: rgba(255, 255, 255, .62) }
+.oh .gpz { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px var(--p) 0 }
+.oh .gpz span { min-width: 34px; height: 28px; padding: 0 6px; display: grid; place-items: center; border-radius: 8px; font-size: 13px; font-weight: 550; background: rgba(255, 255, 255, .08) }
+.oh .gpz .out { color: rgba(255, 255, 255, .38); text-decoration: line-through; background: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12) }
+.oh .gpz .you { background: #fff; color: #0a0f0c }
+@media (hover: hover) and (pointer: fine) { .oh .gpg a:hover .gpi img { transform: scale(1.05) } .oh .gpx:hover .gpm img { transform: scale(1.03) } }
+@media (max-width: 820px) { .oh .gpe { grid-template-columns: 1fr } .oh .gpx { height: 74svh } .oh .gpg { grid-template-columns: 1fr 1fr } .oh .gpg li:nth-child(2n) { border-right: 0 } .oh .gpg li:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .14) } .oh .gpt { flex-direction: column; gap: 0 } .oh .gpz span { min-width: 30px } }
+@media (prefers-reduced-motion: reduce) { .oh .gpm img { clip-path: none; transform: none; transition: none } .oh .gpg li > a > * { translate: 0; opacity: 1; transition: none } }
+/* footer end: the size row, rising one square at a time; your usual size lights up once the row is in */
+.oh .oft .fz { margin-top: clamp(48px, 8vh, 96px) }
+.oh .oft .fzl { max-width: 34em; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.45; color: rgba(255, 255, 255, .78) }
+.oh .oft .fzr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 1vw, 14px); margin: 18px 0 0; padding: 0; list-style: none }
+.oh .oft .fzr li { display: grid; place-items: center; aspect-ratio: 5 / 3; border: 1px solid rgba(255, 255, 255, .22); border-radius: 12px; will-change: transform; transition: background-color .5s var(--e), color .5s var(--e), border-color .5s var(--e) }
+.oh .oft .fzr span { font-family: var(--disp); font-stretch: 55%; font-weight: 570; font-size: clamp(40px, 9vw, 150px); line-height: 1; letter-spacing: -.005em }
+.oh .oft .fzr .me.lit { background: #fff; border-color: #fff; color: var(--k) }
+@media (max-width: 600px) { .oh .oft .fzr li { aspect-ratio: 3 / 4 } .oh .oft .fzr span { font-size: clamp(30px, 11vw, 54px) } }
+@media (prefers-reduced-motion: reduce) { .oh .oft .fzr li { transform: none !important; opacity: 1 !important } .oh .oft .fzr .me { background: #fff; border-color: #fff; color: var(--k) } }
+/* phones: one photo per row, so the caption sits at the foot of the photo, clear of faces */
+@media (max-width: 820px) { .oh .gpx::after { inset: auto 0 0; height: 40%; background: linear-gradient(rgba(5, 9, 7, 0), rgba(5, 9, 7, .7)) } .oh .gpc { top: auto; bottom: 22px; font-size: 22px } }
+
+/* ---------- 31 Dec: a bigger home. Departments fit the first screen with their names showing */
+@media (min-width: 821px) { .oh .dps { padding-top: clamp(80px, 11vh, 130px) } .oh .dpr { height: clamp(420px, calc(100svh - 330px), 760px) } }
+.oh .ninh h2, .oh .fth h2, .oh .edt > h2 { font-size: clamp(38px, 5.4vw, 92px) }
+
+/* new in, by department: tabs with a sliding line, cards that turn, a close-up that opens in a circle */
+.oh .nin, .oh .kag { padding: clamp(80px, 12vh, 140px) var(--p) clamp(30px, 5vh, 60px) }
+.oh .ninh { display: flex; justify-content: space-between; align-items: end; gap: 30px }
+.oh .ninh h2 { max-width: 11em }
+.oh .ninh p, .oh .fth p { max-width: 24em; font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, .74); padding-bottom: .4em }
+.oh .nnt { position: relative; display: flex; gap: 4px; margin: clamp(24px, 4vh, 40px) 0 24px; border-bottom: 1px solid rgba(255, 255, 255, .16); overflow-x: auto; scrollbar-width: none }
+.oh .nnt::-webkit-scrollbar { display: none }
+.oh .nnt button { flex: none; min-height: 48px; padding: 0 16px; font-size: 17px; font-weight: 560; color: rgba(255, 255, 255, .58); transition: color .2s ease }
+.oh .nnt [aria-selected=true] { color: #fff }
+@media (hover: hover) and (pointer: fine) { .oh .nnt button:hover { color: #fff } }
+.oh .nnu { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: #fff; transition: transform .45s cubic-bezier(.23, 1, .32, 1), width .45s cubic-bezier(.23, 1, .32, 1) }
+.oh .nng { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 14px }
+.oh .nnk, .oh .kgk { display: block; min-width: 0; backface-visibility: hidden }
+.oh .nni { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--g) }
+.oh .nni img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--e) }
+.oh .nni .nnz { object-position: var(--o); transform: scale(1.9); transform-origin: var(--o); clip-path: circle(0% at 50% 56%); transition: clip-path .65s cubic-bezier(.23, 1, .32, 1) }
+@media (hover: hover) and (pointer: fine) { .oh .nnk:hover .nnz { clip-path: circle(76% at 50% 56%) } .oh .kgk:hover .nni img { transform: scale(1.04) } }
+.oh .nnk.mid .nnz, .oh .nnk:focus-visible .nnz { clip-path: circle(76% at 50% 56%) }
+.oh .nnn { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 16px }
+.oh .nnn b { font-weight: 560 }
+.oh .nnn em { font-style: normal; color: rgba(255, 255, 255, .7); white-space: nowrap }
+.oh .nnq { display: block; margin-top: 2px; font-size: 14px; color: rgba(255, 255, 255, .6) }
+.oh .ninf { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 34px }
+.oh .nin:not(.seen) .nnk { opacity: 0 }
+
+/* the size question: three photos, a size letter on each that rolls to its answer; controls in the footer's squares */
+.oh .ft3 { padding: clamp(90px, 13vh, 150px) var(--p) clamp(50px, 8vh, 100px) }
+.oh .fth { display: flex; justify-content: space-between; align-items: end; gap: 30px }
+.oh .fth h2 { max-width: 10em }
+.oh .ftc { display: flex; flex-wrap: wrap; gap: 18px 40px; margin: clamp(26px, 4vh, 44px) 0 clamp(22px, 3vh, 34px) }
+.oh .ftl { font-size: 14px; color: rgba(255, 255, 255, .62); margin-bottom: 8px }
+.oh .ftq { display: flex; gap: 6px }
+.oh .ftq button { min-width: 58px; height: 54px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .24); border-radius: 12px; font-family: var(--disp); font-stretch: 55%; font-weight: 570; font-size: 26px; line-height: 1; transition: background-color .25s ease, color .25s ease, border-color .25s ease }
+.oh .ftp button { min-width: 0; height: 48px; padding: 0 16px; font-family: inherit; font-stretch: normal; font-size: 15px; font-weight: 560 }
+.oh .ftq [aria-checked=true] { background: #fff; border-color: #fff; color: var(--k) }
+@media (hover: hover) and (pointer: fine) { .oh .ftq button:hover:not([aria-checked=true]) { border-color: rgba(255, 255, 255, .62) } }
+.oh .ftr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none }
+.oh .fti { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: var(--r); overflow: hidden; background: var(--g) }
+.oh .fti img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.oh .fti::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(rgba(5, 9, 7, 0), rgba(5, 9, 7, .7)); pointer-events: none }
+.oh .ftz { position: absolute; z-index: 1; left: clamp(14px, 1.6vw, 26px); bottom: clamp(12px, 1.4vw, 22px); height: 1em; overflow: hidden; font-family: var(--disp); font-stretch: 55%; font-weight: 570; font-size: clamp(100px, 11vw, 200px); line-height: 1; letter-spacing: -.01em }
+.oh .fts { display: flex; flex-direction: column; transition: transform 1s cubic-bezier(.23, 1, .32, 1) var(--d) }
+.oh .fts b { display: block; height: 1em; font-weight: inherit }
+.oh .ftt { padding-top: 14px }
+.oh .ftn { display: flex; justify-content: space-between; gap: 12px; font-size: 17px }
+.oh .ftn b { font-weight: 560 }
+.oh .ftn em { font-style: normal; color: rgba(255, 255, 255, .7) }
+.oh .ftk { margin-top: 2px; font-size: 14px; color: rgba(255, 255, 255, .6) }
+.oh .ftm { display: none }
+@media (min-width: 821px) { .oh .ft3 { padding-top: clamp(70px, 9vh, 110px) } .oh .fti { aspect-ratio: auto; height: clamp(360px, calc(100svh - 390px), 700px) } }
+.oh .fta { margin-top: 10px; max-width: 30em; min-height: 4.4em; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, .86) }
+
+/* children by age: the age buttons reuse the size squares, the grid reuses the new-in cards */
+.oh .kgc { flex-wrap: wrap; margin: clamp(24px, 4vh, 40px) 0 24px }
+.oh .kgn { font-size: 15px; color: rgba(255, 255, 255, .66) }
+
+/* one cold week: the section holds still while the days slide sideways */
+.oh .wk { position: relative; background: var(--k) }
+.oh .wk .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; padding: clamp(78px, 10vh, 110px) 0 clamp(20px, 4vh, 44px) }
+.oh .wkh { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 0 var(--p) clamp(16px, 3vh, 30px) }
+.oh .wkh h2 { font-size: clamp(36px, 4.4vw, 76px); max-width: 11em }
+.oh .wkd { position: relative; display: flex; gap: 2px; margin: 0; padding: 0 0 6px; list-style: none }
+.oh .wkd button { min-width: 48px; min-height: 44px; padding: 0 8px; font-size: 15px; font-weight: 560; color: rgba(255, 255, 255, .55); transition: color .25s ease }
+.oh .wkd button.on { color: #fff }
+.oh .wku { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: #fff }
+.oh .wkv { flex: 1; min-height: 0; overflow: hidden }
+.oh .wkt { display: flex; gap: clamp(14px, 2vw, 30px); height: 100%; margin: 0; padding: 0 var(--p); list-style: none; will-change: transform }
+.oh .wkp { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 2vw, 30px); width: min(64vw, 980px); height: 100% }
+.oh .wki { position: relative; display: block; height: 100%; aspect-ratio: 3 / 4; border-radius: var(--r); overflow: hidden; background: var(--g) }
+.oh .wki img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.14) }
+.oh .wkx { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; padding-bottom: 4px }
+.oh .wkn { font-size: 15px; color: rgba(255, 255, 255, .6) }
+.oh .wkx h3 { margin-top: 6px; font-size: clamp(26px, 2.3vw, 40px); font-weight: 560; letter-spacing: -.025em; line-height: 1.05 }
+.oh .wkm { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: 16px }
+.oh .wkm b, .oh .wks b { font-weight: 560 }
+.oh .wkm em, .oh .wks em { font-style: normal; color: rgba(255, 255, 255, .68) }
+.oh .wks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none }
+.oh .wks span { display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--g) }
+.oh .wks img { width: 100%; height: 100%; object-fit: cover }
+.oh .wks b { display: block; margin-top: 8px; font-size: 14px; line-height: 1.25 }
+.oh .wks em { display: block; font-size: 13px }
+@media (hover: hover) and (pointer: fine) { .oh .wkd button:hover { color: #fff } .oh .wks a:hover img { transform: scale(1.05) } .oh .wks img { transition: transform .8s var(--e) } }
+.oh .wk.flat { height: auto !important }
+.oh .wk.flat .pin { position: static; height: auto; min-height: 0 }
+.oh .wk.flat .wkv { overflow-x: auto; scroll-snap-type: x mandatory }
+.oh .wk.flat .wkt { height: min(76svh, 760px) }
+.oh .wk.flat .wkp { scroll-snap-align: start }
+.oh .wk.flat .wku { display: none }
+
+/* edits: stuck panels; the one underneath shrinks back and dims as the next comes over it */
+.oh .edt { padding: clamp(90px, 13vh, 150px) var(--p) 0 }
+.oh .edt > h2 { margin-bottom: clamp(22px, 4vh, 40px) }
+.oh .eds { margin: 0; padding: 0; list-style: none }
+.oh .ed { position: sticky; top: 76px; height: min(calc(100svh - 100px), 820px); margin-bottom: 5vh }
+.oh .ed:last-child { margin-bottom: 0 }
+.oh .edc { position: relative; height: 100%; display: grid; grid-template-columns: 1.05fr 1fr; border-radius: var(--r); overflow: hidden; background: #121715; transform-origin: 50% 0; box-shadow: 0 -1px 0 rgba(255, 255, 255, .1) }
+.oh .edc::after { content: ""; position: absolute; inset: 0; background: #050907; opacity: var(--dim, 0); pointer-events: none }
+.oh .edi { position: relative; display: block; min-height: 0; background: var(--g) }
+.oh .edi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.oh .edx { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; padding: clamp(22px, 3vw, 48px) }
+.oh .edx h3 { font-family: var(--disp); font-stretch: 55%; font-weight: 570; letter-spacing: -.005em; line-height: 1; font-size: clamp(46px, 5vw, 96px) }
+.oh .edx > p { margin-top: 12px; max-width: 26em; font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, .74) }
+.oh .edg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: clamp(20px, 3vh, 34px) 0; padding: 0; list-style: none }
+.oh .edg span { display: block; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--g) }
+.oh .edg img { width: 100%; height: 100%; object-fit: cover }
+.oh .edg b { display: block; margin-top: 8px; font-size: 14px; font-weight: 560; line-height: 1.25 }
+.oh .edg em { display: block; font-style: normal; font-size: 13px; color: rgba(255, 255, 255, .66) }
+.oh .edx .bs { display: flex; flex-wrap: wrap; gap: 8px }
+@media (hover: hover) and (pointer: fine) { .oh .edg img { transition: transform .8s var(--e) } .oh .edg a:hover img { transform: scale(1.05) } }
+
+/* what comes with every order: four promises, each icon drawn in */
+.oh .svc { padding: clamp(60px, 9vh, 100px) var(--p); border-top: 1px solid rgba(255, 255, 255, .12) }
+.oh .svl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 0 0 32px; padding: 0; list-style: none }
+.oh .svl svg { width: 44px; height: 44px; stroke-width: 1.5 }
+.oh .svl svg * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s cubic-bezier(.65, 0, .35, 1) var(--d) }
+.oh .svl svg { opacity: 0; transition: opacity .2s ease var(--d) }
+.oh .svl li.on svg { opacity: 1 }
+.oh .svl li.on svg * { stroke-dashoffset: 0 }
+.oh .svl h3 { margin-top: 18px; font-size: 19px; font-weight: 560; letter-spacing: -.01em; line-height: 1.2 }
+.oh .svl p { margin-top: 6px; max-width: 22em; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, .68) }
+
+@media (max-width: 820px) {
+  .oh .ninh, .oh .fth, .oh .wkh { display: block }
+  .oh .ninh h2, .oh .fth h2, .oh .edt > h2 { font-size: clamp(34px, 9.5vw, 48px) }
+  .oh .ninh p, .oh .fth p { margin-top: 10px; font-size: 16px; padding: 0 }
+  .oh .nnt { margin-inline: calc(var(--p) * -1); padding-inline: var(--p) }
+  .oh .nng { grid-template-columns: 1fr 1fr; gap: 28px 10px }
+  .oh .nnn { flex-direction: column; gap: 0 }
+  .oh .ftc { gap: 16px }
+  .oh .ftg { flex: 1 1 100% }
+  .oh .ftq button { flex: 1; min-width: 0; padding: 0 }
+  .oh .kgc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--p) * -1); padding-inline: var(--p) }
+  .oh .kgc::-webkit-scrollbar { display: none }
+  .oh .kgc button { flex: none; padding: 0 16px }
+  .oh .ftr { gap: 8px }
+  .oh .fti { aspect-ratio: 3 / 5; border-radius: 12px }
+  .oh .ftz { left: 10px; bottom: 8px; font-size: clamp(54px, 17vw, 96px) }
+  .oh .ftn { display: block; font-size: 14px; line-height: 1.25 }
+  .oh .ftn em { display: block; font-size: 13px }
+  .oh .ftk { font-size: 13px }
+  .oh .fta { display: none }
+  .oh .ftm { display: block; margin-top: 6px; font-size: 13px; line-height: 1.3; font-weight: 560 }
+  .oh .wkh h2 { font-size: clamp(30px, 8.4vw, 44px) }
+  .oh .wkd { margin-top: 12px; overflow-x: auto; scrollbar-width: none }
+  .oh .wkd button { min-width: 44px; padding: 0 6px }
+  .oh .wkp { display: flex; flex-direction: column; gap: 12px; width: 78vw }
+  .oh .wki { height: auto; flex: 1 1 auto; min-height: 0; aspect-ratio: auto; width: 100% }
+  .oh .wkx { flex: none; justify-content: flex-start }
+  .oh .wkx h3 { font-size: 22px }
+  .oh .wkm { margin-top: 10px; padding-top: 8px; font-size: 15px }
+  .oh .wks { display: flex; flex-direction: column; gap: 6px; margin-top: 8px }
+  .oh .wks a { display: flex; align-items: center; gap: 10px }
+  .oh .wks span { flex: none; width: 40px; height: 40px; border-radius: 8px }
+  .oh .wks b { margin: 0; font-size: 13px; flex: 1 }
+  .oh .wks em { font-size: 13px }
+  .oh .ed { top: 68px; height: auto }
+  .oh .edc { grid-template-columns: 1fr; height: auto }
+  .oh .edi { aspect-ratio: 1 }
+  .oh .edx { padding: 20px }
+  .oh .edx h3 { font-size: clamp(40px, 12vw, 60px) }
+  .oh .edg { gap: 6px; margin: 16px 0 }
+  .oh .edg b, .oh .edg em { display: none }
+  .oh .svl { grid-template-columns: 1fr 1fr; gap: 28px 16px }
+  .oh .svl li { --d: 0s !important }
+}
+.oh .ed.nost { position: relative; top: auto; margin-bottom: 16px }
+.oh .ed.nost .edc { transform: none !important }
+@media (prefers-reduced-motion: reduce) {
+  .oh .nin .nnk { opacity: 1 }
+  .oh .nni .nnz { clip-path: none; opacity: 0; transition: opacity .2s ease }
+  .oh .nnk:hover .nnz, .oh .nnk.mid .nnz, .oh .nnk:focus-visible .nnz { opacity: 1 }
+  .oh .nnu, .oh .fts { transition: none }
+  .oh .ed { position: relative; top: auto }
+  .oh .svl svg { opacity: 1; transition: none }
+  .oh .svl svg * { stroke-dashoffset: 0; transition: none }
+}
+
+/* the swap story's rolling letter uses the same condensed face as the size question */
+.oh .lq { font-family: var(--disp); letter-spacing: -.01em }
+.oh .lq b { font-weight: 570; font-stretch: 55% }

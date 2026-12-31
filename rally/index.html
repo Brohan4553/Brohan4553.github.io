@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rally</title>
+<meta name="description" content="Rally, a tennis and padel club app concept: book courts, keep an hours balance that rolls over, find a game at your level.">
+<meta name="theme-color" content="#0D2B22">
+<link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="r-skip" href="#r-app">Skip to content</a>
+<header class="r-hd">
+  <a class="r-logo" href="#/" aria-label="Rally, home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="M5.2 9.6c4.4 1.6 7.2 5.8 6.7 10.6M22.8 18.4c-4.4-1.6-7.2-5.8-6.7-10.6"/></svg><b>Rally</b></a>
+  <nav class="r-nav" aria-label="Main">
+    <a href="#/book" data-nav="book">Book a court</a><a href="#/play" data-nav="play">Find a game</a><a href="#/coaches" data-nav="coaches">Coaches</a><a href="#/ladder" data-nav="ladder">Ladder</a><a href="#/plans" data-nav="plans">Plans</a>
+  </nav>
+  <div class="r-hd-r">
+    <a class="r-chip-h" href="#/hours" data-nav="hours" aria-label="Your hours"><span class="r-chip-tick" aria-hidden="true"></span><b data-hrs>0</b><span>hours</span></a>
+    <a class="r-btn r-b-ghost r-only-d" href="#/me" data-nav="me">My bookings <em data-badge hidden></em></a>
+    <a class="r-btn r-b-amber r-only-d" href="#/book">Book</a>
+  </div>
+</header>
+<main id="r-app" tabindex="-1"></main>
+<footer class="r-ft">
+  <div class="r-ft-in">
+    <div class="r-ft-board" aria-label="Club hours">
+      <p class="r-ft-h">Open every day, 6am to 11pm</p>
+      <div class="r-ft-rows">
+        <div><span>Clay 1 to 3</span><span>Outdoor, lit</span></div><div><span>Hard 4</span><span>Outdoor, lit</span></div><div><span>Hard 5 and 6</span><span>Indoor</span></div><div><span>Padel 1 to 4</span><span>Indoor glass</span></div><div><span>Padel 5 and 6</span><span>Rooftop, lit</span></div>
+      </div>
+    </div>
+    <div class="r-ft-cols">
+      <div><p class="r-ft-h">Play</p><a href="#/book">Book a court</a><a href="#/play">Find a game</a><a href="#/coaches">Coaches and lessons</a><a href="#/ladder">Padel ladder</a></div>
+      <div><p class="r-ft-h">Yours</p><a href="#/hours">Hours</a><a href="#/me">My bookings</a><a href="#/plans">Plans and packs</a><a href="#/faq">Questions</a></div>
+      <div><p class="r-ft-h">The club</p><p>Plot 14, Khayaban-e-Seher, Karachi</p><p>Desk 7am to 10pm</p></div>
+    </div>
+    <p class="r-ft-note">Rally is a design concept by Muhammad Burhan. The club, people, prices and bookings are samples. Photos from Unsplash.</p>
+  </div>
+</footer>
+<nav class="r-tabs" aria-label="App">
+  <a href="#/" data-nav="home">${ic}<span>Home</span></a>
+</nav>
+<dialog id="r-sheet" class="r-sheet"></dialog>
+<div id="r-toast" class="r-toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script>
+  /* bottom tabs on phones */
+  (() => { const { ic } = window.RB; document.querySelector('.r-tabs').innerHTML = [['home', '#/', 'home', 'Club'], ['book', '#/book', 'court', 'Book'], ['play', '#/play', 'play', 'Play'], ['coaches', '#/coaches', 'coach', 'Coaches'], ['me', '#/me', 'me', 'Me']].map(([n, h, i, t]) => `<a href="${h}" data-nav="${n}">${ic(i)}<span>${t}</span>${n === 'me' ? '<em data-badge hidden></em>' : ''}</a>`).join(''); })();
+</script>
+<script src="home.js"></script>
+<script src="book.js"></script>
+<script src="play.js"></script>
+<script src="more.js"></script>
+<script>window.RB.render();</script>
+</body>
+</html>
