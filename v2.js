@@ -78,10 +78,8 @@ V.home = () => `<section class="hero" aria-labelledby="hero-h">
   <div class="hero-t wrap">
     <p class="st"><i></i>Open to freelance and full-time work</p>
     <h1 id="hero-h" tabindex="-1"><span class="ln"><span>Product designer</span></span> <span class="ln"><span>and builder.</span></span></h1>
-    <div class="hero-b"><p class="lead">I design web and mobile products from the first question to a working build, and use AI-assisted development to build what I design.</p><div class="acts"><a class="btn pr" href="#work-s">See selected work</a><a class="btn" href="#contact">Email me</a></div></div>
+    <div class="hero-b"><p class="lead">I design web and mobile products from the first question to a working build, and use AI-assisted development to build what I design.</p><div class="acts"><a class="btn pr" href="#work-s">See the work</a><a class="btn" href="#contact">Email me</a></div></div>
   </div>
-  <div class="rail-w"><ul class="rail" tabindex="0" aria-label="All ${NW} projects. Scroll sideways or use the arrows.">${WORK.map((w, i) => `<li style="--i:${i}"><a class="rc" href="${caseHref(w.id)}" style="--c:${w.c}">${mock(w, i < 3)}<span class="rc-t"><b>${w.name}</b><span>${w.kind}</span></span></a></li>`).join('')}</ul>
-  <div class="rail-c wrap"><div class="rail-p" aria-hidden="true"><i></i></div><button type="button" class="ib" data-rail="-1" aria-label="Earlier projects" disabled>${IC.l}</button><button type="button" class="ib" data-rail="1" aria-label="More projects">${IC.r}</button></div></div>
 </section>
 <section class="sel" id="work-s" aria-labelledby="sel-h"><div class="sh wrap"><h2 id="sel-h">Selected work</h2><p class="ld">Five of ${NW} projects. Each has a case study and a build you can open.</p></div>
   <ol class="stk wrap">${FEAT.map((id, i) => panel(by(id), i)).join('')}</ol>
