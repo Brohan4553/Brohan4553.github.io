@@ -16,10 +16,10 @@ const IC = { r: SV('<path d="m9 5 7 7-7 7"/>'), l: SV('<path d="m15 5-7 7 7 7"/>
 
 /* ---------- content */
 const FEAT = ['drop', 'orvane', 'elsewhere', 'verity', 'flowstate'];
-const V2CASE = ['drop', 'elsewhere', 'ellwork', 'halfsun', 'tendwell', 'habitat', 'rally'];
+const V2CASE = ['drop', 'elsewhere', 'ellwork', 'halfsun', 'tendwell', 'habitat', 'rally', 'averin'];
 const caseHref = id => V2CASE.includes(id) ? `#${id}` : `cases.html#${id}`;
 const build = w => w.path || `${w.id}/index.html`;
-const GROUPS = [['all', 'All'], ['shop', 'Shops and booking', ['drop', 'ellwork', 'orvane', 'halfsun', 'elsewhere', 'habitat']], ['tool', 'Tools and back office', ['tendwell', 'verity', 'flowstate', 'mindspace']], ['app', 'Everyday apps', ['ebb', 'rally']]];
+const GROUPS = [['all', 'All'], ['shop', 'Shops and booking', ['drop', 'ellwork', 'orvane', 'halfsun', 'elsewhere', 'habitat', 'averin']], ['tool', 'Tools and back office', ['tendwell', 'verity', 'flowstate', 'mindspace']], ['app', 'Everyday apps', ['ebb', 'rally']]];
 const SVC = [
   ['Product design', ['Shops and marketplaces', 'Booking flows', 'Back-office tools'], 'elsewhere'],
   ['UX', ['Finding the real problem', 'User flows', 'UX reviews'], 'verity'],
@@ -99,7 +99,7 @@ V.work = () => { const g = GROUPS.find(x => x[0] === WF), list = g[2] ? WORK.fil
   <p class="cnt" role="status">${list.length} projects</p><ul class="grid">${list.map(card).join('')}</ul></div>${contact()}`; };
 
 V.study = w => { const c = CASE[w.id], J = JOURN[w.id] || [], nx = WORK[(WORK.indexOf(w) + 1) % N];
-  const S = [['s-overview', 'Overview'], ['s-problem', 'The problem'], ['s-who', 'Who it is for'], ['s-flow', 'The user flow'], ['s-ia', 'How it is organised'], ['s-solution', 'The solution'], ...J.map((j, i) => [`s-j${i}`, j[0]]), ['s-decisions', 'Decisions'], ['s-system', 'Design system'], ['s-structure', 'Structure first'], ['s-outcome', 'Outcome'], ['s-next', 'What I would test next']];
+  const S = [['s-overview', 'Overview'], ['s-problem', 'The problem'], ['s-who', 'Who it is for'], ['s-flow', 'The user flow'], ['s-ia', 'How it is organised'], ['s-solution', 'The solution'], ...J.map((j, i) => [`s-j${i}`, j[0]]), ['s-decisions', 'Decisions'], ['s-system', 'Design system'], ...(c.wire ? [['s-structure', 'Structure first']] : []), ['s-outcome', 'Outcome'], ['s-next', 'What I would test next']];
   const sec = (id, t, body, x = '') => `<section class="cs-s ${x}" id="${id}" aria-labelledby="${id}-h"><h2 id="${id}-h">${t}</h2>${body}</section>`;
   return `<article class="cs" style="--c:${w.c};--ac:${c.tx || '#fff'}">
   <header class="cs-h wrap"><a class="bk" href="#work">${IC.l} All work</a>${tags(w)}<h1 tabindex="-1">${w.name}</h1><p class="lead">${w.line}</p><div class="acts"><a class="btn pr" href="${build(w)}">${w.open}</a><a class="btn" href="#s-j0" data-to="s-j0">See the journeys</a></div></header>
@@ -115,7 +115,7 @@ V.study = w => { const c = CASE[w.id], J = JOURN[w.id] || [], nx = WORK[(WORK.in
   ${J.map(([t, x, items], i) => sec(`s-j${i}`, t, `<p>${x}</p><div class="jn" data-jn><div class="jn-ph" aria-hidden="true"><div class="phn">${items.map((it, k) => `<img class="${k ? '' : 'on'}" src="${src(it[0])}" alt="" ${dims(it[0])} loading="lazy" decoding="async">`).join('')}</div></div><ol class="jn-l">${items.map(([n, h, d, hash], k) => `<li class="${k ? '' : 'on'}" data-k="${k}"><span class="n">${k + 1}</span><div><h3>${h}</h3><p>${d}</p>${hash ? `<a class="lk" href="${build(w)}${hash}">Open this screen in the build ${IC.r}</a>` : ''}<span class="jn-im">${im(n, `${w.name} on a phone: ${h}`)}</span></div></li>`).join('')}</ol></div>`, 'cs-j')).join('')}
   ${sec('s-decisions', 'Decisions, and what they cost', w.dec.map(([h, t, no, i, alt, cost]) => `<div class="dc"><div class="dc-im ${mob(i) ? 'm' : ''}">${im(i, alt)}</div><div><h3>${h}</h3><p>${t}</p>${no ? `<p class="aux"><b>Not chosen</b> ${no}</p>` : ''}${cost ? `<p class="aux"><b>What it costs</b> ${cost}</p>` : ''}</div></div>`).join(''))}
   ${sec('s-system', 'Design system', `<ul class="pal">${c.sys.colors.map(([h, n]) => `<li><i style="background:${h}"></i><b>${n}</b><span>${h}</span></li>`).join('')}</ul><div class="typ">${c.sys.fonts.map(([f, , use]) => `<div class="ty"><span class="aa" style="font-family:'${f}'">Aa</span><div><b>${f}</b><p>${use}</p><p class="abc" style="font-family:'${f}'">ABCDEFGHIJKLM abcdefghijklm 0123456789</p></div></div>`).join('')}</div><h3>Parts</h3><ul class="chips">${c.sys.parts.map(p => `<li>${p}</li>`).join('')}</ul>`)}
-  ${sec('s-structure', 'Structure first', `<p>The same screens with colour, type and photos taken out. If the layout works in grey, it works in colour.</p><div class="wf">${c.wire.map(n => `<figure class="${mob(n) ? 'm' : ''}">${im(n, `${w.name} as a wireframe`)}</figure>`).join('')}</div>`)}
+  ${!c.wire ? '' : sec('s-structure', 'Structure first', `<p>The same screens with colour, type and photos taken out. If the layout works in grey, it works in colour.</p><div class="wf">${c.wire.map(n => `<figure class="${mob(n) ? 'm' : ''}">${im(n, `${w.name} as a wireframe`)}</figure>`).join('')}</div>`)}
   ${sec('s-outcome', 'Outcome', `<p>${w.name} is a concept with a working build. It has not launched and has no users yet.</p><h3>What exists</h3><ul class="dlv"><li>A working build on phone and desktop: ${c.ia[1].map(x => x[0].toLowerCase()).join(', ')}</li><li>The user flow, the structure and wireframes</li><li>A small design system: colours, type and the parts listed above</li></ul><h3>What it is based on</h3><p>${w.basis}</p>`)}
   ${sec('s-next', 'What I would test next', `<p>Proposed measures. Nothing here has been run yet.</p><ul class="tst">${w.next.map(([q, m]) => `<li><b>${q}</b><span>${m}</span></li>`).join('')}</ul>`)}
   </div></div>
