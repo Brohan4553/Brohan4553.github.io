@@ -213,7 +213,7 @@ const menu = () => {
   const r = risky().length;
   $('#menu').innerHTML = `<a href="#apps">${ic('link')}<span>What sites can spend<small>${r ? `${r} needs a look` : `${apprs().length} allowed`}</small></span></a>
     <a href="#recv">${ic('qr')}<span>Receive<small>Your addresses</small></span></a>
-    <a href="#earn">${ic('leaf')}<span>Earn<small>Sample rates</small></span></a>
+    <a href="#earn">${ic('leaf')}<span>Earn<small>Rewards on coins you hold</small></span></a>
     <a href="#safe">${ic('shield')}<span>Safety and recovery<small>${safeLeft()} left to do</small></span></a><hr>
     <button data-intro>${ic('play')}<span>Show the introduction</span></button>
     <button data-restart>${ic('redo')}<span>Start again<small>Clears what you changed</small></span></button>`;

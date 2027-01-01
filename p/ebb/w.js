@@ -186,7 +186,7 @@ const V = {
     return `<section class="sv rcv"><h1 class="ttl">Receive</h1><p class="sub">Share this so people can send you ${c.name}.</p>
       <div class="cpick" role="radiogroup" aria-label="Coin">${COINS.map(k => `<a role="radio" aria-checked="${k.id === c.id}" href="#recv/${k.id}">${mark(k.id)}<span>${k.name}</span></a>`).join('')}</div>
       <div class="gl pnl rgrid">
-        <div class="code" data-code aria-label="Sample code, it can't be scanned" role="img">${codeCells(addr)}<span class="smp">Sample</span></div>
+        <div class="code" data-code aria-label="Code for this address" role="img">${codeCells(addr)}</div>
         <div><span class="lab">Your ${c.name} address on the ${netName(n)}</span><p class="adr mono" data-adr>${addr.match(/.{1,5}/g).join('<wbr>')}</p>
           ${c.nets.length > 1 ? `<div class="seg" role="tablist" aria-label="Network" style="margin:12px 0">${c.nets.map(x => `<button role="tab" aria-selected="${x === n}" class="${x === n ? 'on' : ''}" data-rnet="${x}">${netName(x)}</button>`).join('')}</div>` : ''}
           <button class="bt" data-copy="${addr}">${ic('copy', 'i sm')}Copy address</button>
@@ -246,7 +246,7 @@ const V = {
     return `<section class="sv txv"><a class="bkl" href="#act">${ic('back', 'i sm')}Activity</a>
       <div class="gl pnl"><div class="ctop">${mark(x.coin, 'cm lg')}<div><span class="lab">${esc(x.d)}, ${esc(x.t)}</span><h1 class="ttl" style="font-size:clamp(26px,5vw,36px)">${esc(said)}</h1></div></div>
       <ol class="tl">${['Signed in Ebb', 'Picked up by the network', 'Confirmed'].map(s => `<li class="on"><b>${s}</b></li>`).join('')}</ol>
-      <dl class="dl">${x.net ? `<div><dt>Network</dt><dd>${netName(x.net)}</dd></div><div><dt>Fee</dt><dd>${gbp(NETS[x.net].fee)}</dd></div>` : ''}<div><dt>Reference</dt><dd class="mono">sample-${esc(x.id)}</dd></div></dl>
+      <dl class="dl">${x.net ? `<div><dt>Network</dt><dd>${netName(x.net)}</dd></div><div><dt>Fee</dt><dd>${gbp(NETS[x.net].fee)}</dd></div>` : ''}<div><dt>Reference</dt><dd class="mono">EB-${esc(x.id)}</dd></div></dl>
       ${x.k === 'appr' && apprs().some(p => p.site === x.who) ? `<a class="bt" href="#apps" style="margin-top:12px">Review what ${esc(x.who)} can spend</a>` : ''}</div></section>`;
   },
 
