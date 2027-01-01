@@ -682,3 +682,5 @@ body { background: var(--bg); color: var(--tx) }
 }
 @media (prefers-reduced-motion: reduce) { .vd-l, .vd-k, .vd-tag, .vd-lead, .vd-acts { animation: none } .vd-sig { animation: none; clip-path: none } }
 .xp { padding-top: 0 }
+.fn { grid-template-columns: 2fr 1fr 1fr 1fr } @media (max-width: 760px) { .fn { grid-template-columns: 1fr 1fr } .fn > p { grid-column: 1 / -1 } }
+.mail a.btn { font-size: 15px; font-weight: 600; letter-spacing: 0; line-height: 1.2 }
