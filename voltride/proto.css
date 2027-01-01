@@ -1,0 +1,34 @@
+/* Prototype shell for the portfolio copy, plus the last design fixes on the improved screens. */
+html.proto body{margin:0;min-height:100svh;background:radial-gradient(1200px 700px at 20% -10%,#15264a,transparent),#070d1b}
+.proto .pbar{position:fixed;z-index:50;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px;border-radius:14px;background:rgba(18,30,55,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);font:600 14px/1 system-ui,sans-serif;color:#e8ecf4;white-space:nowrap}
+.proto .pbar span{display:flex;gap:2px}
+.proto .pbar a{color:#9aa6bd;text-decoration:none;padding:9px 11px;border-radius:10px;transition:background .15s,color .15s}
+.proto .pbar a[aria-current]{background:rgba(226,190,106,.16);color:#E2BE6A}
+@media (hover:hover){.proto .pbar a:hover{color:#fff}}
+.proto .stage{min-height:100svh;display:grid;place-items:center;padding:78px 16px 28px;box-sizing:border-box}
+/* design fixes: no pills, tighter shapes, clear press states */
+.proto .after .chip{border-radius:12px}
+.proto .after .btn{border-radius:14px}
+.proto .after [class*="tabs"],.proto .after [class*="seg"]{border-radius:12px}
+.proto .after [class*="tabs"]>*,.proto .after [class*="seg"]>*{border-radius:9px}
+.proto .after .st-row{transition:background .12s,transform .12s}
+.proto .after .st-row:active{transform:scale(.985)}
+@media (hover:hover){.proto .after .st-row:hover{background:rgba(255,255,255,.04)}}
+.proto .after .sel{outline:1.5px solid #E2BE6A;outline-offset:-1.5px;border-radius:12px}
+.proto .hide-err{display:none}
+.ptoast{position:absolute;left:16px;right:16px;bottom:96px;background:#E8F6EE;color:#0B1428;font:600 14px/1.35 system-ui,sans-serif;padding:12px 14px;border-radius:12px;transform:translateY(140%);opacity:0;transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .3s}
+.ptoast.on{transform:none;opacity:1}
+/* motion: screens arrive with a stagger, leave with a quick fade */
+@media (prefers-reduced-motion:no-preference){
+.proto .stage .frame{animation:pIn .6s cubic-bezier(.23,1,.32,1) both}
+.proto .stage .screen>*{animation:pRise .5s cubic-bezier(.23,1,.32,1) both}
+.proto .stage .screen>*:nth-child(2){animation-delay:.05s}.proto .stage .screen>*:nth-child(3){animation-delay:.1s}.proto .stage .screen>*:nth-child(4){animation-delay:.15s}.proto .stage .screen>*:nth-child(5){animation-delay:.2s}
+.proto .st-row{animation:pRise .45s cubic-bezier(.23,1,.32,1) both}.proto .st-row:nth-child(2){animation-delay:.24s}.proto .st-row:nth-child(3){animation-delay:.3s}
+html.proto.leave body{opacity:0;transition:opacity .18s}
+}
+@keyframes pIn{from{opacity:0;transform:translateY(18px) scale(.98)}}
+@keyframes pRise{from{opacity:0;transform:translateY(10px)}}
+/* the booking page is a full page: hold it in the same phone frame on desktop */
+@media (min-width:560px){html.proto.clock body{width:390px;height:844px;margin:78px auto 28px;border-radius:44px;overflow:auto;border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 60px rgba(0,0,0,.45);transform:translateZ(0);background:var(--bg,#0B1428)}html.proto.clock .pbar{position:fixed}}
+/* phones: the app fills the screen, no frame, no screen bar (the app's own tabs do that job) */
+@media (max-width:559px){.proto .pbar{display:none}.proto .stage{padding:0;display:block}.proto .stage .frame{width:100%;height:100svh;border-radius:0;border:0;box-shadow:none}}
