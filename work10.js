@@ -3,8 +3,8 @@
 {
   const tags = ['Product design', 'UX and UI', 'Build'];
   const voltride = {
-    id: 'voltride', real: true, name: 'Voltride', kind: 'EV charging app, redesigned', open: 'Open the prototype', path: 'voltride/home.html', tags, c: '#0B1428',
-    line: 'Find a charger that fits your car, reserve a bay and pay with the wallet you already use.',
+    id: 'voltride', real: true, name: 'Voltride', kind: 'EV charging: drivers, station partners and admin', open: 'Open the full app', path: 'voltride-app/index.html', tags, c: '#0B1428',
+    line: 'One working app for drivers who charge, station partners who list their chargers, and the admin team that runs it all.',
     hook: 'Voltride is an electric vehicle charging app I designed and built in React Native with Expo. Drivers find stations, check that the connector fits their car, reserve a bay and pay. Station partners apply and manage their chargers, and an admin console reviews them. I then redesigned four of its main screens and the bay booking, keeping the content and flow and changing the hierarchy.',
     problem: 'EV drivers in Pakistan drive to a charger without knowing if it fits their car or if a bay is free when they arrive. Payment is another step, often in cash. In the first version of the app, everything on a screen had the same weight: gold pills, gold buttons and gold selected tabs competed, and status was shown only by a coloured dot.',
     who: 'Drivers of electric cars like the BYD Atto 3 who charge away from home, and the stations that want to be found and booked.',
