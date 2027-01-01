@@ -85,14 +85,26 @@ const DOES = ['Product design', 'Online shops', 'Booking flows', 'Mobile apps', 
 const WALL = () => { const L = WORK.filter(w => !['wellnest', 'voltway', 'moneta'].includes(w.id)), rows = [0, 1, 2].map(r => L.filter((_, i) => i % 3 === r));
   const tile = w => `<a class="wt" href="${caseHref(w.id)}" style="--c:${w.c}"><img src="img/f-${w.id}-d.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><span>${w.name}</span></a>`;
   return `<div class="wall" aria-label="All ${L.length} projects"><div class="wall-p">${rows.map((r, i) => `<div class="wr" style="--d:${i % 2 ? 'reverse' : 'normal'};--s:${70 + i * 12}s"><div class="wtk">${r.map(tile).join('')}${r.map(tile).join('').replaceAll('<a class="wt"', '<a class="wt" aria-hidden="true" tabindex="-1"')}</div></div>`).join('')}</div></div>` };
-V.home = () => `<section class="st0" aria-labelledby="hero-h">
+const HV = (location.search.match(/hero=(a|b|old)/) || [])[1] || 'b';
+const HERO_A = () => `<section class="st0 va" aria-labelledby="hero-h"><div class="st0-in wrap">
+    <div class="intro"><p><b>Muhammad Burhan</b><span class="st"><i></i>Open to freelance and full-time work</span></p></div>
+    <h1 id="hero-h" tabindex="-1" class="va-h"><span class="va-l">Product</span> <span class="va-l">designer</span></h1>
+    <div class="va-b"><p class="lead">I make apps and websites that feel simple to use, from the first question to a working build.</p><div class="acts"><a class="btn pr" href="#work-s">See the work</a><a class="btn" href="#contact">Email me</a></div></div>
+  </div></section>`;
+const HERO_B = () => `<section class="st0 vb" aria-labelledby="hero-h"><div class="st0-in wrap vb-g">
+    <div class="vb-t"><div class="intro"><p><b>Muhammad Burhan</b><span class="st"><i></i>Open to freelance and full-time work</span></p></div>
+    <h1 id="hero-h" tabindex="-1" class="st0-h"><span class="ln"><span>Product</span></span><span class="ln"><span>designer</span></span></h1>
+    <div class="st0-b"><p class="lead">I make apps and websites that feel simple to use, from the first question to a working build.</p><div class="acts"><a class="btn pr" href="#work-s">See the work</a><a class="btn" href="#contact">Email me</a></div></div></div>
+    <figure class="vb-f"><div class="vb-ph" role="img" aria-label="Ebb's home screen, first as a wireframe, then finished"><img src="${src('h-eb-wire')}" alt="" width="780" height="1688"><img class="vb-dn" src="${src('h-eb-done')}" alt="" width="780" height="1688" fetchpriority="high"><i class="vb-ln"></i></div><figcaption>Ebb, from wireframe to screen. Move across it to compare.</figcaption></figure>
+  </div></section>`;
+V.home = () => (HV === 'a' ? HERO_A() : HV === 'b' ? HERO_B() : `<section class="st0" aria-labelledby="hero-h">
   <div class="st0-ph" aria-hidden="true">${['orvane', 'voltride', 'drop'].map((id, i) => `<figure class="ph" style="--k:${i}">${im('p-' + id, '', i === 1 ? 'fetchpriority="high"' : 'loading="eager"')}</figure>`).join('')}</div>
   <div class="st0-in wrap">
     <div class="intro"><p><b>Muhammad Burhan</b><span class="st"><i></i>Open to freelance and full-time work</span></p></div>
     <h1 id="hero-h" tabindex="-1" class="st0-h"><span class="ln"><span>Product</span></span><span class="ln"><span>designer</span></span></h1>
     <div class="st0-b"><p class="lead">I make apps and websites that feel simple to use, from the first question to a working build.</p><div class="acts"><a class="btn pr" href="#work-s">See the work</a><a class="btn" href="#contact">Email me</a></div></div>
   </div>
-</section>
+</section>`) + `
 <section class="shw" id="work-s" aria-labelledby="sel-h"><h2 id="sel-h" class="sr">Selected work</h2>${SHOW.map(id => { const w = by(id); return `<article class="pj" style="--c:${w.c}" aria-labelledby="sc-${id}"><div class="sc-in wrap">
   <div class="sc-t"><p class="sc-k">${w.real ? 'Working app, ' : ''}${esc(w.kind)}</p><h3 id="sc-${id}">${w.name}</h3><p class="sc-l">${esc(w.line)}</p>
   <div class="acts"><a class="btn pr" href="${caseHref(id)}">Read the case study</a><a class="btn" href="${build(w)}">${w.open || 'Open ' + w.name}</a></div></div>
@@ -160,6 +172,14 @@ const St0 = (() => { let ph = [], q = 0, x = 0, y = 0;
   const draw = () => { q = 0; ph.forEach((p, i) => { const k = 8 + i * 7; p.style.translate = `${(x * k).toFixed(1)}px ${(y * k).toFixed(1)}px` }) };
   addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !ph[0]?.isConnected) return; x = e.clientX / innerWidth - .5; y = e.clientY / innerHeight - .5; q ||= requestAnimationFrame(draw) }, { passive: true });
   return { on(root) { ph = matchMedia('(prefers-reduced-motion: reduce)').matches ? [] : $$('.st0-ph .ph', root) } } })();
+/* opening A and B */
+const Hero4 = (() => { let h, f, q = 0, px = 0;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  addEventListener('pointermove', e => { if (!h?.isConnected || e.pointerType !== 'mouse' || calm()) return; px = e.clientX / innerWidth - .5; q ||= requestAnimationFrame(() => { q = 0; h.style.setProperty('--nx', (px * -60).toFixed(1) + 'px') }) }, { passive: true });
+  const set = (e) => { const r = f.getBoundingClientRect(); const k = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); f.classList.add('man'); f.style.setProperty('--wp', (k * 100).toFixed(1) + '%') };
+  return { on(root) { h = $('.va-h', root); f = $('.vb-ph', root); if (!f) return;
+    f.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) set(e) });
+    f.addEventListener('pointerdown', e => { f.setPointerCapture(e.pointerId); set(e) }); } } })();
 /* What I do: hovering a row floats a preview of the project it points to, trailing the pointer */
 const Pv = (() => { let img, x = 0, y = 0, cx = 0, cy = 0, run = 0;
   const loop = () => { cx += (x - cx) * .18; cy += (y - cy) * .18; img.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${((x - cx) * .04).toFixed(2)}deg)`; run = Math.abs(x - cx) + Math.abs(y - cy) > .3 ? requestAnimationFrame(loop) : 0 };
@@ -231,7 +251,7 @@ function go() { let h = location.hash.slice(1) || 'home'; if (h === 'main') retu
     document.title = (page === 'home' ? '' : (w ? `${w.name} case study, ` : 'Work, ')) + 'Muhammad Burhan' + (page === 'home' ? ', product designer and builder' : '');
     amb.style.setProperty('--amb', w ? CASE[w.id].tx || w.c : WORK[0].c); delete amb.dataset.lock;
     if (w && CASE[w.id].sys && !document.getElementById('cf-' + w.id)) { const l = document.createElement('link'); l.id = 'cf-' + w.id; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?' + CASE[w.id].sys.fonts.map(f => 'family=' + f[1]).join('&') + '&display=swap'; document.head.append(l) }
-    $$('[data-gal]', main).forEach(b => galDraw(b)); Rail.on(main); HeroFx.on(main); Pv.on(main); Fan.on(main); St0.on(main); measure(); watch(main);
+    $$('[data-gal]', main).forEach(b => galDraw(b)); Rail.on(main); HeroFx.on(main); Pv.on(main); Fan.on(main); St0.on(main); Hero4.on(main); measure(); watch(main);
     typeof Fog !== 'undefined' && Fog.on($('.fog', main));
     if (!to) { scrollTo(0, 0); $('h1', main)?.focus({ preventScroll: true }) } onScroll() }
   else if (!to) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' })
