@@ -39,7 +39,7 @@ svg .f { fill: currentColor; stroke: none }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--ln2); background: var(--gl); color: var(--tx); font: 600 15px/1.2 var(--fs); text-decoration: none; transition: background-color .2s, border-color .2s, transform .15s var(--e) }
 .btn:hover { background: rgba(18, 20, 22, 0.068); border-color: rgba(18, 20, 22, 0.195) }
 .btn:active { transform: scale(.97) }
-.btn.pr { background: var(--tx); color: #F5F5F3; border-color: var(--tx) }
+.btn.pr { background: var(--tx); color: var(--bg); border-color: var(--tx) }
 .btn.pr:hover { background: #2B2F34 }
 .btn svg { width: 16px; height: 16px }
 .ib { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--ln); background: var(--gl); transition: background-color .2s }
@@ -52,7 +52,7 @@ svg .f { fill: currentColor; stroke: none }
 .chips li, .chips button { font-size: 15px; border: 1px solid var(--ln); background: var(--gl); border-radius: 10px; padding: 8px 14px }
 .chips button { display: inline-flex; gap: 6px; align-items: center; transition: background-color .2s, color .2s }
 .chips button span { color: var(--mu); font-variant-numeric: tabular-nums }
-.chips button[aria-pressed="true"] { background: var(--tx); color: #F5F5F3; border-color: var(--tx) }
+.chips button[aria-pressed="true"] { background: var(--tx); color: var(--bg); border-color: var(--tx) }
 .chips button[aria-pressed="true"] span { color: #B9BEC4 }
 
 /* hero: the work first. A heading, then every project in a row that scrolls sideways */
@@ -300,7 +300,7 @@ section { position: relative }
 .ubr .y b::before, .ubr .no b::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: #3DD68C }
 .ubr .no b::before { background: #E0A43A }
 .tree { margin-top: 20px; border: 1px solid var(--ln); border-radius: 18px; padding: 20px 22px; background: var(--gl) }
-.tree .root { display: inline-block; font: 600 18px var(--fd); padding: 6px 12px; border-radius: 10px; background: var(--tx); color: #F5F5F3; margin-bottom: 16px }
+.tree .root { display: inline-block; font: 600 18px var(--fd); padding: 6px 12px; border-radius: 10px; background: var(--tx); color: var(--bg); margin-bottom: 16px }
 .tree > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px }
 .tree > ul > li > b { display: block; font-size: 16px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--ln) }
 .tree li li { font-size: 14.5px; color: var(--mu2); padding: 3px 0 }
@@ -351,7 +351,7 @@ body { background: var(--bg); color: var(--tx) }
 .fog { filter: invert(1) contrast(1.15); mix-blend-mode: multiply; opacity: .9 }
 .end { border-top: 1px solid var(--ln) }
 .chip img { box-shadow: 0 0 0 .03em rgba(18,20,22,.08), 0 .1em .25em rgba(18,20,22,.18) }
-::selection { background: #121416; color: #F5F5F3 }
+::selection { background: #121416; color: var(--bg) }
 
 /* intro (1 Jan, light): the photo gets its own line above the headline */
 .intro { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(18px, 3svh, 32px) }
@@ -439,3 +439,123 @@ body { background: var(--bg); color: var(--tx) }
   .fc span { font-size: 12px }
 }
 .cat { display: inline; text-align: inherit; line-height: inherit; vertical-align: baseline }
+
+/* ---------- 2 Jan: dark, full-screen showcase ---------- */
+:root { --bg: #0A0C0F; --tx: #EEF0F2; --mu: #A3AAB3; --mu2: #C6CBD2; --ln: rgba(255, 255, 255, .1); --ln2: rgba(255, 255, 255, .16); --gl: rgba(255, 255, 255, .045) }
+:focus-visible { outline-color: #EEF0F2 }
+.hd.sc { background: rgba(10, 12, 15, .62) }
+.end { background: #050607 }
+.fog { display: block; filter: none; mix-blend-mode: normal; opacity: 1 }
+
+/* opening: the words rise out of a line, the phones fan up behind them */
+.st0 { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 96px 0 clamp(28px, 6svh, 56px); overflow: hidden }
+.st0-in { position: relative; z-index: 2 }
+.st0-h { font-size: clamp(76px, 15.6vw, 250px); line-height: .84; letter-spacing: -.055em; font-weight: 600; margin: 0 0 clamp(22px, 4svh, 40px) }
+.st0-h .ln { display: block; overflow: hidden; padding-bottom: .07em; margin-bottom: -.07em }
+.st0-h .ln:nth-child(2) { padding-left: 14vw }
+.st0-h .ln > span { display: inline-block; animation: st0-ln 1s var(--e) both }
+.st0-h .ln:nth-child(2) > span { animation-delay: .09s }
+@keyframes st0-ln { from { transform: translateY(104%) } }
+.st0-b { display: grid; gap: 22px; max-width: 36ch; margin-left: auto; margin-right: 4vw; animation: st0-fd .8s .45s var(--e) both }
+.st0-b .lead { font-size: clamp(17px, 1.35vw, 20px); color: var(--mu2) }
+@keyframes st0-fd { from { opacity: 0; transform: translateY(14px) } }
+.st0 .intro { animation: st0-fd .8s .3s var(--e) both }
+.st0-ph { position: absolute; z-index: 1; top: 88px; right: 4vw; width: min(42vw, 560px); height: min(58svh, 620px); pointer-events: none }
+.ph { position: absolute; margin: 0; width: 36%; border-radius: 26px; overflow: hidden; background: #111; box-shadow: 0 30px 70px rgba(0, 0, 0, .55); outline: 1px solid rgba(255, 255, 255, .12); outline-offset: -1px;
+  animation: st0-ph 1.2s calc(.3s + var(--k) * .1s) var(--e) both }
+.ph img { width: 100% }
+.ph:nth-child(1) { left: 2%; top: 12%; --r: -9deg }
+.ph:nth-child(2) { left: 32%; top: 0; --r: 0deg; z-index: 2 }
+.ph:nth-child(3) { left: 62%; top: 12%; --r: 9deg }
+.ph { transform: rotate(var(--r)) }
+@keyframes st0-ph { from { opacity: 0; transform: translateY(45%) rotate(0deg) } to { opacity: 1; transform: translateY(0) rotate(var(--r)) } }
+@media (max-width: 899px) {
+  .st0-ph { top: 80px; right: 50%; translate: 50% 0; width: min(92vw, 420px); height: 46svh }
+  .ph { width: 34%; border-radius: 18px }
+  .st0-h .ln:nth-child(2) { padding-left: 9vw }
+  .st0-b { margin: 0 }
+}
+
+/* selected work: each project takes the whole screen, and the next one slides over it */
+.pj { --bgc: color-mix(in oklab, var(--c) 24%, #07080A); position: relative; background: var(--bgc); min-height: 100svh; display: flex; align-items: center; padding: clamp(84px, 12svh, 128px) 0; overflow: hidden; border-radius: 28px 28px 0 0; box-shadow: 0 -30px 60px rgba(0, 0, 0, .35) }
+@media (min-width: 900px) and (min-height: 700px) { .pj { position: sticky; top: 0 } }
+.sc-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center }
+.pj:nth-of-type(even) .sc-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr) }
+.pj:nth-of-type(even) .sc-v { order: -1; margin: 0 0 0 calc(var(--p) * -1 - 4vw) }
+.sc-k { color: color-mix(in oklab, var(--c) 40%, #fff); font-size: 15px; font-weight: 600 }
+.pj h3 { font-size: clamp(60px, 9vw, 152px); letter-spacing: -.055em; line-height: .88; margin: 14px 0 22px; color: #F4F5F6 }
+.sc-l { color: var(--mu2); max-width: 34ch; font-size: clamp(17px, 1.35vw, 20px) }
+.pj .acts { margin-top: 30px }
+.sc-v { position: relative; margin-right: calc(var(--p) * -1 - 4vw) }
+.sc-d { margin: 0; border-radius: 14px; overflow: hidden; background: #111; box-shadow: 0 40px 90px rgba(0, 0, 0, .45); outline: 1px solid rgba(255, 255, 255, .1); outline-offset: -1px }
+.sc-d img { width: 100% }
+.bz { display: flex; gap: 6px; padding: 10px 12px; background: #15171B }
+.bz i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .2) }
+.sc-p { position: absolute; margin: 0; width: 23%; left: -7%; bottom: -12%; border-radius: 22px; overflow: hidden; background: #111; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); outline: 1px solid rgba(255, 255, 255, .14); outline-offset: -1px; transform: rotate(-4deg) }
+.pj:nth-of-type(even) .sc-p { left: auto; right: -5%; transform: rotate(4deg) }
+.sc-p img { width: 100% }
+@media (max-width: 899px) {
+  .pj, .pj:nth-of-type(even) { padding-bottom: 96px }
+  .sc-in, .pj:nth-of-type(even) .sc-in { grid-template-columns: minmax(0, 1fr); gap: 36px }
+  .pj:nth-of-type(even) .sc-v { order: 0; margin: 0 calc(var(--p) * -1) 0 0 }
+  .sc-v { margin-right: calc(var(--p) * -1) }
+  .sc-p, .pj:nth-of-type(even) .sc-p { width: 30%; left: auto; right: 6%; bottom: -16% }
+  .sc-d { border-radius: 12px 0 0 12px }
+}
+
+/* more work: names set large; hovering one shows its screen and dims the rest */
+.ix { position: relative; padding-block: clamp(96px, 14vh, 160px) }
+.ix h2 { font-size: clamp(40px, 5vw, 72px); margin-bottom: clamp(24px, 4vh, 40px) }
+.ix-l a { display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; align-items: center; gap: 24px; padding: clamp(14px, 2vh, 22px) 0; border-top: 1px solid var(--ln); text-decoration: none }
+.ix-l li:last-child a { border-bottom: 1px solid var(--ln) }
+.ix-n { font: 600 clamp(34px, 5.6vw, 88px)/1 var(--fd); letter-spacing: -.045em; transition: transform .4s var(--e), color .25s }
+.ix-k { color: var(--mu); font-size: 15px; text-align: right; max-width: 30ch }
+.ix-l svg { color: var(--mu) }
+@media (hover: hover) and (pointer: fine) {
+  .ix-l a:hover .ix-n { transform: translateX(14px) }
+  .ix-l:hover a:not(:hover) .ix-n { color: color-mix(in srgb, var(--tx) 38%, transparent) }
+}
+@media (max-width: 699px) {
+  .ix-l a { grid-template-columns: minmax(0, 1fr) 18px; gap: 6px 12px }
+  .ix-k { grid-row: 2; text-align: left }
+  .ix-l svg { grid-row: 1 / 3; grid-column: 2 }
+}
+
+/* scroll-linked motion where the browser supports it; otherwise everything simply sits in place */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sc-d { animation: sc-d linear both; animation-timeline: view(); animation-range: entry 0% entry 100% }
+    .sc-p { animation: sc-p linear both; animation-timeline: view(); animation-range: entry 0% cover 45% }
+    .pj:nth-of-type(even) .sc-p { animation-name: sc-p2 }
+    .pj h3 { animation: sc-h linear both; animation-timeline: view(); animation-range: entry 0% entry 100% }
+    .ix-l li { animation: ix-r linear both; animation-timeline: view(); animation-range: entry 0% entry 100% }
+  }
+}
+@keyframes sc-d { from { opacity: .25; transform: translateY(12%) scale(.9) } }
+@keyframes sc-p { from { transform: translateY(60%) rotate(10deg) } to { transform: rotate(-4deg) } }
+@keyframes sc-p2 { from { transform: translateY(60%) rotate(-10deg) } to { transform: rotate(4deg) } }
+@keyframes sc-h { from { opacity: 0; transform: translateX(-10%) } }
+@keyframes ix-r { from { opacity: 0; transform: translateY(50%) } }
+@media (prefers-reduced-motion: reduce) {
+  .st0-h .ln > span, .st0-b, .st0 .intro { animation: none }
+  .ph { animation: st0-fd 1ms both }
+}
+
+.btn.pr { background: #EEF0F2; color: #0A0C0F; border-color: #EEF0F2 }
+@media (min-width: 900px) { .st0-ph { width: min(34vw, 480px); right: 3vw } }
+.btn.pr:hover { background: #fff }
+.abt .big .chp { all: unset; display: inline }
+.abt .big { color: var(--tx) }
+
+/* case study opening: the project's own colour, its name large, its screens layered */
+.cs-o { background: color-mix(in oklab, var(--c) 24%, #07080A); padding: 104px 0 clamp(120px, 16vw, 200px); border-radius: 0 0 28px 28px; overflow: hidden; margin-bottom: clamp(48px, 8vw, 96px) }
+.cs-o .cs-h h1 { font-size: clamp(64px, 11vw, 184px); letter-spacing: -.055em; line-height: .88; margin: 18px 0 20px; animation: st0-fd .9s var(--e) both }
+.cs-o .cs-h .lead { max-width: 40ch; color: var(--mu2); animation: st0-fd .9s .12s var(--e) both }
+.cs-o .cs-h .acts { animation: st0-fd .9s .2s var(--e) both }
+.cs-v { position: relative; margin-top: clamp(40px, 6vw, 72px) }
+.cs-v .sc-d { width: 84%; margin-left: auto; animation: cs-d 1.2s .25s var(--e) both }
+.cs-v .sc-p { width: 21%; left: var(--p); bottom: -14%; animation: cs-p 1.2s .45s var(--e) both }
+@keyframes cs-d { from { opacity: 0; transform: translateY(8%) scale(.94) } }
+@keyframes cs-p { from { opacity: 0; transform: translateY(40%) rotate(8deg) } to { opacity: 1; transform: rotate(-4deg) } }
+@media (max-width: 899px) { .cs-v .sc-d { width: 100% } .cs-v .sc-p { width: 30%; left: auto; right: 6% } }
+@media (prefers-reduced-motion: reduce) { .cs-o .cs-h h1, .cs-o .cs-h .lead, .cs-o .cs-h .acts, .cs-v .sc-d, .cs-v .sc-p { animation: none } }

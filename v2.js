@@ -15,6 +15,7 @@ const SV = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const IC = { r: SV('<path d="m9 5 7 7-7 7"/>'), l: SV('<path d="m15 5-7 7 7 7"/>'), d: SV('<path d="m5 9 7 7 7-7"/>'), ps: SV('<path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>'), pl: SV('<path class="f" d="M8 4.5 19 12 8 19.5z"/>'), cp: SV('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>') };
 
 /* ---------- content */
+const SHOW = ['voltride', 'orvane', 'drop', 'elsewhere', 'habitat'];
 const FEAT = ['drop', 'orvane', 'elsewhere', 'verity', 'flowstate'];
 const V2CASE = ['drop', 'elsewhere', 'ellwork', 'halfsun', 'tendwell', 'habitat', 'rally', 'averin', 'noor', 'ostrey', 'offcut', 'voltride', 'kerb'];
 const caseHref = id => V2CASE.includes(id) ? `#${id}` : `cases.html#${id}`;
@@ -79,21 +80,23 @@ const DOES = ['Product design', 'Online shops', 'Booking flows', 'Mobile apps', 
 const WALL = () => { const L = WORK.filter(w => !['wellnest', 'voltway', 'moneta'].includes(w.id)), rows = [0, 1, 2].map(r => L.filter((_, i) => i % 3 === r));
   const tile = w => `<a class="wt" href="${caseHref(w.id)}" style="--c:${w.c}"><img src="img/f-${w.id}-d.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><span>${w.name}</span></a>`;
   return `<div class="wall" aria-label="All ${L.length} projects"><div class="wall-p">${rows.map((r, i) => `<div class="wr" style="--d:${i % 2 ? 'reverse' : 'normal'};--s:${70 + i * 12}s"><div class="wtk">${r.map(tile).join('')}${r.map(tile).join('').replaceAll('<a class="wt"', '<a class="wt" aria-hidden="true" tabindex="-1"')}</div></div>`).join('')}</div></div>` };
-V.home = () => `<section class="hero" aria-labelledby="hero-h">
-  <div class="hx" aria-hidden="true"><i class="hx-a"></i><i class="hx-b"></i><i class="hx-s"></i></div>
-  <div class="hero-t wrap">
+V.home = () => `<section class="st0" aria-labelledby="hero-h">
+  <div class="st0-ph" aria-hidden="true">${['orvane', 'voltride', 'drop'].map((id, i) => `<figure class="ph" style="--k:${i}">${im('p-' + id, '', i === 1 ? 'fetchpriority="high"' : 'loading="eager"')}</figure>`).join('')}</div>
+  <div class="st0-in wrap">
     <div class="intro"><p><b>Muhammad Burhan</b><span class="st"><i></i>Open to freelance and full-time work</span></p></div>
-    <h1 id="hero-h" tabindex="-1" class="sen">Product designer making apps and websites that feel simple to use.</h1>
-    <div class="hero-b"><p class="lead">I design web and mobile products from the first question to a working build, and use AI-assisted development to build what I design.</p><div class="acts"><a class="btn pr" href="#work-s">See the work</a><a class="btn" href="#contact">Email me</a></div></div>
-    <div class="fan" aria-live="polite">${[0, 1, 2].map(i => `<a class="fc" style="--k:${i}" href="#"><img alt="" width="1600" height="1000" decoding="async"><span></span></a>`).join('')}</div>
+    <h1 id="hero-h" tabindex="-1" class="st0-h"><span class="ln"><span>Product</span></span><span class="ln"><span>designer</span></span></h1>
+    <div class="st0-b"><p class="lead">I make apps and websites that feel simple to use, from the first question to a working build.</p><div class="acts"><a class="btn pr" href="#work-s">See the work</a><a class="btn" href="#contact">Email me</a></div></div>
   </div>
 </section>
-<section class="sel" id="work-s" aria-labelledby="sel-h"><div class="sh wrap"><h2 id="sel-h">Selected work</h2><p class="ld">Five of ${NW} projects. Each has a case study and a build you can open.</p></div>
-  <ol class="stk wrap">${FEAT.map((id, i) => panel(by(id), i)).join('')}</ol>
-  <div class="wrap more"><a class="btn" href="#work">All ${NW} projects ${IC.r}</a></div></section>
+<section class="shw" id="work-s" aria-labelledby="sel-h"><h2 id="sel-h" class="sr">Selected work</h2>${SHOW.map(id => { const w = by(id); return `<article class="pj" style="--c:${w.c}" aria-labelledby="sc-${id}"><div class="sc-in wrap">
+  <div class="sc-t"><p class="sc-k">${w.real ? 'Working app, ' : ''}${esc(w.kind)}</p><h3 id="sc-${id}">${w.name}</h3><p class="sc-l">${esc(w.line)}</p>
+  <div class="acts"><a class="btn pr" href="${caseHref(id)}">Read the case study</a><a class="btn" href="${build(w)}">${w.open || 'Open ' + w.name}</a></div></div>
+  <div class="sc-v" aria-hidden="true"><figure class="sc-d"><span class="bz"><i></i><i></i><i></i></span>${im('f-' + id + '-d')}</figure><figure class="sc-p">${im('p-' + id)}</figure></div>
+</div></article>` }).join('')}</section>
+<section class="ix wrap" aria-labelledby="ix-h"><h2 id="ix-h">More work</h2><ol class="ix-l">${WORK.filter(w => !SHOW.includes(w.id) && !['wellnest', 'voltway', 'moneta'].includes(w.id)).map(w => `<li data-pv="${w.id}"><a href="${caseHref(w.id)}"><span class="ix-n">${w.name}</span><span class="ix-k">${esc(w.kind)}</span>${IC.r}</a></li>`).join('')}</ol><img class="pv" alt="" aria-hidden="true"></section>
 <section class="abt wrap" id="about-s" aria-label="About"><figure class="abt-pic"><img src="img/me.webp" alt="Portrait of Muhammad Burhan" width="800" height="800" loading="lazy"></figure><p class="big">I design web and mobile products <span class="chp">end to end</span>, from the first question to a <span class="chp">working build</span>. I use <span class="chp">AI-assisted development</span> to build what I design, so every project here is something you can open and try.</p></section>
 <section class="do wrap" aria-labelledby="do-h"><h2 id="do-h">What I do</h2><p class="ld">Product design and front-end builds for teams that need a flow designed and working, from apps and dashboards to websites.</p>
-  <ul class="svc">${SVC.map(([n, l, id]) => `<li data-pv="${id}"><h3>${n}</h3><ul class="sl">${l.map(x => `<li>${x}</li>`).join('')}</ul><a class="ev" href="${caseHref(id)}">Seen in ${by(id).name} ${IC.r}</a></li>`).join('')}</ul><img class="pv" alt="" aria-hidden="true" width="1600" height="1000"></section>
+  <ul class="svc">${SVC.map(([n, l, id]) => `<li data-pv="${id}"><h3>${n}</h3><ul class="sl">${l.map(x => `<li>${x}</li>`).join('')}</ul><a class="ev" href="${caseHref(id)}">Seen in ${by(id).name} ${IC.r}</a></li>`).join('')}</ul></section>
 <section class="tl wrap" aria-labelledby="tl-h"><h2 id="tl-h">Tools I use</h2><ul class="chips">${TOOLS.map(t => `<li>${t}</li>`).join('')}</ul></section>
 <section class="hw wrap" aria-labelledby="hw-h"><h2 id="hw-h">How I work</h2><ol class="steps">${STEPS.map(([t, x], i) => `<li><span class="n">${i + 1}</span><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol></section>
 <section class="fq wrap" aria-labelledby="fq-h"><h2 id="fq-h">Questions</h2><div class="qa">${FAQ.map(([q, a]) => `<details><summary>${q}${IC.d}</summary><p>${a}</p></details>`).join('')}</div></section>
@@ -109,9 +112,10 @@ V.study = w => { const c = CASE[w.id], J = JOURN[w.id] || [], nx = WORK[(WORK.in
   const S = [['s-overview', 'Overview'], ['s-problem', 'The problem'], ['s-who', 'Who it is for'], ['s-flow', 'The user flow'], ['s-ia', 'How it is organised'], ['s-solution', 'The solution'], ...J.map((j, i) => [`s-j${i}`, j[0]]), ['s-decisions', 'Decisions'], ['s-system', 'Design system'], ...(c.wire ? [['s-structure', 'Structure first']] : []), ['s-outcome', 'Outcome'], ['s-next', 'What I would test next']];
   const sec = (id, t, body, x = '') => `<section class="cs-s ${x}" id="${id}" aria-labelledby="${id}-h"><h2 id="${id}-h">${t}</h2>${body}</section>`;
   return `<article class="cs" style="--c:${w.c};--ac:${c.tx || '#fff'}">
-  <header class="cs-h wrap"><a class="bk" href="#work">${IC.l} All work</a>${tags(w)}<h1 tabindex="-1">${w.name}</h1><p class="lead">${w.line}</p><div class="acts"><a class="btn pr" href="${build(w)}">${w.open}</a><a class="btn" href="#s-j0" data-to="s-j0">See the journeys</a></div></header>
+  <div class="cs-o"><header class="cs-h wrap"><a class="bk" href="#work">${IC.l} All work</a>${tags(w)}<h1 tabindex="-1">${w.name}</h1><p class="lead">${w.line}</p><div class="acts"><a class="btn pr" href="${build(w)}">${w.open}</a><a class="btn" href="#s-j0" data-to="s-j0">See the journeys</a></div></header>
+  <div class="cs-v wrap" aria-hidden="true"><figure class="sc-d"><span class="bz"><i></i><i></i><i></i></span>${im('f-' + w.id + '-d', '', 'fetchpriority="high"')}</figure><figure class="sc-p">${im('p-' + w.id, '', 'loading="eager"')}</figure></div></div>
   ${gallery(w)}
-  <div class="wrap"><dl class="fx2">${[['Role', c.facts[0][1]], ['Timeline', '2026'], ['Field', w.kind], ['Audience', `<ul class="mini">${c.users.map(u => `<li>${u[0]}</li>`).join('')}</ul>`], ['Scope', w.tags.join(', ')], ['Status', 'Concept with a working build']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
+  <div class="wrap"><dl class="fx2">${[['Role', c.facts[0][1]], ['Timeline', '2026'], ['Field', w.kind], ['Audience', `<ul class="mini">${c.users.map(u => `<li>${u[0]}</li>`).join('')}</ul>`], ['Scope', w.tags.join(', ')], ['Status', w.real ? 'Working app' : 'Concept with a working build']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
   <div class="cs-b wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><ol>${S.map(([id, t]) => `<li><a href="#${id}" data-to="${id}">${t}</a></li>`).join('')}</ol></nav><div class="cs-m">
   ${sec('s-overview', 'Overview', `<p class="say">${w.hook}</p>`)}
   ${sec('s-problem', 'The problem', `<p>${w.problem}</p>${w.src && w.src[0] ? `<p class="aux">${w.src[0]} <a href="${w.src[2]}" target="_blank" rel="noopener">${w.src[1]}</a></p>` : ''}<ul class="pains">${c.pains.map(([t, x]) => `<li><h3>${t}</h3><p>${x}</p></li>`).join('')}</ul>`)}
@@ -145,6 +149,11 @@ const HeroFx = (() => { let q = 0, x = 0, y = 0, hx, sp, tl, chs = [];
   const mv = e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; hx?.classList.add('on'); q ||= requestAnimationFrame(draw) };
   addEventListener('pointermove', mv, { passive: true });
   return { on(root) { hx = $('.hx', root); sp = hx && $('.hx-s', hx); const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; tl = calm ? null : $('.pic', root); chs = calm ? [] : [...root.querySelectorAll('.hero .ch')]; } } })();
+/* opening: the three phones lean a little toward the pointer */
+const St0 = (() => { let ph = [], q = 0, x = 0, y = 0;
+  const draw = () => { q = 0; ph.forEach((p, i) => { const k = 8 + i * 7; p.style.translate = `${(x * k).toFixed(1)}px ${(y * k).toFixed(1)}px` }) };
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !ph[0]?.isConnected) return; x = e.clientX / innerWidth - .5; y = e.clientY / innerHeight - .5; q ||= requestAnimationFrame(draw) }, { passive: true });
+  return { on(root) { ph = matchMedia('(prefers-reduced-motion: reduce)').matches ? [] : $$('.st0-ph .ph', root) } } })();
 /* What I do: hovering a row floats a preview of the project it points to, trailing the pointer */
 const Pv = (() => { let img, x = 0, y = 0, cx = 0, cy = 0, run = 0;
   const loop = () => { cx += (x - cx) * .18; cy += (y - cy) * .18; img.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${((x - cx) * .04).toFixed(2)}deg)`; run = Math.abs(x - cx) + Math.abs(y - cy) > .3 ? requestAnimationFrame(loop) : 0 };
@@ -216,7 +225,7 @@ function go() { let h = location.hash.slice(1) || 'home'; if (h === 'main') retu
     document.title = (page === 'home' ? '' : (w ? `${w.name} case study, ` : 'Work, ')) + 'Muhammad Burhan' + (page === 'home' ? ', product designer and builder' : '');
     amb.style.setProperty('--amb', w ? CASE[w.id].tx || w.c : WORK[0].c); delete amb.dataset.lock;
     if (w && CASE[w.id].sys && !document.getElementById('cf-' + w.id)) { const l = document.createElement('link'); l.id = 'cf-' + w.id; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?' + CASE[w.id].sys.fonts.map(f => 'family=' + f[1]).join('&') + '&display=swap'; document.head.append(l) }
-    $$('[data-gal]', main).forEach(b => galDraw(b)); Rail.on(main); HeroFx.on(main); Pv.on(main); Fan.on(main); measure(); watch(main);
+    $$('[data-gal]', main).forEach(b => galDraw(b)); Rail.on(main); HeroFx.on(main); Pv.on(main); Fan.on(main); St0.on(main); measure(); watch(main);
     typeof Fog !== 'undefined' && Fog.on($('.fog', main));
     if (!to) { scrollTo(0, 0); $('h1', main)?.focus({ preventScroll: true }) } onScroll() }
   else if (!to) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' })
