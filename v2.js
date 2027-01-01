@@ -16,10 +16,10 @@ const IC = { r: SV('<path d="m9 5 7 7-7 7"/>'), l: SV('<path d="m15 5-7 7 7 7"/>
 
 /* ---------- content */
 const FEAT = ['drop', 'orvane', 'elsewhere', 'verity', 'flowstate'];
-const V2CASE = ['drop', 'elsewhere', 'ellwork', 'halfsun', 'tendwell', 'habitat', 'rally', 'averin'];
+const V2CASE = ['drop', 'elsewhere', 'ellwork', 'halfsun', 'tendwell', 'habitat', 'rally', 'averin', 'noor', 'ostrey', 'offcut'];
 const caseHref = id => V2CASE.includes(id) ? `#${id}` : `cases.html#${id}`;
 const build = w => w.path || `${w.id}/index.html`;
-const GROUPS = [['all', 'All'], ['shop', 'Shops and booking', ['drop', 'ellwork', 'orvane', 'halfsun', 'elsewhere', 'habitat', 'averin']], ['tool', 'Tools and back office', ['tendwell', 'verity', 'flowstate', 'mindspace']], ['app', 'Everyday apps', ['ebb', 'rally']]];
+const GROUPS = [['all', 'All'], ['shop', 'Shops and booking', ['drop', 'ellwork', 'orvane', 'halfsun', 'elsewhere', 'habitat', 'averin', 'ostrey']], ['tool', 'Tools and back office', ['tendwell', 'verity', 'flowstate', 'mindspace']], ['app', 'Everyday apps', ['ebb', 'rally', 'noor', 'offcut']]];
 const SVC = [
   ['Product design', ['Shops and marketplaces', 'Booking flows', 'Back-office tools'], 'elsewhere'],
   ['UX', ['Finding the real problem', 'User flows', 'UX reviews'], 'verity'],
@@ -74,12 +74,19 @@ const contact = () => `<footer class="end" id="contact-s"><div class="fog" aria-
 
 /* ---------- pages */
 const V = {};
+const ME = 'img/me.webp';
+const DOES = ['Product design', 'Online shops', 'Booking flows', 'Mobile apps', 'Dashboards', 'Design systems', 'Front-end builds'];
 V.home = () => `<section class="hero" aria-labelledby="hero-h">
-  <div class="hero-t wrap">
+  <div class="hx" aria-hidden="true"><i class="hx-a"></i><i class="hx-b"></i><i class="hx-c"></i><i class="hx-s"></i></div>
+  <div class="hero-t wrap${ME ? ' has-me' : ''}">
+    <div class="hero-c">
     <p class="st"><i></i>Open to freelance and full-time work</p>
-    <h1 id="hero-h" tabindex="-1"><span class="ln"><span>Product designer</span></span> <span class="ln"><span>and builder.</span></span></h1>
+    <h1 id="hero-h" tabindex="-1"><span class="ln"><span class="w"><span style="--d:0">Product</span></span> <span class="w"><span style="--d:1">designer</span></span></span> <span class="ln"><span class="w"><span style="--d:2">and</span></span> <span class="w"><span style="--d:3">builder.</span></span></span></h1>
     <div class="hero-b"><p class="lead">I design web and mobile products from the first question to a working build, and use AI-assisted development to build what I design.</p><div class="acts"><a class="btn pr" href="#work-s">See the work</a><a class="btn" href="#contact">Email me</a></div></div>
+    </div>
+    ${ME ? `<figure class="me"><div class="me-t"><img src="${ME}" alt="Muhammad Burhan" width="800" height="800" fetchpriority="high"></div></figure>` : ''}
   </div>
+  <div class="tick" aria-hidden="true"><div class="tick-r">${[0, 1].map(() => `<span>${DOES.map(t => `<b>${t}</b>`).join('')}</span>`).join('')}</div></div>
 </section>
 <section class="sel" id="work-s" aria-labelledby="sel-h"><div class="sh wrap"><h2 id="sel-h">Selected work</h2><p class="ld">Five of ${NW} projects. Each has a case study and a build you can open.</p></div>
   <ol class="stk wrap">${FEAT.map((id, i) => panel(by(id), i)).join('')}</ol>
@@ -131,6 +138,12 @@ function galDraw(box, dir = 0) { const G = GAL[box.dataset.gal], f = +box.datase
   $$('[data-gf]', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.gf == f)); }
 
 /* ---------- the row of projects in the hero: pictures drift against the scroll, the light takes the colour of the first card */
+const HeroFx = (() => { let q = 0, x = 0, y = 0, hx, sp, tl;
+  const draw = () => { q = 0; if (!hx?.isConnected) return; const r = hx.getBoundingClientRect(); sp.style.transform = `translate(${x - r.left}px, ${y - r.top}px)`;
+    if (tl) { const b = tl.getBoundingClientRect(), dx = (x - b.left - b.width / 2) / innerWidth, dy = (y - b.top - b.height / 2) / innerHeight; tl.style.transform = `perspective(900px) rotateY(${(dx * 14).toFixed(2)}deg) rotateX(${(-dy * 14).toFixed(2)}deg)` } };
+  const mv = e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; hx?.classList.add('on'); q ||= requestAnimationFrame(draw) };
+  addEventListener('pointermove', mv, { passive: true });
+  return { on(root) { hx = $('.hx', root); sp = hx && $('.hx-s', hx); tl = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : $('.me-t', root) } } })();
 const Rail = (() => { let rail = null, q = false, ro = null;
   const draw = () => { q = false; if (!rail || !rail.isConnected) return; const r = rail.getBoundingClientRect(), max = rail.scrollWidth - rail.clientWidth, cards = rail.children; let first = null;
     for (const li of cards) { const b = li.getBoundingClientRect(); if (b.right < r.left - 40 || b.left > r.right + 40) continue; if (!first && b.right > r.left + b.width * .5) first = li;
@@ -181,7 +194,7 @@ function go() { let h = location.hash.slice(1) || 'home'; if (h === 'main') retu
     document.title = (page === 'home' ? '' : (w ? `${w.name} case study, ` : 'Work, ')) + 'Muhammad Burhan' + (page === 'home' ? ', product designer and builder' : '');
     amb.style.setProperty('--amb', w ? CASE[w.id].tx || w.c : WORK[0].c); delete amb.dataset.lock;
     if (w && CASE[w.id].sys && !document.getElementById('cf-' + w.id)) { const l = document.createElement('link'); l.id = 'cf-' + w.id; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?' + CASE[w.id].sys.fonts.map(f => 'family=' + f[1]).join('&') + '&display=swap'; document.head.append(l) }
-    $$('[data-gal]', main).forEach(b => galDraw(b)); Rail.on(main); measure(); watch(main);
+    $$('[data-gal]', main).forEach(b => galDraw(b)); Rail.on(main); HeroFx.on(main); measure(); watch(main);
     typeof Fog !== 'undefined' && Fog.on($('.fog', main));
     if (!to) { scrollTo(0, 0); $('h1', main)?.focus({ preventScroll: true }) } onScroll() }
   else if (!to) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' })

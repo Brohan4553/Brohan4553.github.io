@@ -170,7 +170,7 @@ WORK.push({
   ],
   next: [['Do people stop on a lookalike address and pick the saved one?', 'How often a pasted lookalike is sent anyway, against a wallet that only shows a new-address note'], ['Does the sentence read-back catch wrong amounts?', 'Sends cancelled at the check step, and why'], ['Do people stop old permissions once they can see them?', 'Permissions stopped in the first week, and whether the Home banner or the page led there']]
 });
-const ORDER = ['drop', 'verity', 'orvane', 'flowstate', 'elsewhere', 'mindspace', 'ebb', 'habitat', 'wellnest', 'averin'];
+const ORDER = ['drop', 'verity', 'orvane', 'flowstate', 'elsewhere', 'mindspace', 'ebb', 'habitat', 'wellnest', 'averin', 'noor', 'ostrey', 'offcut'];
 WORK.splice(0, WORK.length, ...ORDER.map(id => WORK.find(w => w.id === id)));
 
 // The deeper parts of each case study. Users and pains are concept assumptions, not research.

@@ -70,7 +70,7 @@
   });
 
   // the new three sit near the front of the rail, after the featured five
-  const ORD = ['drop', 'orvane', 'elsewhere', 'verity', 'flowstate', 'ellwork', 'tendwell', 'halfsun', 'mindspace', 'ebb', 'habitat', 'averin', 'wellnest'];
+  const ORD = ['drop', 'orvane', 'elsewhere', 'verity', 'flowstate', 'ellwork', 'tendwell', 'halfsun', 'mindspace', 'ebb', 'habitat', 'averin', 'ostrey', 'noor', 'offcut', 'wellnest'];
   // Voltway was taken out on 30 Dec; a restaurant ordering project takes its place later
   WORK.splice(0, WORK.length, ...ORD.map(id => WORK.find(w => w.id === id)).filter(Boolean));
 
