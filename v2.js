@@ -17,7 +17,7 @@ const IC = { r: SV('<path d="m9 5 7 7-7 7"/>'), l: SV('<path d="m15 5-7 7 7 7"/>
 /* ---------- content */
 const SHOW = ['voltride', 'orvane', 'drop', 'elsewhere', 'habitat'];
 const FEAT = ['drop', 'orvane', 'elsewhere', 'verity', 'flowstate'];
-const V2CASE = ['drop', 'elsewhere', 'ellwork', 'halfsun', 'tendwell', 'habitat', 'rally', 'averin', 'noor', 'ostrey', 'offcut', 'voltride', 'kerb'];
+const V2CASE = ['orvane', 'verity', 'flowstate', 'mindspace', 'ebb', 'drop', 'elsewhere', 'ellwork', 'halfsun', 'tendwell', 'habitat', 'rally', 'averin', 'noor', 'ostrey', 'offcut', 'voltride', 'kerb'];
 const caseHref = id => V2CASE.includes(id) ? `#${id}` : `cases.html#${id}`;
 const build = w => w.path || `${w.id}/index.html`;
 const GROUPS = [['all', 'All'], ['shop', 'Shops and booking', ['drop', 'ellwork', 'orvane', 'halfsun', 'elsewhere', 'habitat', 'averin', 'ostrey', 'voltride']], ['tool', 'Tools and back office', ['tendwell', 'verity', 'flowstate', 'mindspace']], ['app', 'Everyday apps', ['ebb', 'rally', 'noor', 'offcut', 'kerb']]];
@@ -39,6 +39,11 @@ const FAQ = [
 
 /* the screens of each v2 case study, grouped the way the product is used */
 const GAL = {
+  orvane: [['Desktop', ['or-1', 'or-2', 'or-3', 'or-5', 'or-6', 'or-7', 'or-8', 'or-9', 'or-10', 'or-11']], ['Phone', ['or-m1', 'or-m2', 'or-m3', 'or-m4', 'or-m5', 'or-m6', 'or-m7']]],
+  verity: [['Review desk', ['vr-web', 'vr-web-queue', 'vr-web-list', 'vr-web-dob', 'vr-web-face', 'vr-web-sig', 'vr-web-pol', 'vr-web-rej', 'vr-web-back', 'vr-web-audit', 'vr-web-over']]],
+  flowstate: [['Desktop', ['fs-web', 'fs-web-home', 'fs-web-sel', 'fs-web-test', 'fs-web-run', 'fs-web-pub', 'fs-web-set']], ['Phone', ['fs-m-home', 'fs-m-canvas', 'fs-m-steps', 'fs-m-sheet', 'fs-m-runs', 'fs-m-quiet']]],
+  mindspace: [['Desktop', ['ms-web', 'ms-web-home', 'ms-web-docs', 'ms-web-doc', 'ms-web-src', 'ms-web-trace', 'ms-web-scope', 'ms-web-hist', 'ms-web-none']], ['Phone', ['ms-m-home', 'ms-m-new', 'ms-m-ask', 'ms-m-src', 'ms-m-doc', 'ms-m-sheet']]],
+  ebb: [['Desktop', ['eb-web-home', 'eb-web-coin', 'eb-web-swap', 'eb-web-check', 'eb-web-sent', 'eb-web-look', 'eb-web-net', 'eb-web-earn', 'eb-web-apps', 'eb-web-card', 'eb-web-safe', 'eb-web-open']], ['Phone', ['eb-m-home', 'eb-m-coin', 'eb-m-swap', 'eb-m-check', 'eb-m-sent', 'eb-m-net', 'eb-m-earn', 'eb-m-apps', 'eb-m-card', 'eb-m-safe', 'eb-m-act']]],
   elsewhere: [['Find a trip', ['ew-web', 'ew-web-when', 'ew-web-price', 'ew-web-trips', 'ew-web-trip']], ['Book', ['ew-web-dates', 'ew-web-people', 'ew-web-review']], ['My trips', ['ew-web-my', 'ew-web-change']], ['Phone', ['ew-m-home', 'ew-m-trip', 'ew-m-days', 'ew-m-people', 'ew-m-extras', 'ew-m-review', 'ew-m-sum', 'ew-m-done', 'ew-m-cancel']]]
 };
 const CAP = {
@@ -112,7 +117,7 @@ V.study = w => { const c = CASE[w.id], J = JOURN[w.id] || [], nx = WORK[(WORK.in
   const S = [['s-overview', 'Overview'], ['s-problem', 'The problem'], ['s-who', 'Who it is for'], ['s-flow', 'The user flow'], ['s-ia', 'How it is organised'], ['s-solution', 'The solution'], ...J.map((j, i) => [`s-j${i}`, j[0]]), ['s-decisions', 'Decisions'], ['s-system', 'Design system'], ...(c.wire ? [['s-structure', 'Structure first']] : []), ['s-outcome', 'Outcome'], ['s-next', 'What I would test next']];
   const sec = (id, t, body, x = '') => `<section class="cs-s ${x}" id="${id}" aria-labelledby="${id}-h"><h2 id="${id}-h">${t}</h2>${body}</section>`;
   return `<article class="cs" style="--c:${w.c};--ac:${c.tx || '#fff'}">
-  <div class="cs-o"><header class="cs-h wrap"><a class="bk" href="#work">${IC.l} All work</a>${tags(w)}<h1 tabindex="-1">${w.name}</h1><p class="lead">${w.line}</p><div class="acts"><a class="btn pr" href="${build(w)}">${w.open}</a><a class="btn" href="#s-j0" data-to="s-j0">See the journeys</a></div></header>
+  <div class="cs-o" data-v="${WORK.indexOf(w) % 3}"><header class="cs-h wrap"><a class="bk" href="#work">${IC.l} All work</a>${tags(w)}<h1 tabindex="-1">${w.name}</h1><p class="lead">${w.line}</p><div class="acts"><a class="btn pr" href="${build(w)}">${w.open}</a>${J.length ? '<a class="btn" href="#s-j0" data-to="s-j0">See the journeys</a>' : ''}</div></header>
   <div class="cs-v wrap" aria-hidden="true"><figure class="sc-d"><span class="bz"><i></i><i></i><i></i></span>${im('f-' + w.id + '-d', '', 'fetchpriority="high"')}</figure><figure class="sc-p">${im('p-' + w.id, '', 'loading="eager"')}</figure></div></div>
   ${gallery(w)}
   <div class="wrap"><dl class="fx2">${[['Role', c.facts[0][1]], ['Timeline', '2026'], ['Field', w.kind], ['Audience', `<ul class="mini">${c.users.map(u => `<li>${u[0]}</li>`).join('')}</ul>`], ['Scope', w.tags.join(', ')], ['Status', w.real ? 'Working app' : 'Concept with a working build']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>

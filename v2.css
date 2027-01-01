@@ -559,3 +559,15 @@ body { background: var(--bg); color: var(--tx) }
 @keyframes cs-p { from { opacity: 0; transform: translateY(40%) rotate(8deg) } to { opacity: 1; transform: rotate(-4deg) } }
 @media (max-width: 899px) { .cs-v .sc-d { width: 100% } .cs-v .sc-p { width: 30%; left: auto; right: 6% } }
 @media (prefers-reduced-motion: reduce) { .cs-o .cs-h h1, .cs-o .cs-h .lead, .cs-o .cs-h .acts, .cs-v .sc-d, .cs-v .sc-p { animation: none } }
+/* three openings, so neighbouring case studies don't look alike */
+.cs-o[data-v="1"] .cs-h { text-align: right }
+.cs-o[data-v="1"] .cs-h .lead { margin-left: auto }
+.cs-o[data-v="1"] .cs-h .tg, .cs-o[data-v="1"] .cs-h .acts { justify-content: flex-end }
+.cs-o[data-v="1"] .cs-v .sc-d { margin: 0 auto 0 0 }
+.cs-o[data-v="1"] .cs-v .sc-p { left: auto; right: var(--p); animation-name: cs-p2 }
+@keyframes cs-p2 { from { opacity: 0; transform: translateY(40%) rotate(-8deg) } to { opacity: 1; transform: rotate(4deg) } }
+.cs-o[data-v="2"] .cs-v { perspective: 1600px }
+.cs-o[data-v="2"] .cs-v .sc-d { width: 92%; margin: 0 auto; transform: rotateX(14deg); transform-origin: 50% 100%; animation-name: cs-d3 }
+.cs-o[data-v="2"] .cs-v .sc-p { left: auto; right: 2%; bottom: -8%; width: 19% }
+@keyframes cs-d3 { from { opacity: 0; transform: rotateX(32deg) translateY(10%) } to { opacity: 1; transform: rotateX(14deg) } }
+@media (max-width: 899px) { .cs-o[data-v="1"] .cs-h { text-align: left } .cs-o[data-v="1"] .cs-h .lead { margin-left: 0 } .cs-o[data-v="1"] .cs-h .tg, .cs-o[data-v="1"] .cs-h .acts { justify-content: flex-start } .cs-o[data-v] .cs-v .sc-d { width: 100% } }
