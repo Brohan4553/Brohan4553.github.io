@@ -1012,3 +1012,6 @@ main > .areas { padding: 10px var(--pad) 80px; }
 @media (max-width: 760px) { .phone .sc-row img { display: none; } .phone .sc-row { grid-template-columns: 1fr !important; } }
 /* the toast clears a listing's bottom bar on phones */
 @media (max-width: 760px) { body:has(.mbar) .toast { bottom: calc(var(--bn) + var(--safe) + 100px); } }
+
+/* final check 1 Jan: nothing may push the page sideways */
+html, body { overflow-x: clip }

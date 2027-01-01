@@ -76,6 +76,10 @@ const contact = () => `<footer class="end" id="contact-s"><div class="fog" aria-
 const V = {};
 const ME = 'img/me.webp';
 const DOES = ['Product design', 'Online shops', 'Booking flows', 'Mobile apps', 'Dashboards', 'Design systems', 'Front-end builds'];
+/* the wall: every project's real screen, tilted in 3D and drifting; hover pauses a row and lifts a screen, a click opens the case study */
+const WALL = () => { const L = WORK.filter(w => !['wellnest', 'voltway', 'moneta'].includes(w.id)), rows = [0, 1, 2].map(r => L.filter((_, i) => i % 3 === r));
+  const tile = w => `<a class="wt" href="${caseHref(w.id)}" style="--c:${w.c}"><img src="img/f-${w.id}-d.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><span>${w.name}</span></a>`;
+  return `<div class="wall" aria-label="All ${L.length} projects"><div class="wall-p">${rows.map((r, i) => `<div class="wr" style="--d:${i % 2 ? 'reverse' : 'normal'};--s:${70 + i * 12}s"><div class="wtk">${r.map(tile).join('')}${r.map(tile).join('').replaceAll('<a class="wt"', '<a class="wt" aria-hidden="true" tabindex="-1"')}</div></div>`).join('')}</div></div>` };
 V.home = () => `<section class="hero" aria-labelledby="hero-h">
   <div class="hx" aria-hidden="true"><i class="hx-a"></i><i class="hx-b"></i><i class="hx-s"></i></div>
   <div class="hero-t wrap">
@@ -83,6 +87,7 @@ V.home = () => `<section class="hero" aria-labelledby="hero-h">
     <h1 id="hero-h" tabindex="-1" aria-label="Product designer and builder."><span class="ln"><span class="w"><span style="--d:0"><i class="ch">P</i><i class="ch">r</i><i class="ch">o</i><i class="ch">d</i><i class="ch">u</i><i class="ch">c</i><i class="ch">t</i></span></span> <span class="w"><span style="--d:1"><i class="ch">d</i><i class="ch">e</i><i class="ch">s</i><i class="ch">i</i><i class="ch">g</i><i class="ch">n</i><i class="ch">e</i><i class="ch">r</i></span></span></span> <span class="ln"><span class="w"><span style="--d:2"><i class="ch">a</i><i class="ch">n</i><i class="ch">d</i></span></span> <span class="w"><span style="--d:3"><i class="ch">b</i><i class="ch">u</i><i class="ch">i</i><i class="ch">l</i><i class="ch">d</i><i class="ch">e</i><i class="ch">r</i><i class="ch">.</i></span></span></span></h1>
     <div class="hero-b"><p class="lead">I design web and mobile products from the first question to a working build, and use AI-assisted development to build what I design.</p><div class="acts"><a class="btn pr" href="#work-s">See the work</a><a class="btn" href="#contact">Email me</a></div></div>
   </div>
+  ${WALL()}
 </section>
 <section class="sel" id="work-s" aria-labelledby="sel-h"><div class="sh wrap"><h2 id="sel-h">Selected work</h2><p class="ld">Five of ${NW} projects. Each has a case study and a build you can open.</p></div>
   <ol class="stk wrap">${FEAT.map((id, i) => panel(by(id), i)).join('')}</ol>

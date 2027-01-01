@@ -134,7 +134,7 @@ ${still.matches ? '' : [cap('h2', ['Curly fleece,', 'thick enough to', 'skip the
      and on phones for the card in the middle of the screen. */
   const NTABS = [['women', 'Women'], ['men', 'Men'], ['kids', 'Children'], ['unisex', 'Unisex']];
   let NIN = {};
-  const ncard = p => { const z = ZP(p); return `<a class="nnk" href="#/p/${p.id}" style="--g:${p.bg}"><span class="nni">${thumb(p, 'loading="lazy"').replace('alt=""', `alt="${esc(p.alt)}"`)}${z === 'none' ? '' : `<img class="nnz" src="img/${p.img}.webp" alt="" loading="lazy" decoding="async" style="--o:${z}">`}</span><span class="nnn"><b>${esc(p.n)}</b><em>${eur(p.price)}</em></span><span class="nnq">${esc(note(p))}</span></a>` };
+  const ncard = p => { const z = ZP(p); return `<a class="nnk" href="#/p/${p.id}" style="--g:${p.bg}"><span class="nni">${thumb(p, 'loading="lazy"').replace('alt=""', `alt="${esc(p.alt)}"`)}${z === 'none' ? '' : `<img class="nnz" data-src="img/${p.img}.webp" alt="" decoding="async" style="--o:${z}">`}</span><span class="nnn"><b>${esc(p.n)}</b><em>${eur(p.price)}</em></span><span class="nnq">${esc(note(p))}</span></a>` };
   const NEWIN = () => { NIN = {}; NTABS.forEach(([d]) => { NIN[d] = ROUND(PRODUCTS.filter(p => p.new === NEWEST && p.dept === d && !USED.has(p.id)), 8); NIN[d].forEach(p => USED.add(p.id)) });
     return `<section class="nin" data-ink="w" aria-labelledby="nin-h"><div class="ninh"><h2 id="nin-h">New in this week</h2><p>${PRODUCTS.filter(p => p.new === NEWEST).length} new pieces, from wellies to wool coats. Pick a department.</p></div>
 <div class="nnt" role="tablist" aria-label="Department">${NTABS.map(([d, n], i) => `<button type="button" role="tab" id="nt-${d}" aria-controls="nin-p" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-nt="${d}">${n}</button>`).join('')}<i class="nnu" aria-hidden="true"></i></div>
@@ -142,13 +142,17 @@ ${still.matches ? '' : [cap('h2', ['Curly fleece,', 'thick enough to', 'skip the
 <div class="ninf"><a class="b l" href="#/shop/women" data-nall>Shop women</a></div></section>` };
   function newin() { const box = q('.oh .nin'); if (!box) return; const T = qa('[data-nt]', box), g = q('.nng', box), u = q('.nnu', box), all = q('[data-nall]', box), ix = d => NTABS.findIndex(x => x[0] === d); let at = 'women', busy = 0;
     const under = () => { const t = T[ix(at)]; u.style.transform = `translate3d(${t.offsetLeft}px,0,0)`; u.style.width = t.offsetWidth + 'px' };
-    const mio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('mid', e.isIntersecting)), { rootMargin: '-42% 0px -42% 0px' }); OFF.push(() => mio.disconnect());
+    const zz = k => { const z = k && k.querySelector('.nnz[data-src]'); if (z) { z.src = z.dataset.src; z.removeAttribute('data-src') } };
+    g.addEventListener('pointerenter', () => qa('.nnk', g).forEach(zz)); g.addEventListener('focusin', e => zz(e.target.closest('.nnk')));
+    const mio = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('mid', e.isIntersecting); if (e.isIntersecting) zz(e.target) }), { rootMargin: '-42% 0px -42% 0px' }); OFF.push(() => mio.disconnect());
     const watch = () => { mio.disconnect(); if (small.matches) qa('.nnk', g).forEach(k => mio.observe(k)) };
     const turn = (K, a, b, ms, gap, ez, fill) => K.map((e, i) => e.animate([{ transform: `perspective(1400px) rotateY(${a}deg)`, opacity: a ? .15 : 1 }, { transform: `perspective(1400px) rotateY(${b}deg)`, opacity: b ? .15 : 1 }], { duration: ms, delay: i * gap, easing: ez, fill }).finished.catch(() => { }));
     let want = null; const show = async (d, dir) => { if (busy) { want = [d, dir]; return } if (d === at) return; busy = 1; at = d; mark(T, 'data-nt', d); T.forEach(b => b.setAttribute('aria-selected', b.dataset.nt === d)); under(); g.setAttribute('aria-labelledby', 'nt-' + d); const n = NTABS[ix(d)][1]; all.href = '#/shop/' + d; all.textContent = 'Shop ' + n.toLowerCase();
-      await Promise.all(still.matches ? qa('.nnk', g).map(e => e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' }).finished.catch(() => { })) : turn(qa('.nnk', g), 0, -84 * dir, 240, 30, 'cubic-bezier(.77,0,.175,1)', 'forwards'));
-      g.innerHTML = NIN[d].map(ncard).join('');
-      const K = qa('.nnk', g); if (still.matches) K.forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180 })); else turn(K, 84 * dir, 0, 560, 45, 'cubic-bezier(.23,1,.32,1)', 'backwards');
+      const nx = document.createElement('div'); nx.innerHTML = NIN[d].map(ncard).join('').replaceAll('loading="lazy"', '');
+      const ready = Promise.race([Promise.all([...nx.querySelectorAll('.nni > img:not(.nnz)')].map(i => i.decode().catch(() => { }))), new Promise(r => setTimeout(r, 400))]);
+      await Promise.all([ready, ...(still.matches ? qa('.nnk', g).map(e => e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' }).finished.catch(() => { })) : turn(qa('.nnk', g), 0, -28 * dir, 170, 14, 'cubic-bezier(.4,0,1,1)', 'forwards'))]);
+      g.replaceChildren(...nx.children);
+      const K = qa('.nnk', g); if (still.matches) K.forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180 })); else turn(K, 40 * dir, 0, 520, 32, 'cubic-bezier(.23,1,.32,1)', 'backwards');
       watch(); busy = 0; tell(`New in for ${n.toLowerCase()}`); if (want) { const w = want; want = null; show(...w) } };
     box.addEventListener('click', e => { const b = e.target.closest('[data-nt]'); if (b) show(b.dataset.nt, ix(b.dataset.nt) > ix(at) ? 1 : -1) });
     q('.nnt', box).addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); const s = e.key === 'ArrowRight' ? 1 : -1, i = (ix(at) + s + T.length) % T.length; T[i].focus(); show(NTABS[i][0], s) });
