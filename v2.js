@@ -94,7 +94,7 @@ V.home = () => `<section class="hero" aria-labelledby="hero-h">
   <div class="wrap more"><a class="btn" href="#work">All ${NW} projects ${IC.r}</a></div></section>
 <section class="abt wrap" id="about-s" aria-label="About"><figure class="abt-pic"><img src="img/me.webp" alt="Portrait of Muhammad Burhan" width="800" height="800" loading="lazy"></figure><p class="big">I design web and mobile products <span class="chp">end to end</span>, from the first question to a <span class="chp">working build</span>. I use <span class="chp">AI-assisted development</span> to build what I design, so every project here is something you can open and try.</p></section>
 <section class="do wrap" aria-labelledby="do-h"><h2 id="do-h">What I do</h2><p class="ld">Product design and front-end builds for teams that need a flow designed and working, from apps and dashboards to websites.</p>
-  <ul class="svc">${SVC.map(([n, l, id]) => `<li><h3>${n}</h3><ul class="sl">${l.map(x => `<li>${x}</li>`).join('')}</ul><a class="ev" href="${caseHref(id)}">Seen in ${by(id).name} ${IC.r}</a></li>`).join('')}</ul></section>
+  <ul class="svc">${SVC.map(([n, l, id]) => `<li data-pv="${id}"><h3>${n}</h3><ul class="sl">${l.map(x => `<li>${x}</li>`).join('')}</ul><a class="ev" href="${caseHref(id)}">Seen in ${by(id).name} ${IC.r}</a></li>`).join('')}</ul><img class="pv" alt="" aria-hidden="true" width="1600" height="1000"></section>
 <section class="tl wrap" aria-labelledby="tl-h"><h2 id="tl-h">Tools I use</h2><ul class="chips">${TOOLS.map(t => `<li>${t}</li>`).join('')}</ul></section>
 <section class="hw wrap" aria-labelledby="hw-h"><h2 id="hw-h">How I work</h2><ol class="steps">${STEPS.map(([t, x], i) => `<li><span class="n">${i + 1}</span><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol></section>
 <section class="fq wrap" aria-labelledby="fq-h"><h2 id="fq-h">Questions</h2><div class="qa">${FAQ.map(([q, a]) => `<details><summary>${q}${IC.d}</summary><p>${a}</p></details>`).join('')}</div></section>
@@ -146,6 +146,13 @@ const HeroFx = (() => { let q = 0, x = 0, y = 0, hx, sp, tl, chs = [];
   const mv = e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; hx?.classList.add('on'); q ||= requestAnimationFrame(draw) };
   addEventListener('pointermove', mv, { passive: true });
   return { on(root) { hx = $('.hx', root); sp = hx && $('.hx-s', hx); const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; tl = calm ? null : $('.pic', root); chs = calm ? [] : [...root.querySelectorAll('.hero .ch')]; } } })();
+/* What I do: hovering a row floats a preview of the project it points to, trailing the pointer */
+const Pv = (() => { let img, x = 0, y = 0, cx = 0, cy = 0, run = 0;
+  const loop = () => { cx += (x - cx) * .18; cy += (y - cy) * .18; img.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${((x - cx) * .04).toFixed(2)}deg)`; run = Math.abs(x - cx) + Math.abs(y - cy) > .3 ? requestAnimationFrame(loop) : 0 };
+  return { on(root) { img = $('.pv', root); if (!img || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const box = img.parentElement;
+    box.addEventListener('pointerover', e => { const li = e.target.closest('[data-pv]'); if (!li) return; const s = `img/f-${li.dataset.pv}-d.webp`; if (!img.src.endsWith(s)) img.src = s; if (!img.classList.contains('on')) { cx = x; cy = y } img.classList.add('on') });
+    box.addEventListener('pointerout', e => { if (!e.relatedTarget?.closest?.('[data-pv]')) img.classList.remove('on') });
+    box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); x = e.clientX - r.left; y = e.clientY - r.top; run ||= requestAnimationFrame(loop) }) } } })();
 const Rail = (() => { let rail = null, q = false, ro = null;
   const draw = () => { q = false; if (!rail || !rail.isConnected) return; const r = rail.getBoundingClientRect(), max = rail.scrollWidth - rail.clientWidth, cards = rail.children; let first = null;
     for (const li of cards) { const b = li.getBoundingClientRect(); if (b.right < r.left - 40 || b.left > r.right + 40) continue; if (!first && b.right > r.left + b.width * .5) first = li;
@@ -196,7 +203,7 @@ function go() { let h = location.hash.slice(1) || 'home'; if (h === 'main') retu
     document.title = (page === 'home' ? '' : (w ? `${w.name} case study, ` : 'Work, ')) + 'Muhammad Burhan' + (page === 'home' ? ', product designer and builder' : '');
     amb.style.setProperty('--amb', w ? CASE[w.id].tx || w.c : WORK[0].c); delete amb.dataset.lock;
     if (w && CASE[w.id].sys && !document.getElementById('cf-' + w.id)) { const l = document.createElement('link'); l.id = 'cf-' + w.id; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?' + CASE[w.id].sys.fonts.map(f => 'family=' + f[1]).join('&') + '&display=swap'; document.head.append(l) }
-    $$('[data-gal]', main).forEach(b => galDraw(b)); Rail.on(main); HeroFx.on(main); measure(); watch(main);
+    $$('[data-gal]', main).forEach(b => galDraw(b)); Rail.on(main); HeroFx.on(main); Pv.on(main); measure(); watch(main);
     typeof Fog !== 'undefined' && Fog.on($('.fog', main));
     if (!to) { scrollTo(0, 0); $('h1', main)?.focus({ preventScroll: true }) } onScroll() }
   else if (!to) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' })

@@ -401,3 +401,13 @@ body { background: var(--bg); color: var(--tx) }
 @media (prefers-reduced-motion: no-preference) { .wall-p { animation: wallIn 1.6s .35s cubic-bezier(.23, 1, .32, 1) both } }
 @media (prefers-reduced-motion: reduce) { .wtk { animation: none } }
 @media (max-width: 760px) { .wall { height: 300px; margin-top: 32px } .wall-p { width: 260%; gap: 12px } .wtk { gap: 12px } .wt { width: 200px; border-radius: 12px } .wt span { opacity: 1; transform: none; font-size: 12px } }
+
+/* What I do preview (1 Jan): a project screen trails the pointer over the rows */
+.do { position: relative }
+.pv { position: absolute; left: 0; top: 0; z-index: 3; width: 320px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; pointer-events: none; opacity: 0; scale: .8;
+  box-shadow: 0 30px 60px -24px rgba(18, 20, 22, .5); transition: opacity .25s cubic-bezier(.23, 1, .32, 1), scale .35s cubic-bezier(.34, 1.56, .64, 1) }
+.pv.on { opacity: 1; scale: 1 }
+.pv:not([src]) { display: none }
+@media (hover: hover) and (pointer: fine) { .svc > li { transition: background-color .2s ease } .svc > li:hover { background: rgba(18, 20, 22, .03) } }
+/* Questions: heading on the left, answers on the right */
+@media (min-width: 900px) { .fq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: start } .fq h2 { position: sticky; top: 110px } }
