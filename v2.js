@@ -84,10 +84,10 @@ V.home = () => `<section class="hero" aria-labelledby="hero-h">
   <div class="hx" aria-hidden="true"><i class="hx-a"></i><i class="hx-b"></i><i class="hx-s"></i></div>
   <div class="hero-t wrap">
     <div class="intro"><p><b>Muhammad Burhan</b><span class="st"><i></i>Open to freelance and full-time work</span></p></div>
-    <h1 id="hero-h" tabindex="-1" aria-label="Product designer and builder."><span class="ln"><span class="w"><span style="--d:0"><i class="ch">P</i><i class="ch">r</i><i class="ch">o</i><i class="ch">d</i><i class="ch">u</i><i class="ch">c</i><i class="ch">t</i></span></span> <span class="w"><span style="--d:1"><i class="ch">d</i><i class="ch">e</i><i class="ch">s</i><i class="ch">i</i><i class="ch">g</i><i class="ch">n</i><i class="ch">e</i><i class="ch">r</i></span></span></span> <span class="ln"><span class="w"><span style="--d:2"><i class="ch">a</i><i class="ch">n</i><i class="ch">d</i></span></span> <span class="w"><span style="--d:3"><i class="ch">b</i><i class="ch">u</i><i class="ch">i</i><i class="ch">l</i><i class="ch">d</i><i class="ch">e</i><i class="ch">r</i><i class="ch">.</i></span></span></span></h1>
+    <h1 id="hero-h" tabindex="-1" class="sen">I design and build <span role="button" tabindex="0" class="cat" data-g="shop" aria-pressed="true">shops and booking sites</span>, <span role="button" tabindex="0" class="cat" data-g="tool" aria-pressed="false">tools for teams</span> and <span role="button" tabindex="0" class="cat" data-g="app" aria-pressed="false">everyday apps</span> you can open and use.</h1>
     <div class="hero-b"><p class="lead">I design web and mobile products from the first question to a working build, and use AI-assisted development to build what I design.</p><div class="acts"><a class="btn pr" href="#work-s">See the work</a><a class="btn" href="#contact">Email me</a></div></div>
+    <div class="fan" aria-live="polite">${[0, 1, 2].map(i => `<a class="fc" style="--k:${i}" href="#"><img alt="" width="1600" height="1000" decoding="async"><span></span></a>`).join('')}</div>
   </div>
-  ${WALL()}
 </section>
 <section class="sel" id="work-s" aria-labelledby="sel-h"><div class="sh wrap"><h2 id="sel-h">Selected work</h2><p class="ld">Five of ${NW} projects. Each has a case study and a build you can open.</p></div>
   <ol class="stk wrap">${FEAT.map((id, i) => panel(by(id), i)).join('')}</ol>
@@ -153,6 +153,20 @@ const Pv = (() => { let img, x = 0, y = 0, cx = 0, cy = 0, run = 0;
     box.addEventListener('pointerover', e => { const li = e.target.closest('[data-pv]'); if (!li) return; const s = `img/f-${li.dataset.pv}-d.webp`; if (!img.src.endsWith(s)) img.src = s; if (!img.classList.contains('on')) { cx = x; cy = y } img.classList.add('on') });
     box.addEventListener('pointerout', e => { if (!e.relatedTarget?.closest?.('[data-pv]')) img.classList.remove('on') });
     box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); x = e.clientX - r.left; y = e.clientY - r.top; run ||= requestAnimationFrame(loop) }) } } })();
+/* header: the three kinds of work are buttons in the sentence; each fans out real screens from those projects, cycling on its own until touched */
+const Fan = (() => { const G = { shop: ['drop', 'elsewhere', 'ostrey', 'averin', 'habitat', 'orvane', 'halfsun', 'ellwork', 'voltride'], tool: ['verity', 'tendwell', 'flowstate', 'mindspace'], app: ['rally', 'offcut', 'kerb', 'ebb', 'noor'] }, ORD = ['shop', 'tool', 'app'];
+  let box, B, C, at = 'shop', step = { shop: 0, tool: 0, app: 0 }, timer = 0, busy = 0, calm;
+  const pick = g => { const L = G[g], n = step[g]; step[g] = (n + 3) % L.length; return [0, 1, 2].map(i => by(L[(n + i) % L.length])).filter(Boolean) };
+  const fill = list => C.forEach((c, i) => { const w = list[i % list.length]; c.href = caseHref(w.id); c.querySelector('img').src = `img/f-${w.id}-d.webp`; c.querySelector('span').textContent = w.name; c.setAttribute('aria-label', `${w.name}, open the case study`) });
+  const show = async g => { if (busy || !box?.isConnected) return; busy = 1; at = g; B.forEach(b => b.setAttribute('aria-pressed', b.dataset.g === g)); const list = pick(g);
+    await Promise.all(list.map(w => new Promise(r => { const i = new Image(); i.src = `img/f-${w.id}-d.webp`; i.decode().then(r, r); setTimeout(r, 500) })));
+    if (!calm) await Promise.all(C.map((c, i) => c.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 24px' }], { duration: 180, delay: i * 30, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished.catch(() => { })));
+    fill(list); C.forEach(c => c.getAnimations().forEach(a => a.cancel()));
+    if (!calm) C.forEach((c, i) => c.animate([{ opacity: 0, translate: '0 40px', scale: .92 }, { opacity: 1, translate: '0 0', scale: 1 }], { duration: 650, delay: i * 70, easing: 'cubic-bezier(.34,1.4,.64,1)', fill: 'backwards' }));
+    busy = 0 };
+  const auto = () => { clearInterval(timer); if (calm) return; timer = setInterval(() => { if (!box?.isConnected) return clearInterval(timer); if (!box.matches(':hover')) show(ORD[(ORD.indexOf(at) + 1) % 3]) }, 4200) };
+  return { on(root) { box = $('.fan', root); if (!box) return clearInterval(timer); calm = matchMedia('(prefers-reduced-motion: reduce)').matches; B = $$('.cat', root); C = $$('.fc', box); at = 'shop';
+    step = { shop: 0, tool: 0, app: 0 }; fill(pick('shop')); B.forEach(b => { const go = () => { clearInterval(timer); if (b.dataset.g !== at) show(b.dataset.g) }; b.addEventListener('click', go); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } }) }); auto() } } })();
 const Rail = (() => { let rail = null, q = false, ro = null;
   const draw = () => { q = false; if (!rail || !rail.isConnected) return; const r = rail.getBoundingClientRect(), max = rail.scrollWidth - rail.clientWidth, cards = rail.children; let first = null;
     for (const li of cards) { const b = li.getBoundingClientRect(); if (b.right < r.left - 40 || b.left > r.right + 40) continue; if (!first && b.right > r.left + b.width * .5) first = li;
@@ -203,7 +217,7 @@ function go() { let h = location.hash.slice(1) || 'home'; if (h === 'main') retu
     document.title = (page === 'home' ? '' : (w ? `${w.name} case study, ` : 'Work, ')) + 'Muhammad Burhan' + (page === 'home' ? ', product designer and builder' : '');
     amb.style.setProperty('--amb', w ? CASE[w.id].tx || w.c : WORK[0].c); delete amb.dataset.lock;
     if (w && CASE[w.id].sys && !document.getElementById('cf-' + w.id)) { const l = document.createElement('link'); l.id = 'cf-' + w.id; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?' + CASE[w.id].sys.fonts.map(f => 'family=' + f[1]).join('&') + '&display=swap'; document.head.append(l) }
-    $$('[data-gal]', main).forEach(b => galDraw(b)); Rail.on(main); HeroFx.on(main); Pv.on(main); measure(); watch(main);
+    $$('[data-gal]', main).forEach(b => galDraw(b)); Rail.on(main); HeroFx.on(main); Pv.on(main); Fan.on(main); measure(); watch(main);
     typeof Fog !== 'undefined' && Fog.on($('.fog', main));
     if (!to) { scrollTo(0, 0); $('h1', main)?.focus({ preventScroll: true }) } onScroll() }
   else if (!to) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' })
