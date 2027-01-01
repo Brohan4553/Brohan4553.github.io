@@ -33,7 +33,6 @@ const FAQ = [
   ['Do you build what you design?', 'Yes. Every project on this site has a working build made with AI-assisted development, so you can try the flows instead of looking at pictures of them.'],
   ['Can you work with my developers?', 'Yes. I hand over the flows, the screens, the parts they are made of and the states each part can be in, and I stay involved while it is built.'],
   ['Do you redesign existing products?', 'Yes. I start by going through the current product and noting where people get stuck, then redesign those parts first.'],
-  ['Are these real products?', 'No. They are concepts I started myself. The brands, people, prices and reviews inside them are made up, and each case study says what it is based on.'],
   ['Do you work remotely?', 'Yes.']
 ];
 
