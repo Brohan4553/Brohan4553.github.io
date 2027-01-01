@@ -571,3 +571,12 @@ body { background: var(--bg); color: var(--tx) }
 .cs-o[data-v="2"] .cs-v .sc-p { left: auto; right: 2%; bottom: -8%; width: 19% }
 @keyframes cs-d3 { from { opacity: 0; transform: rotateX(32deg) translateY(10%) } to { opacity: 1; transform: rotateX(14deg) } }
 @media (max-width: 899px) { .cs-o[data-v="1"] .cs-h { text-align: left } .cs-o[data-v="1"] .cs-h .lead { margin-left: 0 } .cs-o[data-v="1"] .cs-h .tg, .cs-o[data-v="1"] .cs-h .acts { justify-content: flex-start } .cs-o[data-v] .cs-v .sc-d { width: 100% } }
+
+/* 2 Jan: the headline keeps to its own column, phones keep to theirs */
+@media (min-width: 900px) {
+  .st0-h { font-size: clamp(64px, 11vw, 190px); max-width: 60vw }
+  .st0-h .ln:nth-child(2) { padding-left: 5vw }
+  .st0-b { margin-left: 5vw; margin-right: auto }
+  .st0-ph { width: min(30vw, 420px); right: 2.5vw; height: min(66svh, 640px) }
+}
+.st0-h .ln { padding-bottom: .2em; margin-bottom: -.2em }
