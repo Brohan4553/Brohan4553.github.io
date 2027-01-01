@@ -1141,3 +1141,6 @@ body:has([data-step="1"]:not([hidden]) [data-pick]:not([hidden]) .hold-go) .toas
 .near-img{clip-path:inset(0 50% 0 50% round var(--r))}
 @media(prefers-reduced-motion:reduce){.fm-disc{transform:translate3d(52%,0,0)}}
 @media(prefers-reduced-motion:reduce) and (max-width:699px){.fm-disc{transform:translate3d(0,-34%,0)}}
+
+/* empty notes take no space */
+.warn:empty,.note:empty,.fm-note:empty{display:none}

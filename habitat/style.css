@@ -1015,3 +1015,6 @@ main > .areas { padding: 10px var(--pad) 80px; }
 
 /* final check 1 Jan: nothing may push the page sideways */
 html, body { overflow-x: clip }
+
+/* empty notes take no space */
+.warn:empty,.note:empty,.fm-note:empty{display:none}

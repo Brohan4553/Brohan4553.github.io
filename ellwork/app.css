@@ -773,3 +773,6 @@ html:not(.motion) .sold-row{overflow-x:auto;scrollbar-width:none}
 .f-view{display:flex;margin-top:12px}
 
 
+
+/* empty notes take no space */
+.warn:empty,.note:empty,.fm-note:empty{display:none}
