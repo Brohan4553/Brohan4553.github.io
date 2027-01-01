@@ -138,10 +138,10 @@ function galDraw(box, dir = 0) { const G = GAL[box.dataset.gal], f = +box.datase
 const HeroFx = (() => { let q = 0, x = 0, y = 0, hx, sp, tl, chs = [];
   const draw = () => { q = 0; if (!hx?.isConnected) return; const r = hx.getBoundingClientRect(); sp.style.transform = `translate(${x - r.left}px, ${y - r.top}px)`;
     for (const c of chs) { const b = c.getBoundingClientRect(), d = Math.hypot(x - b.left - b.width / 2, y - b.top - b.height / 2), k = Math.max(0, 1 - d / 260); c.style.fontWeight = Math.round(560 + k * 240); c.style.transform = `translateY(${(-k * 6).toFixed(1)}px)` }
-    if (tl) { const b = tl.getBoundingClientRect(), dx = Math.max(-1, Math.min(1, (x - b.left - b.width / 2) / (innerWidth / 2))), dy = Math.max(-1, Math.min(1, (y - b.top - b.height / 2) / (innerHeight / 2))); tl.style.transform = `perspective(900px) rotateY(${(dx * 9).toFixed(2)}deg) rotateX(${(-dy * 7).toFixed(2)}deg)` } };
+    if (tl) { const b = tl.getBoundingClientRect(), dx = Math.max(-1, Math.min(1, (x - b.left - b.width / 2) / (innerWidth / 2))), dy = Math.max(-1, Math.min(1, (y - b.top - b.height / 2) / (innerHeight / 2))); tl.style.transform = `scale(1.06) translate(${(-dx * 12).toFixed(1)}px, ${(-dy * 9).toFixed(1)}px)` } };
   const mv = e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; hx?.classList.add('on'); q ||= requestAnimationFrame(draw) };
   addEventListener('pointermove', mv, { passive: true });
-  return { on(root) { hx = $('.hx', root); sp = hx && $('.hx-s', hx); const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; tl = calm ? null : $('.pic', root); chs = calm ? [] : [...root.querySelectorAll('.hero .ch')]; } } })();
+  return { on(root) { hx = $('.hx', root); sp = hx && $('.hx-s', hx); const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; tl = calm ? null : $('.pic img', root); chs = calm ? [] : [...root.querySelectorAll('.hero .ch')]; } } })();
 const Rail = (() => { let rail = null, q = false, ro = null;
   const draw = () => { q = false; if (!rail || !rail.isConnected) return; const r = rail.getBoundingClientRect(), max = rail.scrollWidth - rail.clientWidth, cards = rail.children; let first = null;
     for (const li of cards) { const b = li.getBoundingClientRect(); if (b.right < r.left - 40 || b.left > r.right + 40) continue; if (!first && b.right > r.left + b.width * .5) first = li;
