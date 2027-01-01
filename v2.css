@@ -64,7 +64,7 @@ svg .f { fill: currentColor; stroke: none }
 .hero .ln > span { display: block }
 .hero .ln > .w { display: inline-block; overflow: clip; padding-bottom: .1em; margin-bottom: -.1em; vertical-align: top }
 .hero .w > span { display: inline-block }
-.hero-b { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; margin-top: clamp(16px, 2.6svh, 28px) }
+.hero-b { max-width: 1100px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; margin-top: clamp(16px, 2.6svh, 28px) }
 .lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--mu2); max-width: 38em }
 .rail { display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding: 4px max(var(--p), calc((100vw - var(--rail)) / 2)) 8px; scroll-padding-inline: max(var(--p), calc((100vw - var(--rail)) / 2)) }
 .rail::-webkit-scrollbar { display: none }
@@ -310,38 +310,33 @@ section { position: relative }
 .aux a { color: var(--mu2) }
 @media (max-width: 760px) { .ubr { grid-template-columns: 1fr } }
 
-/* hero v3 (1 Jan): drifting light behind the words, a pointer spotlight, a photo slot and a slow line of what I design */
+/* hero v4 (1 Jan): cleaner. One headline with the photo set into it, letters that lean toward the pointer, soft light behind */
 .hx { position: absolute; inset: 0; z-index: -1; pointer-events: none }
-.hx i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5 }
-.hx-a { width: 46vmax; height: 46vmax; left: -12vmax; top: -18vmax; background: radial-gradient(closest-side, #1F5C57, transparent) }
-.hx-b { width: 38vmax; height: 38vmax; right: -10vmax; top: 6vmax; background: radial-gradient(closest-side, #4F6B14, transparent); opacity: .4 }
-.hx-c { width: 30vmax; height: 30vmax; left: 30%; bottom: -16vmax; background: radial-gradient(closest-side, #25415E, transparent); opacity: .45 }
-.hx-s { width: 520px; height: 520px; left: -260px; top: -260px; background: radial-gradient(closest-side, rgba(255,255,255,.07), transparent); filter: none; opacity: 0; transition: opacity .6s }
+.hx i { position: absolute; border-radius: 50%; filter: blur(80px) }
+.hx-a { width: 50vmax; height: 50vmax; left: -14vmax; top: -22vmax; background: radial-gradient(closest-side, rgba(56, 120, 112, .5), transparent) }
+.hx-b { width: 40vmax; height: 40vmax; right: -12vmax; top: 10vmax; background: radial-gradient(closest-side, rgba(120, 170, 40, .26), transparent) }
+.hx-s { width: 640px; height: 640px; left: -320px; top: -320px; background: radial-gradient(closest-side, rgba(255,255,255,.06), transparent); filter: none !important; opacity: 0; transition: opacity .6s }
 .hx.on .hx-s { opacity: 1 }
-.hx::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, transparent .8px, var(--bg) 1.8px) 0 0/4px 4px; opacity: .55 }
-.hero-t.has-me { display: grid; grid-template-columns: 1fr minmax(220px, 30%); gap: clamp(24px, 4vw, 64px); align-items: end }
-.me { margin: 0; justify-self: end; width: 100%; max-width: 380px }
-.me-t { border-radius: 50%; transition: transform .5s var(--e); will-change: transform }
-.me img { width: 100%; height: auto; aspect-ratio: 1; display: block; border-radius: 50%; filter: drop-shadow(0 30px 50px rgba(0,0,0,.55)) }
-.tick { overflow: hidden; border-block: 1px solid var(--ln); padding: 14px 0; mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent) }
-.tick-r { display: flex; width: max-content }
-.tick-r span { display: flex }
-.tick b { font: 500 clamp(15px, 1.4vw, 18px)/1 var(--fd); color: var(--mu); padding: 0 clamp(18px, 2.4vw, 36px); white-space: nowrap; position: relative }
-.tick b::after { content: ""; position: absolute; right: -3px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 2px; background: #8CC63F; opacity: .7; transform: rotate(45deg) }
-@media (max-width: 640px) { .hero-t.has-me { grid-template-columns: 1fr; gap: 20px } .me { order: -1; justify-self: start; width: 128px } }
+.hero h1 { font-size: min(clamp(50px, 10.4vw, 160px), 16svh); font-weight: 560 }
+.hero .ln > .w { display: inline-block; overflow: clip; padding-bottom: .1em; margin-bottom: -.1em; vertical-align: top }
+.hero .w > span { display: inline-block }
+.hero .ch { font-style: normal; display: inline-block; transition: font-weight .35s var(--e), transform .35s var(--e) }
+.chip { display: inline-block; vertical-align: top; width: .86em; height: .86em; margin: .02em .06em 0; padding: 0; border-radius: 50%; border: 0; background: none; cursor: pointer; position: relative; z-index: 2; transition: transform .6s cubic-bezier(.34, 1.56, .64, 1), rotate .5s var(--e) }
+.chip img { width: 100%; height: 100%; border-radius: 50%; display: block; box-shadow: 0 0 0 .03em rgba(255,255,255,.14), 0 .12em .3em rgba(0,0,0,.5) }
+.chip[aria-pressed="true"] { transform: scale(2.3) translateY(8%) }
+@media (hover: hover) and (pointer: fine) { .chip:hover { transform: scale(1.12) } .chip[aria-pressed="true"]:hover { transform: scale(2.3) translateY(8%) } }
+.chip:focus-visible { outline: 2px solid var(--tx); outline-offset: 4px }
 @keyframes wrd { from { transform: translateY(110%) rotate(6deg); opacity: 0 } 60% { opacity: 1 } }
-@keyframes drA { 50% { transform: translate(8vmax, 6vmax) scale(1.12) } }
-@keyframes drB { 50% { transform: translate(-7vmax, 5vmax) scale(.9) } }
-@keyframes drC { 50% { transform: translate(-6vmax, -5vmax) scale(1.15) } }
-@keyframes tick { to { transform: translateX(-50%) } }
-@keyframes meIn { from { opacity: 0; transform: scale(.7) rotate(-14deg) } }
-@keyframes bob { 50% { transform: translateY(-10px) rotate(1.5deg) } }
+@keyframes chipIn { from { transform: scale(0.4) rotate(-120deg); opacity: 0 } }
+@keyframes drA { 50% { transform: translate(8vmax, 6vmax) scale(1.1) } }
+@keyframes drB { 50% { transform: translate(-7vmax, 4vmax) scale(.92) } }
 @media (prefers-reduced-motion: no-preference) {
-  .hx-a { animation: drA 18s ease-in-out infinite } .hx-b { animation: drB 22s ease-in-out infinite } .hx-c { animation: drC 26s ease-in-out infinite }
-  .tick-r { animation: tick 38s linear infinite } .tick { animation: up .9s .5s var(--e) both }
-  .me { animation: meIn 1.3s .2s var(--e) both } .me img { animation: bob 7s 1.5s ease-in-out infinite }
+  .hero .w > span { animation: wrd 1.2s var(--e) both; animation-delay: calc(.08s + var(--d) * .09s) }
+  .chip img { animation: chipIn 1.1s .45s cubic-bezier(.34, 1.56, .64, 1) both }
+  .hx-a { animation: drA 20s ease-in-out infinite } .hx-b { animation: drB 24s ease-in-out infinite }
 }
-@media (prefers-reduced-motion: reduce) { .hero .w > span { animation: fade .6s both } }
+@media (prefers-reduced-motion: reduce) { .hero .w > span, .chip img { animation: fade .6s both } .chip, .hero .ch { transition: none } }
 @keyframes fade { from { opacity: 0 } }
-.hero .has-me h1 { font-size: min(clamp(48px, 7vw, 120px), 15svh) }
-@media (max-width: 640px) { .hero .has-me h1 { font-size: clamp(48px, 13.4vw, 72px) } }
+.hero .ln { overflow: visible }
+.hero { min-height: 72svh }
+@media (max-width: 640px) { .hero { min-height: 62svh } }

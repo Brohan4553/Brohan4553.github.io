@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Station detail · Voltride redesign</title><link rel="stylesheet" href="styles.css"></head><body><div class="page"><div class="nav"><a href="index.html">← All screens</a><a href="home.html">Home</a><a href="station.html">Station</a><a href="payment.html">Payment</a><a href="bookings.html">Bookings</a></div>
+<h1>Station detail</h1><p class="lede">From <code>StationDetailScreen.js</code>. Same data and the same single action: Reserve This Station.</p>
+<div class="pair">
+<div class="col"><div class="cap">Before (current app)</div>
+<div class="frame before"><div class="screen">
+ <div class="b-topbar"><div class="b-back"><i data-i="left"></i></div><div class="b-ttl">Station</div><div style="width:36px"></div></div>
+ <div class="b-h">HUBCO Green Ocean Mall</div>
+ <div><span class="b-gchip">CCS2</span><span class="b-gchip">120 kW DC</span><span class="b-gchip">Rs 92/kWh</span></div>
+ <div class="b-compat"><i data-i="ok"></i>Compatible with your BYD Atto 3</div>
+ <div class="b-label" style="margin-top:0">CONNECTORS (4 TOTAL)</div>
+ <div class="b-glass-thin b-list">
+  <div class="b-row"><span>Connector 1 — CCS2</span><b style="color:var(--success);font-size:11.5px">Available</b></div>
+  <div class="b-row"><span>Connector 2 — CCS2</span><b style="color:var(--warning);font-size:11.5px">In Use</b></div>
+  <div class="b-row"><span>Connector 3 — CCS2</span><b style="color:var(--success);font-size:11.5px">Available</b></div>
+  <div class="b-row"><span>Connector 4 — Type 2</span><b style="color:var(--danger);font-size:11.5px">Out of Service</b></div>
+ </div>
+ <div class="b-btn">Reserve This Station</div>
+</div></div></div>
+
+<div class="col"><div class="cap">After</div>
+<div class="frame after"><div class="screen">
+ <div class="topbar"><div class="back"><i data-i="left"></i></div><div class="ttl">Station</div><div></div></div>
+ <div class="t-title">HUBCO Green Ocean Mall</div>
+ <div class="specs"><div><div class="t-cap">Connector</div><div class="v">CCS2</div></div><div><div class="t-cap">Power</div><div class="v">120 kW</div></div><div><div class="t-cap">Price</div><div class="v">Rs 92<span class="t-cap">/kWh</span></div></div></div>
+ <div class="note"><i data-i="ok" style="font-size:18px"></i>Compatible with your BYD Atto 3</div>
+ <div class="section"><div class="sh"><span class="t-head">Connectors</span><span class="t-cap">2 of 4 available</span></div>
+  <div class="group">
+   <div class="row-ci"><div class="l">Connector 1<small>CCS2</small></div><span class="status ok">Available</span></div>
+   <div class="row-ci"><div class="l">Connector 2<small>CCS2</small></div><span class="status busy">In use</span></div>
+   <div class="row-ci"><div class="l">Connector 3<small>CCS2</small></div><span class="status ok">Available</span></div>
+   <div class="row-ci"><div class="l">Connector 4<small>Type 2</small></div><span class="status off">Out of service</span></div>
+  </div></div>
+ <div class="cta"><div class="btn">Reserve this station</div></div>
+</div></div></div>
+</div>
+<div class="notes"><h2>What changed and why</h2><table>
+<tr><th>Change</th><th>Reason</th><th>Astryx rule</th></tr>
+<tr><td>The three gold pill chips (CCS2, 120 kW DC, price) become a plain three-column spec strip.</td><td>Gold pills with a border look like tappable filters, but they only show facts. This also frees gold for the one real action below.</td><td class="rule">color-emphasis DR3; control-rhythm</td></tr>
+<tr><td>Reserve is pinned to the bottom with a fade behind it. It is the only gold element on the screen.</td><td>One clear primary emphasis, always reachable without scrolling the connector list.</td><td class="rule">color-emphasis DR3, DR6</td></tr>
+<tr><td>Connector status uses a shaped dot plus text, at 15px with the connector type as a second line. Rows are at least 56px.</td><td>Three status colors with only text-size differences were weak; shapes and words add cues. The type no longer sits inline with the name.</td><td class="rule">system-states, typography DR2</td></tr>
+<tr><td>"2 of 4 available" is in the heading line. The all-caps "CONNECTORS (4 TOTAL)" is replaced by "Connectors".</td><td>The count that matters to the person is how many are free.</td><td class="rule">typography DR1; no tracked all-caps</td></tr>
+<tr><td>Radii: grouped surfaces are 20, the button is fully rounded. Nothing nests, so no inner radius is needed.</td><td>Each shape matches its role: container, or fully rounded control.</td><td class="rule">shape-relationships DR1, DR2</td></tr>
+<tr><td>Back button is 44px, the compat line is a quiet inline note instead of a filled card.</td><td>Meets <code>tapMin</code>; space and color group the note with the name instead of another box.</td><td class="rule">control-rhythm DR4; spatial DR3</td></tr>
+</table></div>
+</div><script src="shared.js"></script></body></html>

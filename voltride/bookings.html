@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bookings · Voltride redesign</title><link rel="stylesheet" href="styles.css"></head><body><div class="page"><div class="nav"><a href="index.html">← All screens</a><a href="home.html">Home</a><a href="station.html">Station</a><a href="payment.html">Payment</a><a href="bookings.html">Bookings</a></div>
+<h1>Bookings</h1><p class="lede">From <code>BookingsScreen.js</code>. Real sample data, with the existing Upcoming, Completed and Cancelled tabs. The empty Cancelled tab is shown as a third frame.</p>
+<div class="pair">
+<div class="col"><div class="cap">Before (current app)</div>
+<div class="frame before"><div class="screen">
+ <div class="b-h" style="margin-bottom:14px">My Bookings</div>
+ <div class="b-tabbar"><div class="b-tab on">Upcoming</div><div class="b-tab">Completed</div><div class="b-tab">Cancelled</div></div>
+ <div class="b-bk"><div class="r"><span class="n">BYD-MMC DHA Phase 6</span><span class="st">Upcoming</span></div><div class="r"><span class="m">Today, 7:00 PM · CCS2</span></div><div class="p">Rs 50 est.</div></div>
+ <div class="b-nav"><div><i data-i="home"></i>Home</div><div><i data-i="bolt"></i>Stations</div><div><i data-i="chat"></i>Chat</div><div class="on"><i data-i="cal"></i>Bookings</div><div><i data-i="user"></i>Profile</div></div>
+</div></div></div>
+
+<div class="col"><div class="cap">After — Upcoming</div>
+<div class="frame after"><div class="screen">
+ <div class="t-title" style="margin-bottom:24px">My bookings</div>
+ <div class="seg"><div class="on">Upcoming</div><div>Completed</div><div>Cancelled</div></div>
+ <div class="group"><div class="bk">
+  <div class="top"><div><div class="t-strong">BYD-MMC DHA Phase 6</div><div class="t-cap when"><i data-i="clock" style="font-size:14px"></i>Today, 7:00 PM · CCS2</div></div><span class="badge up">Upcoming</span></div>
+  <div class="bot"><span class="t-cap">Estimated cost</span><span class="t-strong">Rs 50</span></div>
+ </div></div>
+ <div class="bnav"><div><i data-i="home"></i>Home</div><div><i data-i="bolt"></i>Stations</div><div><i data-i="chat"></i>Chat</div><div class="on"><i data-i="cal"></i>Bookings</div><div><i data-i="user"></i>Profile</div></div>
+</div></div></div>
+
+<div class="col"><div class="cap">After — Cancelled (empty)</div>
+<div class="frame after"><div class="screen">
+ <div class="t-title" style="margin-bottom:24px">My bookings</div>
+ <div class="seg"><div>Upcoming</div><div>Completed</div><div class="on">Cancelled</div></div>
+ <div class="empty"><div class="ico"><i data-i="cal"></i></div><div class="t-head">No cancelled bookings</div><div class="t-cap">Bookings you cancel will show up here.</div></div>
+ <div class="bnav"><div><i data-i="home"></i>Home</div><div><i data-i="bolt"></i>Stations</div><div><i data-i="chat"></i>Chat</div><div class="on"><i data-i="cal"></i>Bookings</div><div><i data-i="user"></i>Profile</div></div>
+</div></div></div>
+</div>
+<div class="notes"><h2>What changed and why</h2><table>
+<tr><th>Change</th><th>Reason</th><th>Astryx rule</th></tr>
+<tr><td>The selected tab is a raised neutral surface with primary text, no longer a solid gold fill.</td><td>A full gold block made the tab bar the loudest element on a screen with no other action. Gold is saved for selection chips and primary buttons.</td><td class="rule">color-emphasis DR3</td></tr>
+<tr><td>Tabs are 40px tall inside a 4px track, with a 14px label (was 12px).</td><td>The old tabs were about 32px tall with 12px text.</td><td class="rule">control-rhythm DR4; typography</td></tr>
+<tr><td>The date and time sit directly under the station name with a clock icon. The cost moves to a labeled bottom row, "Estimated cost".</td><td>When and where belong together. Before, the date sat on the same line as the price and the status was far from the name.</td><td class="rule">spatial DR1, DR2</td></tr>
+<tr><td>Status is a badge with a word ("Upcoming"). Completed items would use a green badge with the word "Completed".</td><td>Status keeps its word, so it doesn't depend on color.</td><td class="rule">system-states</td></tr>
+<tr><td>The empty state has an icon, a heading and a hint. The old one was a single 12.5px grey line.</td><td>Sparse states must keep the same hierarchy as populated ones, and it tells the person what will appear.</td><td class="rule">spatial-hierarchy (State representation)</td></tr>
+<tr><td>Nav items are 24px icons and 12px labels in 52px-tall targets (was 21px / 10px).</td><td>10px labels were below comfortable reading size.</td><td class="rule">typography; control-rhythm DR4</td></tr>
+</table></div>
+</div><script src="shared.js"></script></body></html>

@@ -16,10 +16,10 @@ const IC = { r: SV('<path d="m9 5 7 7-7 7"/>'), l: SV('<path d="m15 5-7 7 7 7"/>
 
 /* ---------- content */
 const FEAT = ['drop', 'orvane', 'elsewhere', 'verity', 'flowstate'];
-const V2CASE = ['drop', 'elsewhere', 'ellwork', 'halfsun', 'tendwell', 'habitat', 'rally', 'averin', 'noor', 'ostrey', 'offcut'];
+const V2CASE = ['drop', 'elsewhere', 'ellwork', 'halfsun', 'tendwell', 'habitat', 'rally', 'averin', 'noor', 'ostrey', 'offcut', 'voltride', 'kerb'];
 const caseHref = id => V2CASE.includes(id) ? `#${id}` : `cases.html#${id}`;
 const build = w => w.path || `${w.id}/index.html`;
-const GROUPS = [['all', 'All'], ['shop', 'Shops and booking', ['drop', 'ellwork', 'orvane', 'halfsun', 'elsewhere', 'habitat', 'averin', 'ostrey']], ['tool', 'Tools and back office', ['tendwell', 'verity', 'flowstate', 'mindspace']], ['app', 'Everyday apps', ['ebb', 'rally', 'noor', 'offcut']]];
+const GROUPS = [['all', 'All'], ['shop', 'Shops and booking', ['drop', 'ellwork', 'orvane', 'halfsun', 'elsewhere', 'habitat', 'averin', 'ostrey', 'voltride']], ['tool', 'Tools and back office', ['tendwell', 'verity', 'flowstate', 'mindspace']], ['app', 'Everyday apps', ['ebb', 'rally', 'noor', 'offcut', 'kerb']]];
 const SVC = [
   ['Product design', ['Shops and marketplaces', 'Booking flows', 'Back-office tools'], 'elsewhere'],
   ['UX', ['Finding the real problem', 'User flows', 'UX reviews'], 'verity'],
@@ -65,28 +65,24 @@ const JOURN = {
 if (window.MORE) { Object.assign(GAL, MORE.gal); Object.assign(CAP, MORE.cap); Object.assign(JOURN, MORE.journ) }
 
 /* ---------- pieces */
-const tags = w => `<ul class="tg"><li>${w.kind}</li><li>2026</li><li>Concept</li></ul>`;
-const FACT = w => [['Field', w.kind], ['Scope', w.tags.filter(t => t !== 'Build').join(', ')], ['Format', 'Phone and desktop'], ['Status', 'Concept with a working build']];
+const tags = w => `<ul class="tg"><li>${w.kind}</li><li>${w.year || 2026}</li><li>${w.real ? 'Working app' : 'Concept'}</li></ul>`;
+const FACT = w => [['Field', w.kind], ['Scope', w.tags.filter(t => t !== 'Build').join(', ')], ['Format', w.real ? 'iPhone and Android' : 'Phone and desktop'], ['Status', w.real ? 'A working app, tested on a phone' : 'Concept with a working build']];
 const mock = (w, eager) => `<div class="mk" style="--c:${w.c}" aria-hidden="true"><div class="mk-bg">${im('c-' + w.id + '-d', '', eager ? 'fetchpriority="high"' : 'loading="lazy"')}</div><div class="mk-d">${im(w.strip.find(n => !mob(n)), '', eager ? '' : 'loading="lazy"')}</div><div class="mk-p">${im('p-' + w.id, '', eager ? '' : 'loading="lazy"')}</div></div>`;
 const panel = (w, i) => `<li class="slot" style="--i:${i}"><article class="pn" style="--c:${w.c}" aria-labelledby="pn-${w.id}"><div class="pn-t">${tags(w)}<h3 id="pn-${w.id}">${w.name}</h3><p class="pn-l">${w.line}</p><dl class="fx">${FACT(w).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="acts"><a class="btn pr" href="${caseHref(w.id)}">Read the case study ${IC.r}</a><a class="btn" href="${build(w)}">${w.open}</a></div></div>${mock(w, i === 0)}<i class="pn-dim" aria-hidden="true"></i></article></li>`;
 const card = w => `<li><a class="cd" href="${caseHref(w.id)}" style="--c:${w.c}">${mock(w)}<div class="cd-t">${tags(w)}<h2>${w.name}</h2><p>${w.line}</p><span class="lk">Read the case study ${IC.r}</span></div></a></li>`;
-const contact = () => `<footer class="end" id="contact-s"><div class="fog" aria-hidden="true"><canvas></canvas></div><div class="end-in wrap"><h2 tabindex="-1">Let’s work together.</h2><p class="ld">Tell me what you are building and when you need it.</p><div class="mail"><a href="mailto:${CONTACT.email}">${CONTACT.email.replace('@', '<wbr>@')}</a><button type="button" class="btn" data-copy>${IC.cp}<span>Copy address</span></button></div><p class="fine">Every project here is a concept I started myself. The brands, people, prices and reviews inside them are made up.</p><div class="fn"><nav aria-label="Projects"><ul>${WORK.map(w => `<li><a href="${caseHref(w.id)}">${w.name}</a></li>`).join('')}</ul></nav><nav aria-label="Pages"><ul><li><a href="#home">Home</a></li><li><a href="#work">Work</a></li><li><a href="#about">About</a></li></ul></nav><p>Muhammad Burhan<br>Product designer and builder</p></div></div></footer>`;
+const contact = () => `<footer class="end" id="contact-s"><div class="fog" aria-hidden="true"><canvas></canvas></div><div class="end-in wrap"><h2 tabindex="-1">Let’s work together.</h2><p class="ld">Tell me what you are building and when you need it.</p><div class="mail"><a href="mailto:${CONTACT.email}">${CONTACT.email.replace('@', '<wbr>@')}</a><button type="button" class="btn" data-copy>${IC.cp}<span>Copy address</span></button></div><p class="fine">Every project here is one I started myself. Voltride is my own working app. The others are concepts, and the brands, people, prices and reviews inside them are made up.</p><div class="fn"><nav aria-label="Projects"><ul>${WORK.map(w => `<li><a href="${caseHref(w.id)}">${w.name}</a></li>`).join('')}</ul></nav><nav aria-label="Pages"><ul><li><a href="#home">Home</a></li><li><a href="#work">Work</a></li><li><a href="#about">About</a></li></ul></nav><p>Muhammad Burhan<br>Product designer and builder</p></div></div></footer>`;
 
 /* ---------- pages */
 const V = {};
 const ME = 'img/me.webp';
 const DOES = ['Product design', 'Online shops', 'Booking flows', 'Mobile apps', 'Dashboards', 'Design systems', 'Front-end builds'];
 V.home = () => `<section class="hero" aria-labelledby="hero-h">
-  <div class="hx" aria-hidden="true"><i class="hx-a"></i><i class="hx-b"></i><i class="hx-c"></i><i class="hx-s"></i></div>
-  <div class="hero-t wrap${ME ? ' has-me' : ''}">
-    <div class="hero-c">
+  <div class="hx" aria-hidden="true"><i class="hx-a"></i><i class="hx-b"></i><i class="hx-s"></i></div>
+  <div class="hero-t wrap">
     <p class="st"><i></i>Open to freelance and full-time work</p>
-    <h1 id="hero-h" tabindex="-1"><span class="ln"><span class="w"><span style="--d:0">Product</span></span> <span class="w"><span style="--d:1">designer</span></span></span> <span class="ln"><span class="w"><span style="--d:2">and</span></span> <span class="w"><span style="--d:3">builder.</span></span></span></h1>
+    <h1 id="hero-h" tabindex="-1" aria-label="Product designer and builder."><span class="ln"><span class="w"><span style="--d:0"><i class="ch">P</i><i class="ch">r</i><i class="ch">o</i><i class="ch">d</i><i class="ch">u</i><i class="ch">c</i><i class="ch">t</i></span></span> <span class="w"><span style="--d:1"><i class="ch">d</i><i class="ch">e</i><i class="ch">s</i><i class="ch">i</i><i class="ch">g</i><i class="ch">n</i><i class="ch">e</i><i class="ch">r</i></span></span></span> <span class="ln"><span class="w"><span style="--d:2"><i class="ch">a</i><i class="ch">n</i><i class="ch">d</i></span></span> ${ME ? `<button type="button" class="chip" aria-label="Photo of Muhammad Burhan, tap to enlarge" aria-pressed="false"><img src="${ME}" alt="" width="400" height="400" fetchpriority="high"></button>` : ''} <span class="w"><span style="--d:3"><i class="ch">b</i><i class="ch">u</i><i class="ch">i</i><i class="ch">l</i><i class="ch">d</i><i class="ch">e</i><i class="ch">r</i><i class="ch">.</i></span></span></span></h1>
     <div class="hero-b"><p class="lead">I design web and mobile products from the first question to a working build, and use AI-assisted development to build what I design.</p><div class="acts"><a class="btn pr" href="#work-s">See the work</a><a class="btn" href="#contact">Email me</a></div></div>
-    </div>
-    ${ME ? `<figure class="me"><div class="me-t"><img src="${ME}" alt="Muhammad Burhan" width="800" height="800" fetchpriority="high"></div></figure>` : ''}
   </div>
-  <div class="tick" aria-hidden="true"><div class="tick-r">${[0, 1].map(() => `<span>${DOES.map(t => `<b>${t}</b>`).join('')}</span>`).join('')}</div></div>
 </section>
 <section class="sel" id="work-s" aria-labelledby="sel-h"><div class="sh wrap"><h2 id="sel-h">Selected work</h2><p class="ld">Five of ${NW} projects. Each has a case study and a build you can open.</p></div>
   <ol class="stk wrap">${FEAT.map((id, i) => panel(by(id), i)).join('')}</ol>
@@ -138,12 +134,14 @@ function galDraw(box, dir = 0) { const G = GAL[box.dataset.gal], f = +box.datase
   $$('[data-gf]', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.gf == f)); }
 
 /* ---------- the row of projects in the hero: pictures drift against the scroll, the light takes the colour of the first card */
-const HeroFx = (() => { let q = 0, x = 0, y = 0, hx, sp, tl;
+const HeroFx = (() => { let q = 0, x = 0, y = 0, hx, sp, tl, chs = [];
   const draw = () => { q = 0; if (!hx?.isConnected) return; const r = hx.getBoundingClientRect(); sp.style.transform = `translate(${x - r.left}px, ${y - r.top}px)`;
-    if (tl) { const b = tl.getBoundingClientRect(), dx = (x - b.left - b.width / 2) / innerWidth, dy = (y - b.top - b.height / 2) / innerHeight; tl.style.transform = `perspective(900px) rotateY(${(dx * 14).toFixed(2)}deg) rotateX(${(-dy * 14).toFixed(2)}deg)` } };
+    for (const c of chs) { const b = c.getBoundingClientRect(), d = Math.hypot(x - b.left - b.width / 2, y - b.top - b.height / 2), k = Math.max(0, 1 - d / 260); c.style.fontWeight = Math.round(560 + k * 240); c.style.transform = `translateY(${(-k * 6).toFixed(1)}px)` }
+    if (tl) { const b = tl.getBoundingClientRect(), dx = (x - b.left - b.width / 2) / innerWidth, dy = (y - b.top - b.height / 2) / innerHeight; tl.style.rotate = `${(dx * 24).toFixed(1)}deg` } };
   const mv = e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; hx?.classList.add('on'); q ||= requestAnimationFrame(draw) };
   addEventListener('pointermove', mv, { passive: true });
-  return { on(root) { hx = $('.hx', root); sp = hx && $('.hx-s', hx); tl = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : $('.me-t', root) } } })();
+  return { on(root) { hx = $('.hx', root); sp = hx && $('.hx-s', hx); const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; tl = calm ? null : $('.chip', root); chs = calm ? [] : [...root.querySelectorAll('.hero .ch')];
+      const ch = $('.chip', root); ch?.addEventListener('click', () => ch.setAttribute('aria-pressed', ch.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')) } } })();
 const Rail = (() => { let rail = null, q = false, ro = null;
   const draw = () => { q = false; if (!rail || !rail.isConnected) return; const r = rail.getBoundingClientRect(), max = rail.scrollWidth - rail.clientWidth, cards = rail.children; let first = null;
     for (const li of cards) { const b = li.getBoundingClientRect(); if (b.right < r.left - 40 || b.left > r.right + 40) continue; if (!first && b.right > r.left + b.width * .5) first = li;

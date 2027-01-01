@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home · Voltride redesign</title><link rel="stylesheet" href="styles.css"></head><body><div class="page"><div class="nav"><a href="index.html">← All screens</a><a href="home.html">Home</a><a href="station.html">Station</a><a href="payment.html">Payment</a><a href="bookings.html">Bookings</a></div>
+<h1>Home</h1><p class="lede">Same content and flow as <code>HomeScreen.js</code>. Restyled using Astryx design rules; the navy and gold palette is unchanged.</p>
+<div class="pair">
+<div class="col"><div class="cap">Before (current app)</div>
+<div class="frame before"><div class="screen">
+ <div class="b-header"><div><div class="b-greet">Good evening</div><div class="b-name">Ahmed</div></div><div class="b-avatar">A</div></div>
+ <div class="b-glass b-vehicle"><div><div class="b-small">ACTIVE VEHICLE</div><div class="b-vname">BYD Atto 3</div></div><i data-i="down" style="color:var(--text-2)"></i></div>
+ <div class="b-chips"><span class="b-chip on">Available now</span><span class="b-chip">CCS2</span><span class="b-chip">Fast DC</span><span class="b-chip">Under Rs 100</span></div>
+ <div class="b-label">NEARBY STATIONS</div>
+ <div class="b-card"><div><div class="n">HUBCO Green Ocean Mall</div><div class="s">1.2 km · CCS2 · Rs 92/kWh</div></div><span class="b-dot" style="background:var(--success)"></span></div>
+ <div class="b-card"><div><div class="n">PSO Gulberg Hub</div><div class="s">2.4 km · CCS2 · Rs 88/kWh</div></div><span class="b-dot" style="background:var(--success)"></span></div>
+ <div class="b-card"><div><div class="n">Shell Johar Town</div><div class="s">3.1 km · Type 2 · Rs 95/kWh</div></div><span class="b-dot" style="background:var(--danger)"></span></div>
+ <div class="b-nav"><div class="on"><i data-i="home"></i>Home</div><div><i data-i="bolt"></i>Stations</div><div><i data-i="chat"></i>Chat</div><div><i data-i="cal"></i>Bookings</div><div><i data-i="user"></i>Profile</div></div>
+</div></div></div>
+
+<div class="col"><div class="cap">After</div>
+<div class="frame after"><div class="screen">
+ <div class="head"><div><div class="t-cap">Good evening</div><div class="t-title">Ahmed</div></div><div class="avatar">A</div></div>
+ <div class="vehicle"><div class="ico"><i data-i="car"></i></div><div><div class="t-cap">Active vehicle</div><div class="t-strong">BYD Atto 3</div></div><span class="chev"><i data-i="down"></i></span></div>
+ <div class="chips"><span class="chip on"><i data-i="check" style="font-size:14px"></i>Available now</span><span class="chip">CCS2</span><span class="chip">Fast DC</span><span class="chip">Under Rs 100</span></div>
+ <div class="section"><div class="sh"><span class="t-head">Nearby stations</span><span class="t-cap">3 found</span></div>
+  <div class="group">
+   <div class="st-row"><div class="main"><div class="t-strong">HUBCO Green Ocean Mall</div><div class="t-cap meta">1.2 km · CCS2 · Rs 92/kWh</div></div><span class="status ok">Available</span></div>
+   <div class="st-row"><div class="main"><div class="t-strong">PSO Gulberg Hub</div><div class="t-cap meta">2.4 km · CCS2 · Rs 88/kWh</div></div><span class="status ok">Available</span></div>
+   <div class="st-row"><div class="main"><div class="t-strong">Shell Johar Town</div><div class="t-cap meta">3.1 km · Type 2 · Rs 95/kWh</div></div><span class="status busy">In use</span></div>
+  </div></div>
+ <div class="bnav"><div class="on"><i data-i="home"></i>Home</div><div><i data-i="bolt"></i>Stations</div><div><i data-i="chat"></i>Chat</div><div><i data-i="cal"></i>Bookings</div><div><i data-i="user"></i>Profile</div></div>
+</div></div></div>
+</div>
+<div class="notes"><h2>What changed and why</h2><table>
+<tr><th>Change</th><th>Reason</th><th>Astryx rule</th></tr>
+<tr><td>Availability is now a text label plus a dot, and each status has a different dot shape (circle, square, diamond).</td><td>The old 10px green/red dot relied on color alone. It was also red for "unavailable" when the station is only busy.</td><td class="rule">system-states, color-emphasis DR4</td></tr>
+<tr><td>Gold is now only for selection (the active chip, active tab) and the one primary action per screen. Avatar, checkmarks and links go neutral.</td><td>On the old Home, gold marks the avatar, the vehicle check, the add-vehicle link, the chips and the tab all at once, so nothing stands out.</td><td class="rule">color-emphasis DR3, DR6</td></tr>
+<tr><td>Raw font sizes (11, 11.5, 13, 14, 15, 21) become six clear roles: 26 / 17 / 16 / 15 / 13 / 12. Body and row titles grow to 15–16 and the all-caps tracked labels become sentence case.</td><td>Sizes like 13, 13.5 and 14 were too close to read as different roles. All-caps tracking hurts sustained reading.</td><td class="rule">typography-hierarchy DR1–DR3</td></tr>
+<tr><td>Spacing now runs in tiers of 8 / 12 / 16 / 32. The "Nearby stations" heading sits with its list; sections are 32 apart.</td><td>Before, everything was 10 apart and the section label floated between groups.</td><td class="rule">spatial-hierarchy DR1, DR2, DR4</td></tr>
+<tr><td>The three station cards are now one grouped surface with hairline dividers. There are no per-card borders.</td><td>Spacing and alignment group items before more containers do. One edge language (fill) instead of fill plus border.</td><td class="rule">spatial-hierarchy DR3, elevation-hierarchy DR3</td></tr>
+<tr><td>Filter chips and the avatar are 44px tall. Rows are at least 72px and nav items at least 52px.</td><td>The old chips were about 30px tall and vehicle rows about 36px, below your own <code>tapMin</code> of 44.</td><td class="rule">control-rhythm DR4</td></tr>
+<tr><td>Press states are a 120ms scale or tint (hover these in a browser). The same duration and easing everywhere.</td><td>Small local feedback should be the fastest motion. Reduced motion turns it off.</td><td class="rule">motion DR2, reduced-motion</td></tr>
+</table></div>
+</div><script src="shared.js"></script></body></html>

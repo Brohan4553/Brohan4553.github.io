@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All screens · Voltride redesign</title><link rel="stylesheet" href="styles.css"></head><body><div class="page"><div class="nav"><a href="index.html">← All screens</a><a href="home.html">Home</a><a href="station.html">Station</a><a href="payment.html">Payment</a><a href="bookings.html">Bookings</a></div>
+<h1>Voltride redesign — before / after</h1>
+<p class="lede">Four screens restyled with the design rules from Astryx's <code>docs/design</code> (spatial hierarchy, typography roles, color emphasis, shape, elevation, motion, control sizing). The colors, content and flow are the same as the app. These are static mockups, not code: nothing in <code>src/</code> has changed.</p>
+<div class="notes" style="border:0"><table>
+<tr><th>Screen</th><th>Main changes</th><th></th></tr>
+<tr><td><a href="home.html">Home</a></td><td>Status labels beside the dot, one grouped station list, gold reserved for selection, larger type</td><td></td></tr>
+<tr><td><a href="station.html">Station detail</a></td><td>Spec strip instead of gold pills, pinned primary action, status shapes</td><td></td></tr>
+<tr><td><a href="payment.html">Payment</a></td><td>Amount as title, radio selection, error state, optional count-up</td><td></td></tr>
+<tr><td><a href="bookings.html">Bookings</a></td><td>Neutral selected tab, grouped date and place, empty state</td><td></td></tr>
+</table>
+<h2>About the sources</h2>
+<p class="t-body" style="color:var(--text-2);font-size:15px;line-height:22px;max-width:70ch">The rules come from Astryx (<code>meta/astryx</code>, <code>docs/design/*.md</code>). React Bits contributes only one idea, the count-up on the Payment amount, since its components are web-only. Icons are inline SVG, so the files work offline.</p></div>
+</div><script src="shared.js"></script></body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payment · Voltride redesign</title><link rel="stylesheet" href="styles.css"></head><body><div class="page"><div class="nav"><a href="index.html">← All screens</a><a href="home.html">Home</a><a href="station.html">Station</a><a href="payment.html">Payment</a><a href="bookings.html">Bookings</a></div>
+<h1>Payment</h1><p class="lede">From <code>PaymentScreen.js</code>. Same three methods and the same Rs 50 reservation fee. The error state is shown too.</p>
+<div class="pair">
+<div class="col"><div class="cap">Before (current app)</div>
+<div class="frame before"><div class="screen">
+ <div class="b-topbar"><div class="b-back"><i data-i="left"></i></div><div class="b-ttl">Payment</div><div style="width:36px"></div></div>
+ <div class="b-h" style="font-size:18px;margin-bottom:16px">Choose a payment method</div>
+ <div class="b-pay on"><i data-i="wallet"></i>JazzCash<span style="margin-left:auto"><i data-i="ok"></i></span></div>
+ <div class="b-pay"><i data-i="wallet" style="color:var(--text-2)"></i>Easypaisa</div>
+ <div class="b-pay"><i data-i="card" style="color:var(--text-2)"></i>Debit / Credit Card</div>
+ <div class="b-btn" style="margin-top:10px">Confirm &amp; Pay Rs 50</div>
+</div></div></div>
+
+<div class="col"><div class="cap">After</div>
+<div class="frame after"><div class="screen">
+ <div class="topbar"><div class="back"><i data-i="left"></i></div><div class="ttl">Payment</div><div></div></div>
+ <div class="t-title" style="margin-bottom:8px">Pay Rs <span data-count="50">50</span></div>
+ <div class="t-cap" style="margin-bottom:32px">Reservation fee for HUBCO Green Ocean Mall</div>
+ <div class="t-head" style="margin-bottom:12px">Payment method</div>
+ <div class="group">
+  <div class="opt on"><span class="logo"><i data-i="wallet"></i></span><span class="l">JazzCash</span><span class="radio"></span></div>
+  <div class="opt"><span class="logo"><i data-i="wallet"></i></span><span class="l">Easypaisa</span><span class="radio"></span></div>
+  <div class="opt"><span class="logo"><i data-i="card"></i></span><span class="l">Debit / credit card</span><span class="radio"></span></div>
+ </div>
+ <div class="err"><i data-i="alert" style="font-size:18px;margin-top:1px"></i><span>Payment failed. Please try again.<br><span class="t-cap">Shown only after a failed attempt.</span></span></div>
+ <div class="cta"><div class="sum"><span class="t-cap">Total</span><span class="t-strong">Rs 50</span></div><div class="btn">Confirm and pay</div></div>
+</div></div></div>
+</div>
+<div class="notes"><h2>What changed and why</h2><table>
+<tr><th>Change</th><th>Reason</th><th>Astryx rule</th></tr>
+<tr><td>The amount becomes the page title. The method list follows it, and the button is pinned.</td><td>The Rs 50 amount is the main fact on this screen, but before it only appeared inside the button. Type size now ranks it first.</td><td class="rule">typography DR1; spatial DR2</td></tr>
+<tr><td>The selected method is shown by a filled radio plus a gold ring. The row border and tint are gone.</td><td>The old selected state changed only color (gold border, gold text). A radio shape is a non-color cue and meets 3:1 on its own.</td><td class="rule">non-text-contrast DR1–DR4; user-states</td></tr>
+<tr><td>Method rows are 64px, in one grouped surface with hairlines, with a 40px logo tile at 12px radius.</td><td>The old rows were about 46px and each had a border plus a fill. Using fill only keeps one edge language.</td><td class="rule">control-rhythm DR4; elevation DR3</td></tr>
+<tr><td>Radii: group 20, logo tile 12. The old row radius was 10 against 16 elsewhere.</td><td>Radius follows role instead of varying per screen.</td><td class="rule">shape-relationships DR1</td></tr>
+<tr><td>The error has an icon and is placed under the list, in danger color with a message.</td><td>Status is not carried by color alone and stays attached to the content it concerns.</td><td class="rule">system-states; spatial DR6</td></tr>
+<tr><td>Rs 50 counts up on load (700ms ease-out, off under reduced motion). This idea is from React Bits' CountUp, and a native version needs <code>react-native-reanimated</code>, which is not yet installed.</td><td>Optional. It shows the amount arriving rather than decorating; drop it if you want zero motion.</td><td class="rule">motion DR1, DR5</td></tr>
+</table></div>
+</div><script src="shared.js"></script></body></html>

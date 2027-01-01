@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voltride: booking a time</title>
+<style>
+:root{
+  --bg:#F2F3F6;--card:#fff;--line:rgba(17,19,24,.10);--label:#111318;--sub:#5B6170;--fill:#E6E9EE;
+  --accent:#0A8068;--accent-soft:#DDF5EC;--on:#fff;--green:#0B7A3B;--green-soft:#DCF3E5;--orange:#9A5200;--orange-soft:#FDEBD3;--red:#BC2C25;--red-soft:#FBE1DF;--taken:#CDD2DB;--taken2:#BEC4CF;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0A1020;--card:#151D31;--line:rgba(255,255,255,.10);--label:#EEF2FA;--sub:#A3AEC4;--fill:#1D2740;
+  --accent:#2F6BFF;--accent-soft:#17284F;--green:#3DDC97;--green-soft:#12352A;--orange:#FFB547;--orange-soft:#3A2C14;--red:#FF8A83;--red-soft:#3D1C1F;--taken:#2C3854;--taken2:#364362;
+}}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--label);font:16px/1.4 -apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:480px;margin:0 auto;padding:20px 16px 270px}
+h1{font-size:26px;line-height:1.2;letter-spacing:-.2px}
+h2{font-size:18px;margin:26px 0 10px}
+p.sub,.sub{color:var(--sub);font-size:14px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tabs{display:flex;gap:4px;background:var(--fill);border-radius:14px;padding:4px;margin-bottom:22px}
+.tabs button{flex:1;min-height:44px;border-radius:11px;font-weight:600;font-size:15px;color:var(--sub)}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--on)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+#days{flex-wrap:wrap}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+
+.cal{background:var(--card);border-radius:18px;padding:12px;margin-top:10px}
+.calhead{display:flex;align-items:center;justify-content:space-between;font-weight:600}
+.calhead button{width:44px;height:44px;border-radius:50%;font-size:22px}
+.calhead button:disabled{opacity:.3}
+.week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.week span{font-size:12px;color:var(--sub);padding:4px 0}
+.week button{height:44px;border-radius:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.week button:disabled{color:var(--sub);opacity:.5;font-weight:400;cursor:not-allowed}
+.week button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.jump button{min-height:44px;border-radius:12px;background:var(--fill);font-size:14px;font-weight:500}
+.jump button:disabled{opacity:.4}
+.mine-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mine-row:last-child{border:0;padding-bottom:0}.mine-row:first-child{padding-top:0}
+.mine-row button{min-height:44px;padding:0 12px;color:var(--red);font-weight:600;font-size:15px}
+/* the clock: bays down, time across */
+.grid{position:relative;background:var(--card);border-radius:18px;overflow:hidden}
+.scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.rows{position:relative;width:max-content;padding:0 12px 12px 0}
+.row{display:flex;align-items:center;position:relative}
+.name{position:sticky;left:0;z-index:3;width:66px;flex:none;padding-left:14px;background:var(--card);font-weight:600;font-size:14px;align-self:stretch;display:flex;align-items:center}
+.head{height:36px;align-items:flex-end;padding-bottom:4px}
+.head span{width:48px;white-space:nowrap;overflow:visible;flex:none;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.track{position:relative;display:flex;height:56px}
+.cell{width:48px;height:56px;padding:3px 2px;flex:none}
+.cell i{display:block;height:100%;border-radius:8px;border:1.5px solid var(--line)}
+.cell:not(:disabled):hover i{border-color:var(--accent)}
+.cell:disabled{cursor:not-allowed}
+.cell:disabled i{border-color:transparent;background:var(--fill);opacity:.45}
+.block{position:absolute;top:3px;bottom:3px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;overflow:hidden;white-space:nowrap;pointer-events:none}
+.block.taken{justify-content:flex-start;padding-left:8px;background:repeating-linear-gradient(45deg,var(--taken) 0 7px,var(--taken2) 7px 14px);color:var(--sub)}
+.block.mine{background:var(--accent);color:var(--on);z-index:2}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--sub)}
+.key b{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.note{margin-top:12px;padding:12px 14px;border-radius:14px;font-size:14px}
+.warn{background:var(--orange-soft);color:var(--orange)}.good{background:var(--green-soft);color:var(--green)}.bad{background:var(--red-soft);color:var(--red)}.info{background:var(--accent-soft)}
+
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.foot>div{max-width:448px;margin:0 auto}
+#msg .note{margin:0 0 10px}
+.pick{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;min-height:24px}
+.pick strong{font-size:18px;font-variant-numeric:tabular-nums}
+.big{width:100%;min-height:52px;border-radius:14px;background:var(--accent);color:var(--on);font-weight:700;font-size:17px}
+.big:disabled{background:var(--fill);color:var(--sub);cursor:not-allowed}
+.ghost{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);font-weight:600;margin-top:8px}
+
+.card{background:var(--card);border-radius:18px;padding:16px}
+.time{font-size:38px;line-height:1.1;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.bar{position:relative;height:40px;border-radius:10px;overflow:hidden;background:var(--fill);margin-top:6px;display:flex;font-size:12px;font-weight:600}
+.bar div{display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+.mark{position:absolute;top:0;bottom:0;width:3px;background:var(--label);border-radius:2px}
+.ticks{position:relative;height:20px;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;margin-top:4px}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.rule{padding:14px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border:0;padding-bottom:0}.rule:first-child{padding-top:0}
+.rule h3{font-size:16px}.rule p{font-size:14px;color:var(--sub);margin-top:2px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:6px;margin-top:7px}
+.scroll,.chips{-webkit-mask:linear-gradient(90deg,#000 86%,transparent);mask:linear-gradient(90deg,#000 86%,transparent)}
+</style>
+</head>
+<body>
+<main>
+  <div class="tabs" role="tablist" aria-label="Mockup sections">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="book">Book a time</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="late">Rules</button>
+  </div>
+
+  <section id="book" role="tabpanel" aria-labelledby="t1">
+    <h1>Pick your bay and time</h1>
+    <p class="sub" id="who" style="margin-top:4px"></p>
+
+    <h2>Day</h2>
+    <div class="chips" id="days"></div>
+    <div id="cal"></div>
+    <h2>How long will you charge?</h2>
+    <div class="chips" id="lens"></div>
+
+    <h2>Tap a free space to start there</h2>
+    <div class="jump" id="jump"></div>
+    <div class="grid"><div class="scroll" id="scroll"><div class="rows" id="rows"></div></div></div>
+    <div class="key">
+      <span><b style="border:1.5px solid var(--sub)"></b>Free</span>
+      <span><b style="background:var(--taken)"></b>Booked</span>
+      <span><b style="background:var(--accent)"></b>Yours</span>
+    </div>
+    <h2>Your bookings</h2>
+    <div class="card" id="mine"></div>
+  </section>
+
+  <section id="late" role="tabpanel" aria-labelledby="t2" hidden>
+    <h1>What if you're late?</h1>
+    <p class="sub" style="margin-top:4px">Example: you booked Bay 2 from 1:00 to 1:45 PM. Drag to change when you arrive.</p>
+    <div class="card" style="margin-top:18px">
+      <div class="sub">You arrive at</div>
+      <div class="time" id="arr"></div>
+      <input type="range" id="slide" min="-20" max="40" step="1" value="8" aria-label="Arrival time">
+      <div class="bar" aria-hidden="true">
+        <div style="width:26.67%"></div>
+        <div style="width:20%;background:var(--orange-soft);color:var(--orange)">Held</div>
+        <div style="width:33.33%;background:var(--red-soft);color:var(--red)">Released</div>
+        <div style="width:20%"></div>
+        <span class="mark" id="mark"></span>
+      </div>
+      <div class="ticks" aria-hidden="true"><span style="left:26.67%">1:00</span><span style="left:46.67%">1:15</span><span style="left:80%">1:40</span></div>
+      <div id="state" aria-live="polite"></div>
+    </div>
+
+    <h2>Booking ahead</h2>
+    <div class="card" id="ahead"></div>
+    <h2>Other situations</h2>
+    <div class="card" id="rules"></div>
+  </section>
+</main>
+
+<div class="foot" id="foot"><div>
+  <div id="msg" aria-live="polite"></div>
+  <div class="pick"><strong id="sel"></strong><span class="sub" id="selbay"></span></div>
+  <button class="big" id="go"></button>
+  <button class="ghost" id="other" hidden></button>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const DAY=1440, W=48, STEP=30, AHEAD=14, MAX=3;
+const LENS=[[30,"30 min"],[45,"45 min"],[60,"1 hour"],[90,"1½ hours"],[180,"3 hours"]];
+// Times are minutes from midnight today, so a booking can run past midnight.
+const t=m=>{m=((m%DAY)+DAY)%DAY;const h=Math.floor(m/60),n=m%60;return (h%12||12)+":"+String(n).padStart(2,"0")+" "+(h<12?"AM":"PM")};
+const span=(a,b)=>t(a)+" – "+t(b);
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+const dateOf=i=>{const d=new Date(TODAY);d.setDate(d.getDate()+i);return d};
+const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+const dayName=i=>i===0?"Today":i===1?"Tomorrow":dateOf(i).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+// Sample bookings. Tomorrow has the 1 to 4 PM example on Bay 1, and Bay 3 runs past midnight.
+const base=[[[0,600,660],[1,840,900],[2,720,810],[3,1020,1110]],[[0,780,960],[1,660,720],[1,990,1050],[2,810,870],[2,1410,1470],[3,540,630],[3,900,945]],[[0,570,630],[2,960,1050],[3,780,840]]];
+const all=[];for(let d=0;d<=AHEAD;d++)for(const [bay,a,b] of base[d%3])all.push({bay,a:d*DAY+a,b:d*DAY+b,who:0});
+const S={day:1,len:45,pick:null,who:1,msg:null,cal:false,month:0};
+const start=()=>S.day===0?Math.ceil(nowMin()/STEP)*STEP:S.day*DAY;   // first time shown
+const end=()=>(S.day+1)*DAY;
+const hit=(bay,a,b)=>all.find(x=>x.bay===bay&&a<x.b&&b>x.a);
+const mine=()=>all.filter(x=>x.who===S.who).sort((x,y)=>x.a-y.a);
+const when=x=>`${dayName(Math.floor(x.a/DAY))}, ${span(x.a,x.b)}`;
+
+function choose(bay,a){
+  const b=a+S.len, clash=hit(bay,a,b), own=mine().find(x=>a<x.b&&b>x.a);
+  S.pick=null;
+  if(clash)S.msg=["warn",`Bay ${bay+1} is only free until ${t(clash.a)}. Choose a shorter charge, or tap another bay.`];
+  else if(own)S.msg=["warn",`You already have Bay ${own.bay+1} from ${t(own.a)} to ${t(own.b)}. Choose a time that doesn't overlap.`];
+  else if(mine().length>=MAX)S.msg=["warn",`You have ${MAX} upcoming bookings, which is the limit. Cancel one, or book again after your next charge.`];
+  else{S.pick={bay,a,b};S.msg=null}
+  draw();
+}
+
+function calendar(){
+  if(!S.cal)return"";
+  const f=new Date(TODAY.getFullYear(),TODAY.getMonth()+S.month,1), y=f.getFullYear(), mo=f.getMonth();
+  const last=dateOf(AHEAD), more=last>=new Date(y,mo+1,1);
+  let h=`<div class="cal"><div class="calhead"><button data-mo="-1" ${S.month?"":"disabled"} aria-label="Previous month">‹</button>${f.toLocaleDateString("en-GB",{month:"long",year:"numeric"})}<button data-mo="1" ${more?"":"disabled"} aria-label="Next month">›</button></div><div class="week">`;
+  h+=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<span>${x}</span>`).join("")+"<i></i>".repeat((f.getDay()+6)%7);
+  for(let n=1;n<=new Date(y,mo+1,0).getDate();n++){
+    const i=Math.round((new Date(y,mo,n)-TODAY)/864e5), ok=i>=0&&i<=AHEAD;
+    h+=`<button ${ok?`data-d="${i}"`:"disabled"} aria-pressed="${i===S.day}" aria-label="${new Date(y,mo,n).toLocaleDateString("en-GB",{day:"numeric",month:"long"})}">${n}</button>`;
+  }
+  return h+`</div><p class="sub" style="margin-top:8px">You can book up to ${AHEAD} days ahead.</p></div>`;
+}
+
+function draw(){
+  const s=start(), e=end(), x0=m=>(m-s)/STEP*W;
+  $("who").textContent=S.who===1?"HUBCO Green Ocean Mall · 4 bays · open 24 hours · sample bookings":"You're now a second driver looking at the same station.";
+  $("days").innerHTML=[0,1,2,3].map(i=>`<button class="chip" data-d="${i}" aria-pressed="${S.day===i}">${dayName(i)}</button>`).join("")+`<button class="chip" id="pickdate" aria-expanded="${S.cal}" aria-pressed="${S.day>3}">${S.day>3?dayName(S.day):"Pick a date"}</button>`;
+  $("cal").innerHTML=calendar();
+  $("lens").innerHTML=LENS.map(([m,l])=>`<button class="chip" data-l="${m}" aria-pressed="${S.len===m}">${l}</button>`).join("");
+  $("jump").innerHTML=[["Night",0],["Morning",360],["Afternoon",720],["Evening",1080]].map(([l,m])=>`<button data-j="${m}" ${S.day*DAY+m+360<=s?"disabled":""}>${l}</button>`).join("");
+  let h='<div class="row head"><div class="name"></div>';
+  for(let m=s;m<e;m+=STEP)h+=`<span>${m%60?"":t(m).replace(":00","")}</span>`;
+  h+="</div>";
+  for(let bay=0;bay<4;bay++){
+    h+=`<div class="row"><div class="name">Bay ${bay+1}</div><div class="track">`;
+    for(let m=s;m<e;m+=STEP){
+      const busy=hit(bay,m,m+STEP);
+      h+=`<button class="cell" data-b="${bay}" data-m="${m}" ${busy?"disabled":""} aria-label="Bay ${bay+1}, ${t(m)}, ${busy?"booked":"free"}"><i></i></button>`;
+    }
+    const block=(x,c,l)=>{const a=Math.max(x.a,s),b=Math.min(x.b,e);return b>a?`<div class="block ${c}" style="left:${x0(a)+2}px;width:${(b-a)/STEP*W-4}px">${l}</div>`:""};
+    for(const x of all)if(x.bay===bay)h+=x.who===S.who?block(x,"mine","Yours"):block(x,"taken","Booked");
+    if(S.pick&&S.pick.bay===bay)h+=block(S.pick,"mine",t(S.pick.a).slice(0,-3));
+    h+="</div></div>";
+  }
+  const keep=$("scroll").scrollLeft;$("rows").innerHTML=s<e?h:'<p class="sub" style="padding:16px">No times left today. Pick another day.</p>';$("scroll").scrollLeft=keep;
+
+  const list=mine();
+  $("mine").innerHTML=list.length?list.map(x=>`<div class="mine-row"><div><strong>${dayName(Math.floor(x.a/DAY))} · Bay ${x.bay+1}</strong><div class="sub">${span(x.a,x.b)}</div></div><button data-x="${all.indexOf(x)}" aria-label="Cancel ${when(x)}">Cancel</button></div>`).join(""):`<p class="sub">None yet. You can have up to ${MAX} at a time.</p>`;
+
+  $("msg").innerHTML=S.msg?`<div class="note ${S.msg[0]}">${S.msg[1]}</div>`:"";
+  const p=S.pick;
+  $("sel").textContent=p?span(p.a,p.b):"No time picked";
+  $("selbay").textContent=p?`Bay ${p.bay+1} · ${dayName(S.day)}`:`${list.length} of ${MAX} booked`;
+  $("go").textContent=p?"Book this bay · Rs 50":"Tap a free space above";
+  $("go").disabled=!p;
+  $("other").hidden=!all.some(x=>x.who===1)&&S.who===1;
+  $("other").textContent=S.who===1?"See it as another driver":"Back to the first driver";
+}
+const jump=m=>{$("scroll").scrollLeft=Math.max(0,(S.day*DAY+m-start())/STEP*W)};
+function setDay(d){S.day=d;S.pick=null;S.msg=null;S.cal=false;draw();jump(S.day===0?0:720)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const D=b.dataset;
+  if(b.id==="pickdate"){S.cal=!S.cal;S.month=0;draw()}
+  else if(D.mo){S.month+=+D.mo;draw()}
+  else if(D.d)setDay(+D.d);
+  else if(D.j)jump(+D.j);
+  else if(D.l){S.len=+D.l;S.msg=null;S.pick?choose(S.pick.bay,S.pick.a):draw()}
+  else if(D.m)choose(+D.b,+D.m);
+  else if(D.x){const x=all.splice(+D.x,1)[0];S.pick=null;S.msg=["info",`Cancelled: Bay ${x.bay+1}, ${when(x)}. That time is free again.`];draw()}
+});
+$("go").onclick=()=>{
+  const x={...S.pick,who:S.who};all.push(x);S.pick=null;
+  const left=MAX-mine().length;
+  S.msg=["good",`Bay ${x.bay+1} is yours: ${when(x)}. ${left?`You can book ${left} more.`:"That's your last one for now."}`];draw();
+};
+$("other").onclick=()=>{
+  S.who=S.who===1?2:1;S.pick=null;
+  S.msg=S.who===2?["info","The first driver's times now show as Booked. This driver can take any other free space."]:null;draw();
+};
+
+function tab(i){
+  $("book").hidden=i!==1;$("late").hidden=i!==2;$("foot").hidden=i!==1;
+  $("t1").setAttribute("aria-selected",i===1);$("t2").setAttribute("aria-selected",i===2);scrollTo(0,0);
+}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+
+function late(){
+  const v=+$("slide").value, at=780+v;
+  $("arr").textContent=t(at);$("slide").setAttribute("aria-valuetext",t(at));
+  $("mark").style.left=`calc(${(v+20)/75*100}% - 1px)`;
+  const [c,h,x]=v<0?["info",`${-v} min early`,"Your bay opens at 1:00 PM. Someone else may be using it until then."]
+    :v===0?["good","On time","You get the full 45 minutes."]
+    :v<=15?["good",`${v} min late: your bay is still held`,`You can charge for ${45-v} minutes. It still ends at 1:45 PM, so the next driver isn't delayed.`]
+    :["bad",`${v} min late: your bay was released at 1:15 PM`,"Other drivers can book it now. The Rs 50 isn't refunded. If a bay is still free, you can book again."];
+  $("state").innerHTML=`<div class="note ${c}"><strong>${h}</strong><br>${x}</div>`;
+}
+$("slide").oninput=late;
+
+const tags=(id,list)=>{$(id).innerHTML=list.map(([h,x,[c,l]])=>`<div class="rule"><h3>${h}</h3><p>${x}</p><span class="tag ${c}">${l}</span></div>`).join("")};
+const NOW=["good","Rule in the app today"],NEW=["warn","New: needs your OK"];
+tags("ahead",[
+ [`Up to ${AHEAD} days ahead`,"Later dates are greyed out in the calendar.",NEW],
+ [`Up to ${MAX} upcoming bookings`,"When you finish or cancel one, you can book another. Stops on a planned trip don't count, because a long trip can need more.",NEW],
+ ["One place at a time","Your own bookings can't overlap, even at different stations.",NEW],
+ ["Open hours","24-hour stations show the whole day. Stations with set hours only show the times they're open.",NEW],
+]);
+tags("rules",[
+ ["You cancel 15 minutes or more before","Full refund of Rs 50, and the bay opens for others.",NOW],
+ ["You cancel later than that","No refund, but the bay still opens for others.",NOW],
+ ["You don't show up","The bay is released 15 minutes after your start time. Today the team has to do this by hand; it would become automatic.",NEW],
+ ["You stay past your end time","A reminder 5 minutes before the end, then an alert to the station owner if you're still plugged in. No extra fee.",NEW],
+ ["The car before you hasn't left","We move you to another free bay. If there isn't one, you get a full refund.",NEW],
+ ["The charger is broken","We move you to another free bay. If there isn't one, you get a full refund.",NEW],
+]);
+
+// The late bar runs from 12:40 to 1:55 PM (75 minutes).
+(()=>{const b=document.querySelectorAll(".bar div");const pc=n=>n/75*100+"%";
+ b[0].style.width=pc(20);b[1].style.width=pc(15);b[2].style.width=pc(40);b[3].style.width="0";
+ const s=document.querySelectorAll(".ticks span");s[0].style.left=pc(20);s[1].style.left=pc(35);s[2].style.left=pc(65);s[2].textContent="1:45"})();
+draw();late();jump(720);
+</script>
+</body>
+</html>
