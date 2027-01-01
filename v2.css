@@ -348,7 +348,7 @@ body { background: var(--bg); color: var(--tx) }
 .hx-a { background: radial-gradient(closest-side, rgba(120, 170, 160, .28), transparent) }
 .hx-b { background: radial-gradient(closest-side, rgba(150, 200, 60, .2), transparent) }
 .hx-s { background: radial-gradient(closest-side, rgba(18, 20, 22, .04), transparent) }
-.fog { display: none }
+.fog { filter: invert(1) contrast(1.15); mix-blend-mode: multiply; opacity: .9 }
 .end { border-top: 1px solid var(--ln) }
 .chip img { box-shadow: 0 0 0 .03em rgba(18,20,22,.08), 0 .1em .25em rgba(18,20,22,.18) }
 ::selection { background: #121416; color: #F5F5F3 }
