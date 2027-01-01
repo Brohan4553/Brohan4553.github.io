@@ -1,5 +1,5 @@
-// Verity sample data. Concept: a bank's onboarding team reviews identity checks the system could not decide alone.
-// Every person, document and number is invented. The ID card belongs to a made-up country, Valmora, and is marked SPECIMEN.
+// Concept: a bank's onboarding team reviews identity checks the system could not decide alone.
+// 
 // Faces come from stock portraits and are always shown pixelated, so nobody can be recognised.
 const ME = { name: 'Rania Aziz', role: 'Senior reviewer' };
 const TEAM = ['Rania Aziz', 'Marek Lind', 'Joy Adeyemi', 'Unassigned'];

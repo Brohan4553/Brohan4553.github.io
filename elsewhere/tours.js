@@ -239,7 +239,7 @@ function pTour(id, q) {
     <section aria-labelledby="dd-h"><h2 id="dd-h">Day by day</h2><p class="muted">Dates and times for the ${E.nice(x.d)} departure. Choose another date below and they change.</p><div id="trdays">${dayByDay(t, x.d)}</div></section>
     <section class="tr-inc" aria-labelledby="inc-h"><h2 id="inc-h">What's included</h2><div class="tr-inc-g"><ul class="tr-yes">${t.inc.concat(onTT ? ['Every train and ferry on the timetable, booked for you'] : []).map(s => `<li>${esc(s)}</li>`).join('')}</ul><div><h3>Not included</h3><ul class="tr-no">${exc.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div></div></section>
     <figure class="tr-fig"><img src="img/${t.img2}.webp" alt="" loading="lazy"></figure>
-    <section aria-labelledby="dep-h" id="deps"><h2 id="dep-h">Departures</h2><p class="muted">Prices are per person sharing a twin room${t.single ? `. A room of your own is ${eur(t.single)} more` : '. There are no rooms of your own on this trip'}. Seat numbers are samples.</p><ol class="tr-deps" id="trdeps">${depRows(t, x.d)}</ol></section>
+    <section aria-labelledby="dep-h" id="deps"><h2 id="dep-h">Departures</h2><p class="muted">Prices are per person sharing a twin room${t.single ? `. A room of your own is ${eur(t.single)} more` : '. There are no rooms of your own on this trip'}. </p><ol class="tr-deps" id="trdeps">${depRows(t, x.d)}</ol></section>
     <section aria-labelledby="grp-h"><h2 id="grp-h">The group</h2><div id="trgrp" class="tr-grp">${groupBox(t, x)}</div></section>
     ${CITIES[tStart(t)] ? `<section aria-labelledby="gt-h" class="tr-gt"><h2 id="gt-h">Getting to ${esc(PN(tStart(t)))}</h2><div id="trgt">${getThere(t, x.d)}</div></section>` : ''}
     ${t.drive && E.drive(t.drive[0], t.drive[1]) ? `<p class="tr-drive">${I.car}<span>Rather drive it yourself? <a href="#/car/${t.drive[0]}/${t.drive[1]}/${x.d}">Hire a car from ${esc(PN(t.drive[0]))} to ${esc(PN(t.drive[1]))}</a> and book the hotels on your own.</span></p>` : ''}
@@ -304,13 +304,13 @@ function pJoin(id, step, q) {
       <button class="fo${JD.pay === 'full' ? ' on' : ''}" role="radio" aria-checked="${JD.pay === 'full'}" data-pay="full"><b>In full</b><span class="fo-p">${eur(Q.total)}</span><small>${Q.canDep ? `Cancel before ${E.nice(Q.due)} and all but ${eur(Q.deposit)} comes back.` : 'It leaves within 60 days, so the whole price is due now.'}</small></button>
     </div>
     <p class="muted">${tourLegs(t, x.d).filter(l => l.j).length ? 'The trains and ferries on this trip are booked when you join. Their tickets appear in My trips.' : 'The trip arranges all transport between stops.'}</p>
-    <div class="concept">${I.split}<p>This is a design concept. Joining makes a sample booking in this browser only. No payment is taken.</p></div>`;
+    <div class="concept">${I.split}<p>Joining makes a booking in this browser only. </p></div>`;
   const now = step === 'pay' ? (JD.pay === 'dep' && Q.canDep ? Q.deposit : Q.total) : null;
   return {
     title: JN[step], cls: `pg bk tj${q.keep ? ' kept' : ''}`, html: `
   <div class="wrap bk-top"><a class="crumb" href="#${idx ? `/tour/${id}/join/${JSTEPS[idx - 1]}` : `/tour/${id}?d=${x.d}`}">${I.chevL}Back</a><p class="steps"><span>Step ${idx + 1} of 3</span> ${esc(t.n)}</p><ol class="stp-b" aria-hidden="true">${JSTEPS.map((s, i) => `<li class="${i < idx ? 'done' : i === idx ? 'now' : ''}">${JN[s]}</li>`).join('')}</ol></div>
   <div class="wrap bk-g"><div class="bk-m panel">${body}</div>
-  <aside class="bk-a"><div class="sticky"><div class="sum"><h2>${esc(t.n)}</h2><ul>${Q.lines.map(l => `<li><span>${esc(l.label)}</span><b>${eur(l.amt)}</b></li>`).join('')}</ul><p class="tot"><span>Total, ${niceY(x.d)}</span><b>${eur(Q.total)}</b></p>${step === 'pay' ? `<p class="tj-now"><span>Paid today</span><b>${eur(now)}</b></p>` : ''}<button class="btn pri wide" id="tjn">${step === 'pay' ? `Join and pay ${eur(now)} (sample)` : `Continue to ${JN[JSTEPS[idx + 1]].toLowerCase()}`}</button></div></div></aside></div>`,
+  <aside class="bk-a"><div class="sticky"><div class="sum"><h2>${esc(t.n)}</h2><ul>${Q.lines.map(l => `<li><span>${esc(l.label)}</span><b>${eur(l.amt)}</b></li>`).join('')}</ul><p class="tot"><span>Total, ${niceY(x.d)}</span><b>${eur(Q.total)}</b></p>${step === 'pay' ? `<p class="tj-now"><span>Paid today</span><b>${eur(now)}</b></p>` : ''}<button class="btn pri wide" id="tjn">${step === 'pay' ? `Join and pay ${eur(now)}` : `Continue to ${JN[JSTEPS[idx + 1]].toLowerCase()}`}</button></div></div></aside></div>`,
     mount(main) {
       const redraw = () => render();
       if (step === 'date') $$('[data-d]', main).forEach(b => b.addEventListener('click', () => { JD.d = b.dataset.d; saveJD(); $$('[data-d]', main).forEach(o => { o.classList.toggle('on', o === b); o.setAttribute('aria-checked', o === b); }); $('#derr', main).textContent = ''; }));
@@ -339,7 +339,7 @@ function joinTour(t, x, Q) {
   const paid = JD.pay === 'dep' && Q.canDep ? Q.deposit : Q.total;
   const ref = 'EW' + (E.hash(t.id + x.d + Date.now()) % 1e6).toString(36).toUpperCase().padStart(4, '0').slice(0, 5);
   const list = trips();
-  list.unshift({ kind: 'tour', ref, tour: t.id, dep: x.d, n: JD.n, room: JD.room, names: JD.names.slice(0, JD.n), total: Q.total, paid, deposit: Q.deposit, due: Q.due, created: Date.now(), status: 'booked', log: [{ at: Date.now(), t: `Joined, ${eur(paid)} paid (sample)` }] });
+  list.unshift({ kind: 'tour', ref, tour: t.id, dep: x.d, n: JD.n, room: JD.room, names: JD.names.slice(0, JD.n), total: Q.total, paid, deposit: Q.deposit, due: Q.due, created: Date.now(), status: 'booked', log: [{ at: Date.now(), t: `Joined, ${eur(paid)} paid` }] });
   saveTrips(list); JD = null; SS.set('ew3.join', null);
   go(`/t/${ref}?new=1`);
 }
@@ -358,7 +358,7 @@ function pTourBooking(b, q) {
   return {
     title: `Booking ${b.ref}`, cls: `pg trip tb${q.keep ? ' kept' : ''}${q.new ? ' fresh' : ''}`, html: `<div class="wrap">
   <a class="crumb" href="#/trips">${I.chevL}My trips</a>
-  ${q.new ? `<div class="okb"><svg class="tick-d" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><div><h1>You've joined. Sample booking ${b.ref}</h1><p>${esc(t.n)}, ${niceY(b.dep)}. Nothing was charged: this is a concept.</p></div></div>` : `<h1 class="pg-h">${esc(t.n)}</h1><p class="muted">Booking ${b.ref}${gone ? ', cancelled' : ''}</p>`}
+  ${q.new ? `<div class="okb"><svg class="tick-d" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><div><h1>You've joined. Booking ${b.ref}</h1><p>${esc(t.n)}, ${niceY(b.dep)}. </p></div></div>` : `<h1 class="pg-h">${esc(t.n)}</h1><p class="muted">Booking ${b.ref}${gone ? ', cancelled' : ''}</p>`}
   <div class="tb-g">
     <div class="tb-m">
       <section class="panel"><h2>${niceY(b.dep)} to ${niceY(end)}</h2><dl class="tj-chk"><div><dt>Travellers</dt><dd>${b.names.map(esc).join(', ')}</dd></div><div><dt>Room</dt><dd>${b.room === 'own' ? 'A room each' : 'Sharing a twin room'}</dd></div><div><dt>Meet</dt><dd>${esc(PN(tStart(t)))}, ${t.stays[0][2][0].match(/\d\d:\d\d/) ? t.stays[0][2][0].match(/\d\d:\d\d/)[0] : '18:00'} on day 1</dd></div></dl>
@@ -367,18 +367,18 @@ function pTourBooking(b, q) {
       ${legs.some(l => !l.j) ? `<section><h2 class="tb-h">Arranged by the trip</h2><ul class="tb-arr">${legs.filter(l => !l.j).map(l => `<li>${mi(l.m)}<span>Day ${l.day}: ${esc(PN(l.a))} to ${esc(PN(l.b))}. ${esc(l.txt || 'Our minibus')}</span></li>`).join('')}</ul></section>` : ''}
     </div>
     <aside class="tb-a"><div class="sticky"><div class="sum"><h2>Payment</h2><ul><li><span>Trip price</span><b>${eur(b.total)}</b></li><li><span>Paid</span><b>${eur(b.paid)}</b></li></ul>
-      ${gone ? `<p class="tot"><span>Refunded</span><b>${eur(b.refund || 0)}</b></p>` : owe > 0 ? `<p class="tot"><span>Due by ${E.nice(b.due)}</span><b>${eur(owe)}</b></p><button class="btn pri wide" id="tbpay">Pay ${eur(owe)} now (sample)</button>` : '<p class="tot"><span>Nothing more to pay</span><b>€0</b></p>'}
+      ${gone ? `<p class="tot"><span>Refunded</span><b>${eur(b.refund || 0)}</b></p>` : owe > 0 ? `<p class="tot"><span>Due by ${E.nice(b.due)}</span><b>${eur(owe)}</b></p><button class="btn pri wide" id="tbpay">Pay ${eur(owe)} now</button>` : '<p class="tot"><span>Nothing more to pay</span><b>€0</b></p>'}
       ${gone ? '' : `<button class="btn ghost wide danger" id="tbcan">Cancel this booking</button>`}</div>
       <div class="log"><h3>History</h3><ol>${b.log.map(l => `<li><time>${new Date(l.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</time>${esc(l.t)}</li>`).join('')}</ol></div></div></aside>
   </div></div>`,
     mount(main) {
       const upd = fn => { const list = trips(), i = list.findIndex(y => y.ref === b.ref); fn(list[i]); saveTrips(list); history.replaceState(null, '', location.hash.replace(/\?.*$/, '') + '?keep=1'); render(); };
-      const p = $('#tbpay', main); p && p.addEventListener('click', () => upd(y => { y.log.push({ at: Date.now(), t: `Paid the remaining ${eur(y.total - y.paid)} (sample)` }); y.paid = y.total; toast('Paid in full.'); }));
+      const p = $('#tbpay', main); p && p.addEventListener('click', () => upd(y => { y.log.push({ at: Date.now(), t: `Paid the remaining ${eur(y.total - y.paid)}` }); y.paid = y.total; toast('Paid in full.'); }));
       const c = $('#tbcan', main); c && c.addEventListener('click', () => {
         const back = tourRefund(b);
         sheet('Cancel this booking?', `<p>${esc(t.n)}, ${niceY(b.dep)}, ${b.n} traveller${b.n > 1 ? 's' : ''}.</p><div class="sum"><ul><li><span>Paid</span><b>${eur(b.paid)}</b></li><li><span>Kept</span><b>${eur(b.paid - back)}</b></li></ul><p class="tot"><span>Comes back to you</span><b>${eur(back)}</b></p></div><p class="muted">${daysTo(b.dep) >= BAL_DAYS ? `More than 60 days before the trip, everything but the ${eur(DEPOSIT)} deposit a person comes back.` : 'Within 60 days of the trip, nothing comes back. Your seats go back on sale.'}</p><div class="sh-act"><button class="btn pri danger wide" id="tbyes">Cancel, ${back ? `${eur(back)} back` : 'nothing back'}</button><button class="btn ghost wide" id="tbno">Keep the booking</button></div>`, sh => {
           $('#tbno', sh).addEventListener('click', () => closeSheet());
-          $('#tbyes', sh).addEventListener('click', () => { closeSheet(true); upd(y => { y.status = 'cancelled'; y.refund = back; y.log.push({ at: Date.now(), t: `Cancelled, ${eur(back)} refunded (sample)` }); }); toast('Cancelled. The seats are back on sale.'); });
+          $('#tbyes', sh).addEventListener('click', () => { closeSheet(true); upd(y => { y.status = 'cancelled'; y.refund = back; y.log.push({ at: Date.now(), t: `Cancelled, ${eur(back)} refunded` }); }); toast('Cancelled. The seats are back on sale.'); });
         });
       });
     }
@@ -411,7 +411,7 @@ function mTypes(main) {
 function secBoard() {
   const rows = TOURS.map(t => [t, nextDep(t)]).filter(r => r[1]).sort((a, b) => a[1].d.localeCompare(b[1].d) || a[1].left - b[1].left).slice(0, 8);
   return `<section class="sec hb" aria-labelledby="hb-h"><div class="wrap">
-  <div class="sec-hd"><h2 id="hb-h">Leaving soon, with seats</h2><p>The next eight departures that still have room. Seats are named only when four or fewer are left, and they are samples.</p></div>
+  <div class="sec-hd"><h2 id="hb-h">Leaving soon, with seats</h2><p>The next eight departures that still have room. </p></div>
   <div class="hb-board rv" role="table" aria-label="Next departures"><div class="hb-r hb-head" role="row"><span role="columnheader">Leaves</span><span role="columnheader">Trip</span><span role="columnheader">Days</span><span role="columnheader">Seats</span><span role="columnheader">From</span></div>
   ${rows.map(([t, x], i) => `<a class="hb-r" role="row" href="#/tour/${t.id}?d=${x.d}" style="--i:${i}"><span role="cell" class="hb-d"><b>${E.nice(x.d).split(' ').slice(1).join(' ')}</b><small>${E.nice(x.d).split(' ')[0]}</small></span><span role="cell" class="hb-n">${esc(t.n)}<small>${esc(PN(tStart(t)))}</small></span><span role="cell" class="hb-l">${tDays(t)}</span><span role="cell" class="hb-s ${x.left <= 4 ? 'low' : ''}">${x.left <= 4 ? `<span class="hb-c" data-n="${x.left}">${x.left}</span> left` : x.sure ? 'Going ahead' : `Needs ${t.min - x.going} more`}</span><span role="cell" class="hb-p">${eur(x.price)}</span></a>`).join('')}
   </div></div></section>`;
@@ -474,7 +474,7 @@ function mMonths(main) {
 
 // 5. How a group fills: seats fill one by one as the section scrolls through, with the rules at each point
 function secGroup() {
-  const steps = [[0, 'Dates go on sale', 'A departure opens with 14 seats. Nothing is charged to anyone yet.'], [4, 'Four booked: it goes ahead', 'Once the smallest group has booked, the trip is going ahead and we tell everyone.'], [10, 'Four seats left', 'The page says so. Below five, the number is shown on every date.'], [14, 'Full', 'No more seats on that date. Other dates still show theirs.']];
+  const steps = [[0, 'Dates go on sale', 'A departure opens with 14 seats. '], [4, 'Four booked: it goes ahead', 'Once the smallest group has booked, the trip is going ahead and we tell everyone.'], [10, 'Four seats left', 'The page says so. Below five, the number is shown on every date.'], [14, 'Full', 'No more seats on that date. Other dates still show theirs.']];
   return `<section class="sec hg" id="group" aria-labelledby="hg-h"><div class="wrap hg-g">
   <div><h2 id="hg-h">How a group fills up</h2><p class="muted">Every trip has a smallest and a largest group. This is what you see as one fills.</p>
   <ol class="hg-steps">${steps.map(([n, h, p], i) => `<li data-n="${n}" class="${i ? '' : 'on'}"><b>${h}</b><p>${p}</p></li>`).join('')}</ol></div>

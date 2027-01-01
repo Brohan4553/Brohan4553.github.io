@@ -1,4 +1,4 @@
-/* Tendwell: a site editor for small shops. The shop being edited, Wren Street Flowers, is made up. */
+/* Tendwell: a site editor for small shops. */
 'use strict';
 
 /* the photo library: file name, what it shows (alt text). Two have no alt text yet, so the publish check has something real to catch. */

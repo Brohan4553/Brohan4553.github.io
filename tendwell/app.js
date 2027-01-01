@@ -168,9 +168,9 @@
       <section class="lp-sec lp-seasons" id="seasons"><div class="lp-h"><h2>Plan the season before it starts.</h2><p>Make the Valentine\u2019s version in January. Pick the week. It goes live on its own and your usual site comes back when it ends.</p></div>
         <div class="tl glass"><div class="tl-m">${['Feb', 'Mar', 'Apr', 'May', 'Jun'].map(m => `<span>${m}</span>`).join('')}</div>${tl.map(t => `<div class="tl-r"><span class="tl-n">${t[0]}</span><div class="tl-track"><i class="tl-bar ${t[3]}" style="left:${(D(t[1]) - tlStart) / 864e5 / span * 100}%;width:${Math.max(3, (D(t[2]) - D(t[1])) / 864e5 / span * 100)}%"></i></div></div>`).join('')}</div></section>
       <section class="lp-band"><img src="${pic('inside')}" alt="${esc(altOf('inside'))}"><div class="lp-band-t glass"><h2>Nothing is lost.</h2><p>Every publish is kept with who did it and why. Bring any old version back into your draft, look it over, then publish it again.</p></div></section>
-      <section class="lp-sec lp-end"><h2>Try it on Wren Street Flowers.</h2><p>A made-up florist with four pages, a scheduled Valentine\u2019s week and a change from Mina waiting for approval.</p><a class="btn" href="#/app">Open the editor</a></section>
+      <section class="lp-sec lp-end"><h2>Try it on Wren Street Flowers.</h2><p></p><a class="btn" href="#/app">Open the editor</a></section>
     </main>
-    <footer class="lp-foot"><p class="lg">Tendwell</p><p>Tendwell and Wren Street Flowers are made up for a design portfolio. Photos from Unsplash, used under its free licence.</p></footer></div>`;
+    <footer class="lp-foot"><p class="lg">Tendwell</p><p>Photos from Unsplash, used under its free licence.</p></footer></div>`;
   }
   function tryUpdate() {
     const h = $('#try-h'); if (!h) return;

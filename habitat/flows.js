@@ -78,7 +78,7 @@
           <label class="fl"><span>Phone</span><input name="ph" inputmode="tel" autocomplete="tel" value="${esc(dr.ph || '')}"></label>
           <label class="fl"><span>Work (optional)</span><input name="job" placeholder="For example, teacher at a school in Gulberg" value="${esc(dr.job || '')}"></label>
           <label class="fl"><span>Household income a month (optional)</span><select name="inc">${['Prefer not to say', 'Under 2 lakh', '2 to 5 lakh', '5 to 10 lakh', 'Over 10 lakh'].map(x => `<option ${dr.inc === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
-          <p class="note">Sample only. Nothing you type leaves this page.</p>
+          <p class="note">Nothing you type leaves this page.</p>
           <div class="frow"><a class="btn big b-white" href="#/apply/${id}?step=1">Back</a><button class="btn big b-ink">Continue</button></div>`
           : `<h1 class="cond">Check the costs, then send</h1>
           <dl class="sumt"><div><dt>Rent</dt><dd>PKR ${money(l.price)} a month</dd></div><div><dt>Security deposit, returned at the end</dt><dd>PKR ${money(l.price * 2)}</dd></div><div><dt>Advance</dt><dd>PKR ${money(l.price)}</dd></div><div class="tot"><dt>Due when you sign</dt><dd>PKR ${money(l.price * 4)}</dd></div></dl>
@@ -95,7 +95,7 @@
     const next = ['The owner opens your application.', 'The owner asks to meet you at the house.', 'You visit and agree terms.', 'Read and sign the agreement.', 'Pick up the keys on your move-in day.'];
     onMount(() => {
       const nx = $('[data-next]'); if (nx) nx.onclick = () => { if (a.stage === 2) return sign(); a.stage++; save(); window.HB.render(); };
-      const sign = () => { const d = sheet(`<h2 class="cond">Rent agreement</h2><dl class="sumt"><div><dt>Place</dt><dd>${esc(title(l))}</dd></div><div><dt>From</dt><dd>${dateTxt(a.mv, { day: 'numeric', month: 'long', year: 'numeric' })}</dd></div><div><dt>Term</dt><dd>11 months, then renew</dd></div><div><dt>Rent</dt><dd>PKR ${money(l.price)} a month, up 10% at renewal</dd></div><div><dt>Deposit</dt><dd>PKR ${money(l.price * 2)}, returned within 30 days of leaving</dd></div><div><dt>Notice</dt><dd>One month from either side</dd></div></dl><label class="opt sm"><input type="checkbox" data-agree><span><b>I have read this and agree</b></span></label><button class="btn big b-ink" data-sign disabled>Sign agreement</button><p class="note">A demo signature. Nothing legal happens here.</p>`); const c = $('[data-agree]', d), s = $('[data-sign]', d); c.onchange = () => s.disabled = !c.checked; s.onclick = () => { a.stage = 4; a.signed = Date.now(); save(); closeSheet(); window.HB.render(); toast('Agreement signed'); }; };
+      const sign = () => { const d = sheet(`<h2 class="cond">Rent agreement</h2><dl class="sumt"><div><dt>Place</dt><dd>${esc(title(l))}</dd></div><div><dt>From</dt><dd>${dateTxt(a.mv, { day: 'numeric', month: 'long', year: 'numeric' })}</dd></div><div><dt>Term</dt><dd>11 months, then renew</dd></div><div><dt>Rent</dt><dd>PKR ${money(l.price)} a month, up 10% at renewal</dd></div><div><dt>Deposit</dt><dd>PKR ${money(l.price * 2)}, returned within 30 days of leaving</dd></div><div><dt>Notice</dt><dd>One month from either side</dd></div></dl><label class="opt sm"><input type="checkbox" data-agree><span><b>I have read this and agree</b></span></label><button class="btn big b-ink" data-sign disabled>Sign agreement</button><p class="note">Nothing legal happens here.</p>`); const c = $('[data-agree]', d), s = $('[data-sign]', d); c.onchange = () => s.disabled = !c.checked; s.onclick = () => { a.stage = 4; a.signed = Date.now(); save(); closeSheet(); window.HB.render(); toast('Agreement signed'); }; };
       const wd = $('[data-wd]'); if (wd) wd.onclick = () => { a.withdrawn = true; save(); go('#/me?t=apps'); toast('Application withdrawn', () => { a.withdrawn = false; save(); go('#/app/' + a.id); }); };
     });
     return {
@@ -163,7 +163,7 @@
             : step === 4 ? `<h1 class="cond">Photos and visit hours</h1>
           <p class="bk-l">Pick up to five. The first is the front photo. <b data-pn>${dr.pics.length}</b> picked.</p>
           <div class="picks">${PHOTOS.map(p => `<button type="button" data-pic="${p}" aria-pressed="${dr.pics.includes(p)}"><img src="img/${p}.webp" alt="${D.ROOMS[p]}" loading="lazy"><i>${ic('check')}</i></button>`).join('')}</div>
-          <p class="note">Sample photos stand in for your own in this concept.</p>
+          <p class="note"></p>
           <p class="bk-l">Days people can visit</p><div class="wkpick">${D.DAYS.map(d => `<button type="button" class="day" data-day="${d}" aria-pressed="${dr.days.includes(d)}"><b>${d}</b></button>`).join('')}</div>
           <div class="frow"><label class="fl"><span>From</span><select name="from">${[9, 10, 11, 12, 14, 16].map(h => `<option value="${h}" ${dr.from === h ? 'selected' : ''}>${window.HB.hr(h)}</option>`).join('')}</select></label><label class="fl"><span>To</span><select name="to">${[13, 15, 17, 19, 20].map(h => `<option value="${h}" ${dr.to === h ? 'selected' : ''}>${window.HB.hr(h)}</option>`).join('')}</select></label></div>
           <div class="frow"><a class="btn big b-white" href="#/post?step=3">Back</a><button class="btn big b-ink">Continue</button></div>`

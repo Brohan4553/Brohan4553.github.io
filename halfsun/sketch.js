@@ -1,4 +1,4 @@
-/* Halfsun sketch engine: short generated loops in WebAudio, so the demo has sound without any recordings.
+/* 
    SKETCH.play(sk) starts a loop, SKETCH.stop() ends it, SKETCH.pos() returns 0..1 through the loop. */
 const SKETCH = (() => {
   let ctx = null, master = null, timer = null, cur = null, startAt = 0, nextBar = 0, bar = 0;

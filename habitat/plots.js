@@ -49,7 +49,7 @@
       }).join('')}</section>
       <section class="howplot" data-in>
         <h2 class="cond">How buying a plot works here</h2>
-        <ol class="steps5">${[['Pick it on the map', 'Filter by size, corner, park facing or the main boulevard.'], ['Hold it for seven days', 'A token holds the plot while you check the papers. In this concept nothing is charged.'], ['Get the papers ready', 'A checklist of what the society asks for, ticked as you go.'], ['Book the transfer', 'Choose a day at the society office for the transfer.'], ['Possession', 'For ready blocks the plot is yours to build on. For blocks still being developed you see the expected date.']].map((x, i) => `<li style="--i:${i}"><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol>
+        <ol class="steps5">${[['Pick it on the map', 'Filter by size, corner, park facing or the main boulevard.'], ['Hold it for seven days', 'A token holds the plot while you check the papers. '], ['Get the papers ready', 'A checklist of what the society asks for, ticked as you go.'], ['Book the transfer', 'Choose a day at the society office for the transfer.'], ['Possession', 'For ready blocks the plot is yours to build on. For blocks still being developed you see the expected date.']].map((x, i) => `<li style="--i:${i}"><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol>
       </section>`
     };
   });
@@ -153,7 +153,7 @@
         : `<dl class="sumt"><div><dt>Down payment, 25%</dt><dd>PKR ${money(pp.down)}</dd></div><div><dt>${pp.n} quarterly instalments</dt><dd>PKR ${money(pp.each)} each</dd></div><div><dt>At possession, 5%</dt><dd>PKR ${money(pp.poss)}</dd></div><div class="tot"><dt>Total on the plan</dt><dd>PKR ${money(pp.total)}</dd></div></dl>
            <div class="pp-bars" data-in aria-hidden="true">${[pp.down, ...Array(pp.n).fill(pp.each), pp.poss].map((v, i) => `<i style="--h:${(v / pp.down * 100).toFixed(0)}%;--i:${i}" class="${i === 0 ? 'dn' : i === pp.n + 1 ? 'ps' : ''}"></i>`).join('')}</div>
            <p class="muted">Bars are payments in order: down payment, ten quarters, then possession.</p>`}
-          <p class="note">Sample figures for this concept. Real fees depend on the society and the tax year.</p>
+          <p class="note">Real fees depend on the society and the tax year.</p>
         </div>
         <aside class="pp-act">
           ${c === 'av' ? `<a class="btn big b-sun" href="#/hold/${p.id}?pay=${pay}">Hold this plot for 7 days</a><button class="btn big b-ink" data-offer>Make an offer</button>`
@@ -178,7 +178,7 @@
     const d = sheet(`<h2 class="cond">Make an offer</h2><p class="muted">${esc(window.HB.title(p))}, asking PKR ${money(p.price)}</p>
       <label class="rng"><span>Your offer</span><b data-ov>PKR ${money(p.price)}</b><input type="range" min="${lo}" max="${p.price}" step="100000" value="${p.price}" aria-label="Offer amount"></label>
       <label class="fl"><span>A note to the seller (optional)</span><textarea rows="3" placeholder="For example, when you could pay"></textarea></label>
-      <button class="btn big b-ink" data-send>Send offer</button><p class="note">Nothing is sent in this concept. The offer is kept under My Habitat.</p>`);
+      <button class="btn big b-ink" data-send>Send offer</button><p class="note">The offer is kept under My Habitat.</p>`);
     const r = $('input', d), ov = $('[data-ov]', d);
     r.oninput = () => ov.textContent = 'PKR ' + money(+r.value);
     $('[data-send]', d).onclick = () => { S.offers.unshift({ id: uid('o'), item: p.id, amount: +r.value, note: $('textarea', d).value.slice(0, 300), at: Date.now() }); save(); closeSheet(); toast('Offer kept under My Habitat. The seller would answer there.'); };
@@ -227,12 +227,12 @@
         : step === 2 ? `<h1 class="cond">Who is buying?</h1>
             <label class="fl"><span>Full name, as on your CNIC</span><input name="nm" autocomplete="name" value="${esc(draft.nm || '')}"></label>
             <label class="fl"><span>Phone</span><input name="ph" inputmode="tel" autocomplete="tel" value="${esc(draft.ph || '')}"></label>
-            <p class="note">Sample only. Nothing you type leaves this page.</p>
+            <p class="note">Nothing you type leaves this page.</p>
             <div class="frow"><a class="btn big b-white" href="#/hold/${p.id}?pay=${pay}&step=1">Back</a><button class="btn big b-ink">Continue</button></div>`
           : `<h1 class="cond">Hold plot ${p.no} for seven days</h1>
             <p class="lead">A PKR 1 lakh token holds the plot while you check the papers. It comes off the price at transfer, and you get it back if the papers do not check out.</p>
             <dl class="sumt"><div><dt>Held in the name of</dt><dd>${esc(draft.nm || '')}</dd></div><div><dt>Held until</dt><dd>${dateTxt(Date.now() + 7 * 864e5, { weekday: 'long', day: 'numeric', month: 'long' })}</dd></div><div><dt>Paying by</dt><dd>${pay === 'plan' ? 'Society plan' : 'Cash'}</dd></div><div class="tot"><dt>Token</dt><dd>PKR 1 lakh</dd></div></dl>
-            <p class="note">In a live Habitat the society would send a payment link for the token. This concept takes no payment.</p>
+            <p class="note">In a live Habitat the society would send a payment link for the token. </p>
             <div class="frow"><a class="btn big b-white" href="#/hold/${p.id}?pay=${pay}&step=2">Back</a><button class="btn big b-sun">Hold the plot</button></div>`}
         </form>
         <aside class="fside">${miniPlan(p)}<b>${plotTitle(p)}</b><span>${esc(soc(p.soc).name)}</span><b class="pr">PKR ${money(p.price)}</b></aside>

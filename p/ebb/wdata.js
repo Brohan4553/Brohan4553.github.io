@@ -1,4 +1,4 @@
-// Ebb wallet, sample data. Concept only: prices, rates, fees, people and addresses are invented.
+// 
 // Addresses use a made-up "eb?1-" format so they can't be pasted into a real wallet.
 const COINS = [
   { id: 'btc', name: 'Bitcoin', sym: 'BTC', c: '#f2a541', price: 68400, hold: 0.0412, nets: ['btc'], dp: 5, vol: .022, seed: 3, about: 'The first and largest coin. Slow to move, with fees that rise when the network is busy.' },

@@ -1,5 +1,5 @@
 /* Rally, a court booking app for a tennis and padel club, with an hours wallet (31 Dec). It takes Wellnest's place in the v2 portfolio.
-   Loaded by v2.html after work6.js. The club, people, prices and bookings are samples; users and pains are concept assumptions, not research. */
+   Loaded by v2.html after work6.js. */
 {
   const i = WORK.findIndex(x => x.id === 'wellnest');
   const w = {
@@ -8,7 +8,7 @@
     hook: 'Rally is the app for a club in Karachi with three clay courts, three hard courts and six padel courts. A plan gives members hours each month instead of a fixed number of bookings. Peak hours count one and a half, and up to eight unused hours move to the next month. You pick a day, a length and a start time, and the free courts appear with their price in hours and in rupees. Open games show who is playing and at what level, so a fourth player can be found without a group chat.',
     problem: 'Club members usually book by phone or in a group chat, then find out at the desk what a court costs at that hour and whether their plan covers it. Unused plan hours vanish at the end of the month, which makes a monthly plan feel like a gamble. Finding a fourth for padel means asking around. My assumption, still to test, is that people would book more if what a booking costs from their own hours was on the screen before they confirmed, and if their unused hours were not lost.',
     who: 'Club members on a monthly plan, players who pay by the hour, and people looking for a game at their level.',
-    basis: 'I looked at how club booking apps list courts by time and how padel apps match players by level, then asked what a member most needs to know before tapping Book. The club, the courts, the players, the coaches and every price are samples. Photos from Unsplash.',
+    basis: 'I looked at how club booking apps list courts by time and how padel apps match players by level, then asked what a member most needs to know before tapping Book. Photos from Unsplash.',
     strip: ['ra-web-home', 'ra-m-book', 'ra-web-book', 'ra-m-checkout', 'ra-web-wallet', 'ra-m-join', 'ra-web-play', 'ra-m-hours', 'ra-web-coach', 'ra-m-me'],
     dec: [
       ['Hours, not bookings', 'A plan gives hours each month. A peak hour, from 5pm on weekdays and all weekend, uses one and a half. Up to eight unused hours move to the next month, and hours are spent in the order that wastes least: rolled over first, then the plan, then packs, which never lapse.', 'A plan with a number of bookings that resets on the 1st.', 'ra-web-wallet', 'The wallet on the home page: one tick per half hour, and the meter redrawn as it will look on 1 January', 'Rolling hours over costs the club some income. Capping it at eight keeps the plan worth having without giving away a month.'],

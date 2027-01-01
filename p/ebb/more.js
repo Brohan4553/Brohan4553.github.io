@@ -94,7 +94,7 @@ Object.assign(V, {
     let body = '';
     if (step === 'start') body = `<h1 class="ttl">Share the bills with Sam</h1><p class="sub" style="margin:10px 0 16px">A joint account pays the bills you share. You each pay your part in once a month, so you stop covering Sam’s half and waiting for it back.</p>
       <div class="who2"><span class="av2">SO</span><span><b>Sam Okafor</b><small>Your saved payee, account ending 2265</small></span></div>
-      <p class="fine" style="margin:14px 0 18px">Sam gets an invite in his own banking app and has to accept. In this concept he accepts straight away.</p>
+      <p class="fine" style="margin:14px 0 18px">Sam gets an invite in his own banking app and has to accept.</p>
       <a class="bt pri wide" href="#joint/bills">Choose the bills ${ic('chev', 'i sm')}</a>`;
     if (step === 'bills') body = `<h1 class="ttl">Which bills move?</h1><p class="sub" style="margin:10px 0 16px">These leave the joint account instead of yours, on the same dates.</p>
       <div class="pick">${EVENTS.filter(e => e.share).map(e => `<label class="pk"><input type="checkbox" data-jb="${e.id}"${d.bills.includes(e.id) ? ' checked' : ''}><span class="dot">${ic(e.ic)}</span><span class="nm"><b>${esc(e.name)}</b><small>${esc(e.who)}, the ${e.day}th</small></span><span class="am">${money(-e.amt, false)}</span></label>`).join('')}</div>
@@ -202,7 +202,7 @@ Object.assign(V, {
         ${(c.msgs || []).map(m => `<div class="msg${m.me ? ' me' : ''}"><small>${m.me ? 'You' : 'Ebb support'}, ${esc(m.at)}</small>${esc(m.t)}</div>`).join('')}
         ${c.status === 'ask' ? `<label class="fld"><span>Your reply</span><textarea id="rep" placeholder="Write your answer"></textarea></label><button class="bt pri" data-reply="${c.id}" style="margin-top:10px">Send reply</button>` : ''}
       </div>
-      <p class="fine">This is a concept. <a class="lk" href="#desk/${c.id}" style="text-decoration:underline">See this case as the support team</a> to answer it.</p></section>`;
+      <p class="fine"><a class="lk" href="#desk/${c.id}" style="text-decoration:underline">See this case as the support team</a> to answer it.</p></section>`;
   },
 
   dispute: a => {
@@ -258,7 +258,7 @@ Object.assign(V, {
         : `<div id="dform"></div><div class="dacts"><button class="bt pri" data-dk="refund" data-id="${c.id}">Refund while we check</button><button class="bt" data-dk="ask" data-id="${c.id}">Ask a question</button><button class="bt dng" data-dk="close" data-id="${c.id}">Close, no refund</button></div>`}
       </article>`;
     }
-    return `<div class="dsk"><header class="dtop"><span class="logo"><span class="mk" aria-hidden="true"><i></i><i></i><i></i></span>ebb</span><span class="role">Support desk<span class="dsm">, sample second role</span></span><a class="bt sm" href="#home">Switch to Rosa’s app</a></header>
+    return `<div class="dsk"><header class="dtop"><span class="logo"><span class="mk" aria-hidden="true"><i></i><i></i><i></i></span>ebb</span><span class="role">Support desk<span class="dsm"></span></span><a class="bt sm" href="#home">Switch to Rosa’s app</a></header>
       <div class="dgrid"><section class="dq"><h2>Cases <span>${open} open</span></h2>${L.map(x => { const [k, t] = deskSt(x); return `<a class="dr${c && x.id === c.id ? ' on' : ''}" href="#desk/${x.id}"><b>${esc(x.who)}</b><span class="st ${k}">${t}</span><small>${esc(x.what)}, ${money(x.amt)}</small></a>`; }).join('')}</section>${detail}</div></div>`;
   },
 });
@@ -284,9 +284,9 @@ const menu = () => {
   const m = $('#menu'), b = $('#avb'), cs = (S.cases || []).length;
   m.innerHTML = `<a href="#help">${ic('help')}<span>Help${cs ? `<small>${cs} case${cs > 1 ? 's' : ''}</small>` : '<small>Questions and contact</small>'}</span></a>
     <a href="#joint">${ic('users')}<span>Flat 3B<small>${jointOn(S) ? 'Joint account with Sam' : 'Set up a joint account'}</small></span></a>
-    <a href="#desk">${ic('desk')}<span>Support desk<small>Sample second role</small></span></a><hr>
+    <a href="#desk">${ic('desk')}<span>Support desk<small>Second role</small></span></a><hr>
     <button data-intro>${ic('play')}<span>Show the introduction</span></button>
-    <button data-restart>${ic('redo')}<span>Start the sample again<small>Clears what you changed</small></span></button>`;
+    <button data-restart>${ic('redo')}<span>Start again<small>Clears what you changed</small></span></button>`;
 };
 const menuOpen = on => { const m = $('#menu'), b = $('#avb'); if (on) menu(); m.hidden = !on; b.setAttribute('aria-expanded', on); };
 document.addEventListener('click', e => {
@@ -384,7 +384,7 @@ Kit.init({
   const bills = upcoming(s).filter(e => e.day <= lo.d);
   const o = document.createElement('section'); o.className = 'eo'; o.setAttribute('aria-labelledby', 'eo-h');
   const words = 'Know what’s free before payday.'.split(' ');
-  o.innerHTML = `<header class="eo-top"><span class="logo"><span class="mk" aria-hidden="true"><i></i><i></i><i></i></span>ebb</span><span class="eo-note">Concept, sample data</span></header>
+  o.innerHTML = `<header class="eo-top"><span class="logo"><span class="mk" aria-hidden="true"><i></i><i></i><i></i></span>ebb</span><span class="eo-note"></span></header>
   <div class="eo-body"><div class="eo-tx"><h1 id="eo-h">${words.map(w => `<span class="eo-w"><span>${w}</span></span>`).join(' ')}</h1>
     <p class="eo-p">Ebb is a bank account for people who are paid monthly and share a home. It takes the bills still to come off your balance first, so the number it leads with is money you can spend.</p>
     <button class="eo-go" type="button">Open Ebb${ic('chev', 'i sm')}</button></div>

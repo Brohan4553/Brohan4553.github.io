@@ -133,7 +133,7 @@ const V = {
     if (step === 'who' || !pe || (step !== 'amt' && !(f.amt > 0))) return `<section class="payv"><h1 class="ttl">Pay someone</h1>
       <div class="seg" role="tablist"><a class="on" href="#pay" role="tab" aria-selected="true">In the UK</a><a href="#abroad" role="tab" aria-selected="false">Abroad</a></div>
       <div class="gl pnl"><ul class="list">${PAYEES.map(x => `<li><button class="ac tap" data-payee="${x.id}"><span class="av2">${initials(x.saved)}</span><span class="nm"><b>${esc(x.saved)}</b><small>Account ending ${x.end}</small></span>${ic('chev', 'i sm')}</button></li>`).join('')}</ul></div>
-      <p class="fine" style="margin-top:12px">Saved payees only. Typing in new account details is left out of this concept.</p>
+      <p class="fine" style="margin-top:12px">Saved payees only. </p>
       ${sendsList(s)}${reqList(s)}</section>`;
     if (step === 'amt') return `<section class="payv"><a class="bkl" href="#pay">${ic('back', 'i sm')}Payees</a><h1 class="ttl">How much to ${esc(pe.saved.split(' ')[0])}?</h1>
       <form class="gl pnl" data-amtf><label class="amt"><span>£</span><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${f.amt || ''}" aria-label="Amount in pounds"></label>
@@ -198,7 +198,7 @@ const V = {
       <h2 class="h2s">Payments that repeat</h2>
       <div class="gl pnl"><ul class="list">${SUBS.map(x => { const off = (s.blocked || {})[x.id]; return `<li class="ac"><span class="dot">${ic(off ? 'lock' : 'redo')}</span><span class="nm"><b>${esc(x.name)}</b><small>${off ? 'Blocked. Future payments will be declined.' : `${esc(x.note)}, next on ${dlabel(x.next)}`}</small></span><span class="am">${money(x.amt)}</span><button class="bt sm" data-block="${x.id}">${off ? 'Allow' : 'Block'}</button></li>`; }).join('')}</ul>
       <p class="fine" style="margin-top:8px">Blocking stops the card being charged. It doesn’t cancel the subscription with the company.</p></div>
-      <h2 class="h2s">Try a sample payment</h2>
+      <h2 class="h2s">Try a payment</h2>
       <div class="gl pnl"><ul class="list">${TRIES.map(t => { const r = (s.tries || {})[t.id]; return `<li><button class="ac tap" data-try="${t.id}"><span class="dot">${ic(t.online ? 'wifi' : 'bag')}</span><span class="nm"><b>${esc(t.name)}</b><small>${r ? esc(r) : t.online ? 'Online' : 'In person'}</small></span><span class="am">${money(t.amt)}</span></button></li>`; }).join('')}</ul>
       <p class="fine" style="margin-top:8px">Approved ones show in Activity and lower your free to spend.</p></div></div>
     </section>`;
@@ -432,7 +432,7 @@ const M = {
   card: () => {
     after();
     const c = () => ({ ...S.card });
-    $('#frz').onchange = e => { Kit.set({ card: { ...c(), frozen: e.target.checked } }, false); refresh(); Kit.toast(e.target.checked ? 'Card frozen. Try a sample payment to see it declined.' : 'Card working again'); };
+    $('#frz').onchange = e => { Kit.set({ card: { ...c(), frozen: e.target.checked } }, false); refresh(); Kit.toast(e.target.checked ? 'Card frozen. Try a payment to see it declined.' : 'Card working again'); };
     [['lim-on', 'online', 'o-on'], ['lim-cash', 'cash', 'o-cash']].forEach(([i, k, o]) => {
       const r = $('#' + i); r.oninput = () => { $('#' + o).textContent = money(+r.value, false); }; r.onchange = () => { Kit.set({ card: { ...c(), [k]: +r.value } }, false); };
     });
@@ -468,7 +468,7 @@ document.addEventListener('click', e => {
   if (t.closest('[data-reset]')) { lastPlanFree = freeToSpend(S); Kit.set({ moved: {} }, false); refresh(); return Kit.toast('Every bill is back on its usual date'); }
   const pe = t.closest('[data-payee]'); if (pe) { Kit.set({ pay: { to: pe.dataset.payee } }, false); return Kit.go('pay/amt'); }
   if (t.closest('[data-fixname]')) { Kit.set({ pay: { ...S.pay, fixed: true } }, false); return refresh(); }
-  if (t.closest('[data-cancelpay]')) { Kit.set({ pay: {} }, false); Kit.toast('Payment cancelled. Nothing was sent.'); return Kit.go('pay'); }
+  if (t.closest('[data-cancelpay]')) { Kit.set({ pay: {} }, false); Kit.toast('Payment cancelled. '); return Kit.go('pay'); }
   if (t.closest('[data-send]')) {
     const f = S.pay, pe2 = PAYEES.find(x => x.id === f.to); if (!pe2 || !(f.amt > 0)) return Kit.go('pay');
     const id = uid('s'), to = f.fixed ? pe2.rec : pe2.saved, tm = nowT();

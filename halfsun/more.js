@@ -73,7 +73,7 @@ const MORE = (() => {
     const p1 = pick(PEOPLE, r.id, 1), p2 = PEOPLE[(PEOPLE.indexOf(p1) + 1 + hash(r.id) % 5) % PEOPLE.length];
     const room = r.id === 'salt-year' ? 'a stone barn by the sea' : pick(ROOMS, r.id, 2);
     const rows = [['Written by', a.name], ['Produced by', `${p1} and ${a.name}`], ['Recorded in', `${room} in ${a.from}`], ['Mixed by', p2], ['Mastered at', pick(MASTER, r.id, 3)], ['Catalogue number', `${catNo(r)}, Halfsun Records`]];
-    return `<section class="cr-sec" data-cr aria-labelledby="cr-h"><div class="wrap cr-grid"><div><h2 class="h2" id="cr-h">Credits</h2><p class="lede">Who made ${esc(r.title)}, as printed on the inner sleeve.</p><p class="small" style="margin-top:12px">The people and studios are as made up as the label.</p></div>
+    return `<section class="cr-sec" data-cr aria-labelledby="cr-h"><div class="wrap cr-grid"><div><h2 class="h2" id="cr-h">Credits</h2><p class="lede">Who made ${esc(r.title)}, as printed on the inner sleeve.</p><p class="small" style="margin-top:12px"></p></div>
       <dl class="cr">${rows.map((x, i) => `<div class="cr-row" style="--i:${i}"><dt>${x[0]}</dt><dd><span>${esc(x[1])}</span></dd></div>`).join('')}</dl></div></section>`;
   }
   function formats(r, a) {
@@ -85,7 +85,7 @@ const MORE = (() => {
       <div class="fm-art" aria-hidden="true"><div class="fm-disc" data-fm-disc><span class="fm-label"><b>${esc(r.title)}</b><small>${catNo(r)}</small></span></div><div class="fm-sleeve"><img src="${H.img(r.cover)}" alt="" loading="lazy" style="object-position:${a.fp}"></div></div>
       <div><h2 class="h2" id="fm-h">On the record</h2><p class="lede">${r.upcoming ? 'Out ' + H.fd(r.date).day + ' ' + H.fd(r.date).mon + '. ' : ''}Sold at the merch table at every ${esc(H.first(a))} show, and by post from the label.</p>
         <ul class="fm-list">${list.map((f, i) => `<li style="--i:${i}"><span><b>${f[0]}</b><small>${f[1]}</small></span><span class="fm-p">${H.eur(f[2])}</span></li>`).join('')}</ul>
-        <p class="small fm-note">Halfsun is a made-up label, so these prices are part of the sample and nothing is for sale.</p></div></div></section>`;
+        <p class="small fm-note"></p></div></div></section>`;
   }
 
   /* ---------- a venue: before you go, distance to the stage, rooms nearby ---------- */

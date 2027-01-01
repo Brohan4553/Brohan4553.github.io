@@ -378,7 +378,7 @@ V.home = () => { const s = sp(), ins = inSpace(), ppl = ins.filter(id => PEOPLE[
   <section class="hm-s hm-o"><div class="hm-t"><h2>What the files can’t answer</h2></div>${op.length ? `<ul class="ol">${op.map(o => `<li data-o="${o.id}"><div class="oi"><b class="oq">${esc(hide(o.q))}</b><small>${esc(hide(o.why))}</small><div class="oa"><button class="bt sm" data-q="${esc(o.q)}">Ask anyway</button><button class="bt sm ghost" data-dlg="add">${ic('plus')}Add a source</button><button class="bt sm ghost" data-odone="${o.id}">${ic('check')}Answered</button></div></div></li>`).join('')}</ul>` : `<p class="mu sm">Nothing open. When a source raises a question no file answers, it shows here.</p>`}${done.length ? `<p class="mu xs">${done.length} marked answered. <button class="lk xs" data-oreset>Show again</button></p>` : ''}</section>
   <section class="hm-s hm-n"><div class="hm-t"><h2>Newest sources</h2></div><ul class="nl">${news.map(x => `<li><a href="#source/${x.id}">${face(x.id, 'sm')}<span><b>${esc(hide(x.name))}</b><small>${KIND[x.kind] || 'File'}, ${esc(x.by)}, ${x.date}</small></span></a></li>`).join('')}</ul></section>
   </div></div>
-  <footer class="hm-f"><p>Ridgeway is a made-up e-bike company. The people, quotes and numbers are invented, and answers are written in advance. Photos from Unsplash.</p></footer></div>`) };
+  <footer class="hm-f"><p>Photos from Unsplash.</p></footer></div>`) };
 M.home = (_, r) => { if (!fresh()) return;
   A2($('.hm-h h1 span', r), [{ transform: 'translateY(105%)' }, { transform: 'none' }], 800);
   // portraits unmask from the bottom, the photo settling as it opens
@@ -415,7 +415,7 @@ Kit.init({ name: 'Mindspace', key: 'mindspace2', start: 'home', titles: { home: 
   const used = id => [...new Set(parts.flatMap(p => p[1]).filter(c => c.startsWith(id) && c.length === id.length + 1))];
   const o = document.createElement('section'); o.className = 'mo'; o.setAttribute('aria-labelledby', 'mo-h');
   const words = 'Every sentence shows where it came from.'.split(' ');
-  o.innerHTML = `<header class="mo-top"><span class="mo-lg">${ic('book')}<b>Mindspace</b></span><span class="mo-note">A made-up company, invented interviews</span></header>
+  o.innerHTML = `<header class="mo-top"><span class="mo-lg">${ic('book')}<b>Mindspace</b></span><span class="mo-note"></span></header>
   <div class="mo-tx"><h1 id="mo-h">${words.map(w => `<span class="mo-w"><span>${w}</span></span>`).join(' ')}</h1>
     <p class="mo-p">A research workspace for product teams. Ask a question, and each sentence of the answer points to the interview, ticket or meeting note behind it.</p>
     <button class="mo-go" type="button">Open the workspace</button></div>

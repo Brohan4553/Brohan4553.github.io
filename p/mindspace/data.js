@@ -1,4 +1,4 @@
-// Sample workspace for Ridgeway, a made-up e-bike subscription company. Every person, number and quote is invented.
+// 
 // Answers are written in advance. Each sentence lists the passages that back it ([text, cites, needs]);
 // a sentence is shown only when all of them are in the sources you picked, so switching scope really changes the answer.
 const ME = { name: 'Sam Okafor', short: 'SO', role: 'Product manager' };

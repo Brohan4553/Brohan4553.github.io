@@ -1,4 +1,4 @@
-/* Halfsun Records: a made-up independent label. Artists, records, venues and dates are invented for a portfolio demo.
+/* 
    tone = a colour taken from the artist's photos, used for full-section colour changes. fp = focal point for crops. */
 const GENRES = [['folk', 'Folk and songwriters'], ['rock', 'Rock and bands'], ['electronic', 'Electronic'], ['soul', 'Soul and R&B'], ['pop', 'Pop'], ['instrumental', 'Instrumental']];
 const ARTISTS = [
@@ -128,7 +128,7 @@ const RELEASES = [
     { t: 'Sequins', len: '3:14', sk: { key: 60, mode: 'major', bpm: 122, style: 'beat' } }] },
 ];
 
-/* venues: type decides the seat map (club, theatre, arena, open-air). All invented. */
+/* venues: type decides the seat map (club, theatre, arena, open-air). */
 const VENUES = [
   { id: 'halle-sud', name: 'La Halle Sud', city: 'Lyon', country: 'France', type: 'club', photo: 'stage-red' },
   { id: 'long-room', name: 'The Long Room', city: 'Manchester', country: 'UK', type: 'club', photo: 'stage-gold' },

@@ -105,7 +105,7 @@
           <aside class="co-sum">
             <h2 class="co-sh">Summary</h2>
             <dl class="co-dl"><div><dt>Court</dt><dd>${c.n}, ${c.where.toLowerCase()}</dd></div><div><dt>When</dt><dd>${dateTxt(d)}, ${span(t, len)}</dd></div><div><dt>Court</dt><dd>${draft.pay === 'hours' ? hrs(h) : money(price)}</dd></div>${exTotal ? `<div><dt>Extras</dt><dd>${money(exTotal)}</dd></div>` : ''}<div class="tot"><dt>${draft.pay === 'hours' ? 'Hours used' : 'To pay'}</dt><dd>${draft.pay === 'hours' ? hrs(h) + (exTotal ? ` and ${money(exTotal)}` : '') : money(payNow)}</dd></div></dl>
-            <p class="r-muted">Free to cancel until ${dateTxt(new Date(fromKey(dk).getTime() + (D.OPEN * 60 + t * 30) * 6e4 - 864e5), { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}. Nothing is charged in this concept.</p>
+            <p class="r-muted">Free to cancel until ${dateTxt(new Date(fromKey(dk).getTime() + (D.OPEN * 60 + t * 30) * 6e4 - 864e5), { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}. </p>
             <button class="r-btn big r-b-amber wide" data-confirm ${free ? '' : 'disabled'}>Book ${c.n}</button>
           </aside>
         </div>
@@ -122,7 +122,7 @@
     const c = D.byCourt[b.court], d = fromKey(b.date), s = startDate(b), hoursTo = (s - Date.now()) / 36e5, past = hoursTo < 0;
     const late = hoursTo < 24;
     onMount(() => {
-      const x = $('[data-cancel]'); if (x) x.onclick = () => { const d2 = sheet(`<h2 class="r-h2 sm">Cancel ${c.n}?</h2><p class="r-lead">${late ? `It starts in under 24 hours, so ${b.pay === 'hours' ? 'your ' + hrs(b.h) + ' come back only if someone else books the court.' : 'the desk keeps the fee unless someone else books the court.'}` : b.pay === 'hours' ? `${hrs(b.h)} go back to your balance.` : 'Nothing is charged.'}</p><div class="r-row"><button class="r-btn big r-b-ghost" data-close>Keep it</button><button class="r-btn big r-b-dark" data-yes>Cancel booking</button></div>`);
+      const x = $('[data-cancel]'); if (x) x.onclick = () => { const d2 = sheet(`<h2 class="r-h2 sm">Cancel ${c.n}?</h2><p class="r-lead">${late ? `It starts in under 24 hours, so ${b.pay === 'hours' ? 'your ' + hrs(b.h) + ' come back only if someone else books the court.' : 'the desk keeps the fee unless someone else books the court.'}` : b.pay === 'hours' ? `${hrs(b.h)} go back to your balance.` : ''}</p><div class="r-row"><button class="r-btn big r-b-ghost" data-close>Keep it</button><button class="r-btn big r-b-dark" data-yes>Cancel booking</button></div>`);
         $('[data-yes]', d2).onclick = () => { b.x = true; if (b.pay === 'hours' && !late && b.parts) refund(b.parts); save(); closeSheet(); go('#/me'); toast(`${c.n} cancelled`, () => { b.x = false; if (b.pay === 'hours' && !late && b.parts) spend(b.h); save(); go('#/booking/' + b.id); }); }; };
       const sh = $('[data-share]'); if (sh) sh.onclick = async () => { const txt = `${c.n} at Rally, ${dateTxt(d)} ${span(b.t, b.len)}`; try { if (navigator.share) await navigator.share({ text: txt }); else { await navigator.clipboard.writeText(txt); toast('Copied. Paste it to whoever is playing.'); } } catch {} };
       const cal = $('[data-cal]'); if (cal) cal.onclick = () => { const u = URL.createObjectURL(new Blob([ics(b)], { type: 'text/calendar' })); const a = document.createElement('a'); a.href = u; a.download = `rally-${b.date}.ics`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); };

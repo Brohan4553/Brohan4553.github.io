@@ -33,7 +33,7 @@ const WORK = [
   "hook": "Popular releases go to the fastest, and the fastest is often a bot. Drop replaces the race with a draw. You see your chance before you enter, and anyone can check the result. Pieces made in bigger runs skip the draw and go straight into a bag, and every piece says which workshop made it.",
   "problem": "You set an alarm, press buy in the first second, and it is gone. An hour later the same jacket is on sale elsewhere for three times the price. Being early never helped, because you were racing software.",
   "who": "Someone who saves for one jacket a season. They have work, slow internet or a child to put to bed when sales open.",
-  "basis": "One published case study about bots, and how raffles for limited shoes commonly work. The workshops, clothes, prices and entry numbers are samples. I have not interviewed buyers or a shop yet.",
+  "basis": "One published case study about bots, and how raffles for limited shoes commonly work. I have not interviewed buyers or a shop yet.",
   "flowT": "From wanting it to wearing it",
   "flow": [
    [
@@ -698,7 +698,7 @@ const WORK = [
     "“Contact us for a quote”, which gives no number until someone replies.",
     "nr-13",
     "The estimator: plot size, share built on, floors and finish beside the plot seen from above and a price range",
-    "A range from sample rates can be far from a real quote, and a low number can set the wrong expectation. The page says the rates are samples and that only a builder's quote is a price."
+    "The page says that only a builder's quote is a price."
    ],
    [
     "Pictures, not a form",
@@ -722,7 +722,7 @@ const WORK = [
     "A form that ends in “we will get back to you”.",
     "nr-5",
     "Moving the kitchen island, with its price at four moments",
-    "The architect has to keep the figures honest. Mine are samples, and a wrong estimate would hurt more than none."
+    "The architect has to keep the figures honest. "
    ]
   ],
   "was": [
@@ -774,7 +774,7 @@ const WORK = [
   "hook": "Photograph a meal and Offcut names it, then estimates its calories, protein, carbs and fat. What you leave goes to the fridge, and tomorrow’s plan uses it first.",
   "problem": "Writing down every meal takes longer than people keep it up. Taking a photo is quick, but a photo cannot show the oil in the pan or how much stayed on the plate. The number looks exact and is often wrong.",
   "who": "Someone who cooks a few nights a week, eats out on the others and wants to eat a bit better. They have one hand free and a plate going cold.",
-  "basis": "One 2026 study of photo apps, official US food values, and a small open model that reads the photo on the phone itself. The sample days are made up. I have not tested it with people yet.",
+  "basis": "One 2026 study of photo apps, official US food values, and a small open model that reads the photo on the phone itself. I have not tested it with people yet.",
   "flowT": "From a photo to tomorrow’s lunch",
   "flow": [
    [

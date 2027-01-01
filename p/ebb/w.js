@@ -75,12 +75,12 @@ const V = {
         <div class="rng"><span>${dateAt(0)}</span><span>Today</span></div>
         <div class="qa"><a class="bt pri" href="#send">${ic('out', 'i sm')}Send</a><a class="bt" href="#recv">${ic('in', 'i sm')}Receive</a><a class="bt" href="#swap">${ic('swap', 'i sm')}Swap</a></div>
       </section>
-      <section class="gl pnl wcoins" aria-labelledby="h-coins"><div class="hd"><h2 id="h-coins">Your coins</h2><span class="fine">Sample prices</span></div>
+      <section class="gl pnl wcoins" aria-labelledby="h-coins"><div class="hd"><h2 id="h-coins">Your coins</h2><span class="fine"></span></div>
         <div class="alloc" aria-hidden="true">${COINS.map(c => `<i style="--c:${c.c};flex:${valueOf(c.id).toFixed(0)}"></i>`).join('')}</div>
         <ul class="list">${COINS.map(c => { const v = valueOf(c.id), p = pct(c.price, day1(c.id)); return `<li><a class="ac tap crow" href="#coin/${c.id}">${mark(c.id)}<span class="nm"><b>${c.name}</b><small>${units(hold(c.id) + staked(c.id), c.id)}${staked(c.id) ? `, ${units(staked(c.id), c.id)} earning` : ''}</small></span>${spark(c.id)}<span class="am"><b>${gbp(v)}</b><small class="${p >= 0 ? 'up' : 'dn'}">${p >= 0 ? '+' : '−'}${Math.abs(p).toFixed(2)}%</small></span></a></li>`; }).join('')}</ul>
       </section>
       <section class="gl pnl wlast"><div class="hd"><h2>Latest</h2><a class="lk" href="#act">All activity ${ic('chev', 'i sm')}</a></div><ul class="list">${last.map(actRow).join('')}</ul></section>
-      <a class="gl wearn" href="#earn"><span class="lf">${ic('leaf')}</span><span><b>Put idle coins to work</b><small>Lend USD Coin or stake Solana and Ether. Every rate here is a sample.</small></span>${ic('chev', 'i sm')}</a>
+      <a class="gl wearn" href="#earn"><span class="lf">${ic('leaf')}</span><span><b>Put idle coins to work</b><small>Lend USD Coin or stake Solana and Ether. </small></span>${ic('chev', 'i sm')}</a>
       <a class="gl wsafe" href="#safe"><span class="mini-ring" style="--p:${safeScore()}"><b>${Math.round(safeScore() * 100)}%</b></span><span><b>Safety and recovery</b><small>${safeLeft()} left to do so you can always get back in</small></span>${ic('chev', 'i sm')}</a>
     </div>`;
   },
@@ -91,7 +91,7 @@ const V = {
     return `<section class="cv">
       <a class="bkl" href="#home">${ic('back', 'i sm')}Home</a>
       <div class="gl pnl chd" style="--c:${c.c}">
-        <div class="ctop">${mark(c.id, 'cm lg')}<div><h1 class="ttl">${c.name}</h1><span class="fine">${c.sym}, sample price</span></div></div>
+        <div class="ctop">${mark(c.id, 'cm lg')}<div><h1 class="ttl">${c.name}</h1><span class="fine">${c.sym}</span></div></div>
         <b class="big" data-cp>${gbp(c.price, c.price < 10 ? 4 : 2)}</b>
         <p class="sub" data-cc><span class="chg ${p >= 0 ? 'up' : 'dn'}">${p >= 0 ? '+' : '−'}${Math.abs(p).toFixed(2)}%</span> over ${{ '1W': 'the week', '1M': 'the month', '3M': 'three months' }[r]}</p>
         <div class="cchart"><svg viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true"><path class="ln" data-cl d="${pathOf(resample(arr, 60), 600, 180)}"/></svg></div>
@@ -118,7 +118,7 @@ const V = {
           <label class="fld"><span>Address</span><textarea id="padr" rows="2" spellcheck="false" autocomplete="off" placeholder="ebx1-…">${esc(f.paste || '')}</textarea></label>
           <div class="chips" style="margin-top:10px">${PASTES.map(p => `<button class="chip" data-paste="${p.addr}">${ic('paste', 'i sm')}${esc(p.label)}</button>`).join('')}</div>
           <div data-pres>${pasteResult(f.paste, lk)}</div></div></div>
-        <p class="fine" style="margin-top:12px">Sample addresses in a made-up format. Nothing here can reach a real wallet.</p></section>`;
+        <p class="fine" style="margin-top:12px"></p></section>`;
     }
     const k = coin(f.coin || (to.net === 'btc' ? 'btc' : to.net === 'sol' ? 'sol' : 'eth'));
     if (step === 'amt') {
@@ -168,7 +168,7 @@ const V = {
   swap: a => {
     const f = S.swp || { from: 'sol', to: 'usdc', u: '' }, A1 = coin(f.from), B = coin(f.to), q = quote(f);
     if (a === 'done') { const x = acts().find(y => y.k === 'swap' && S.act?.includes(y)); return `<section class="sv done"><div class="gl pnl"><div class="sdone">${mark(x?.coin || f.from, 'cm lg')}${ic('chev')}${mark(x?.to || f.to, 'cm lg')}</div><h1 class="ttl">Swapped</h1><p class="sub">${x ? `${units(-x.amt, x.coin)} became ${units(x.amt2, x.to)}.` : ''} Both balances have changed.</p><div class="qa" style="justify-content:center"><a class="bt" href="#swap">Swap again</a><a class="bt pri" href="#home">Done</a></div></div></section>`; }
-    return `<section class="sv swv"><h1 class="ttl">Swap</h1><p class="sub">Change one coin for another inside your wallet. Prices and the fee are samples.</p>
+    return `<section class="sv swv"><h1 class="ttl">Swap</h1><p class="sub">Change one coin for another inside your wallet. </p>
       <div class="gl pnl">
         <div class="sw2" data-swbox>
           <div class="sf" data-side="from"><span class="lab">You give</span><div class="sfr"><input id="swu" inputmode="decimal" autocomplete="off" placeholder="0" value="${f.u || ''}" aria-label="Amount of ${A1.name} to give"><button class="csel" data-csel="from">${mark(A1.id)}${A1.sym}${ic('chev', 'i sm')}</button></div><small>You have ${units(hold(A1.id), A1.id)}. <button class="lnk" data-swmax>Use all</button></small></div>
@@ -190,7 +190,7 @@ const V = {
         <div><span class="lab">Your ${c.name} address on the ${netName(n)}</span><p class="adr mono" data-adr>${addr.match(/.{1,5}/g).join('<wbr>')}</p>
           ${c.nets.length > 1 ? `<div class="seg" role="tablist" aria-label="Network" style="margin:12px 0">${c.nets.map(x => `<button role="tab" aria-selected="${x === n}" class="${x === n ? 'on' : ''}" data-rnet="${x}">${netName(x)}</button>`).join('')}</div>` : ''}
           <button class="bt" data-copy="${addr}">${ic('copy', 'i sm')}Copy address</button>
-          <div class="res" style="margin-top:14px">${ic('alert')}<div><b>Only ${c.name} on the ${netName(n)}</b><p>Ask the sender to pick this network. Anything else sent here can be lost. This is a sample address, so nothing can arrive.</p></div></div></div>
+          <div class="res" style="margin-top:14px">${ic('alert')}<div><b>Only ${c.name} on the ${netName(n)}</b><p>Ask the sender to pick this network. Anything else sent here can be lost. </p></div></div></div>
       </div></section>`;
   },
 
@@ -207,12 +207,12 @@ const V = {
 
   earn: () => {
     const e = EARN.find(x => x.id === S.eo) || EARN[0], c = coin(e.coin);
-    return `<section class="sv erv"><h1 class="ttl">Earn</h1><p class="sub">Lend or stake coins you aren’t using. The rates are samples: real ones change daily, and none are promised.</p>
-      <div class="eopts" role="radiogroup" aria-label="Way to earn">${EARN.map(x => `<button class="gl eo2${x.id === e.id ? ' on' : ''}" role="radio" aria-checked="${x.id === e.id}" data-eo="${x.id}">${mark(x.coin)}<b>${esc(x.name)}</b><span class="rate">${x.rate}%<small> a year, sample</small></span>${staked(x.coin) ? `<small class="on2">${units(staked(x.coin), x.coin)} earning</small>` : ''}</button>`).join('')}</div>
+    return `<section class="sv erv"><h1 class="ttl">Earn</h1><p class="sub">Lend or stake coins you aren’t using. </p>
+      <div class="eopts" role="radiogroup" aria-label="Way to earn">${EARN.map(x => `<button class="gl eo2${x.id === e.id ? ' on' : ''}" role="radio" aria-checked="${x.id === e.id}" data-eo="${x.id}">${mark(x.coin)}<b>${esc(x.name)}</b><span class="rate">${x.rate}%<small> a year</small></span>${staked(x.coin) ? `<small class="on2">${units(staked(x.coin), x.coin)} earning</small>` : ''}</button>`).join('')}</div>
       <div class="gl pnl egrid">
         <div><span class="lab">How much ${c.name}?</span>
           <label class="rg2"><input type="range" id="eamt" min="0" max="${hold(c.id).toFixed(c.dp)}" step="${c.id === 'btc' ? .0001 : c.id === 'eth' ? .01 : 1}" value="${(hold(c.id) / 2).toFixed(c.dp)}"><output id="eo-u">${units(hold(c.id) / 2, c.id)}</output></label>
-          <p class="yr">About <b data-eyr>${gbp(hold(c.id) / 2 * c.price * e.rate / 100)}</b> a year at today’s sample price</p>
+          <p class="yr">About <b data-eyr>${gbp(hold(c.id) / 2 * c.price * e.rate / 100)}</b> a year at today’s price</p>
           <div class="bars" data-bars aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>
           <div class="rng"><span>Jan</span><span>Dec</span></div></div>
         <div><dl class="dl"><div><dt>Taking it out</dt><dd>${esc(e.out)}</dd></div><div><dt>What could go wrong</dt><dd>${esc(e.risk)}</dd></div></dl>
@@ -254,7 +254,7 @@ const V = {
     const c = S.card || { frozen: false, online: 250 };
     return `<section class="cardv"><div class="cl"><h1 class="ttl" style="margin:8px 0 16px">Card</h1>
       <button class="flipc${S.cflip ? ' fl' : ''}" data-cflip aria-label="${S.cflip ? 'Show the front of the card' : 'Show the back of the card'}"><span class="plast${c.frozen ? ' frz' : ''}"><span class="logo2"><span class="mk" aria-hidden="true"><i></i><i></i><i></i></span>ebb</span><span class="chip2" aria-hidden="true"></span><span class="nm2">Spends USD Coin</span><span class="num">•• 4417</span><span class="frost">${ic('snow')}Frozen</span></span>
-        <span class="plast back"><span class="strip" aria-hidden="true"></span><span class="nm2">Sample card, not a real number</span><span class="num">0000 0000 0000 4417</span></span></button>
+        <span class="plast back"><span class="strip" aria-hidden="true"></span><span class="nm2"></span><span class="num">0000 0000 0000 4417</span></span></button>
       <p class="fine" style="margin-top:10px">Tap the card to turn it over. Each payment takes USD Coin at the moment you pay.</p>
       <div class="gl pnl" style="margin-top:14px"><span class="lab">Spendable on the card</span><b class="mid">${gbp(hold('usdc') * coin('usdc').price)}</b><p class="fine">${units(hold('usdc'), 'usdc')}. Swap other coins into USD Coin to top up.</p><a class="bt" href="#swap" data-swto="usdc" style="margin-top:10px">${ic('swap', 'i sm')}Top up with a swap</a></div></div>
       <div class="cr"><div class="gl pnl"><div class="set">

@@ -175,7 +175,7 @@ document.addEventListener('click', e => {
   if (t.closest('[data-estart]')) { const ex = EARN.find(x => x.id === S.eo) || EARN[0], c = coin(ex.coin), v = +$('#eamt').value; if (!(v > 0)) return Kit.toast('Move the slider to pick an amount.'); const h = { ...(S.h || {}) }, sk = { ...(S.stk || {}) }; h[c.id] = +(hold(c.id) - v).toFixed(8); sk[c.id] = +(staked(c.id) + v).toFixed(8); S.act = [{ id: uid('e'), k: 'stake', coin: c.id, amt: -v, who: ex.name, d: 'Today', t: nowT() }, ...(S.act || [])]; commit({ h, stk: sk }); return Kit.toast(`${units(v, c.id)} is now earning. It still counts in your total.`); }
   if (t.closest('[data-estop]')) { const ex = EARN.find(x => x.id === S.eo) || EARN[0], c = coin(ex.coin), h = { ...(S.h || {}) }, sk = { ...(S.stk || {}) }; h[c.id] = +(hold(c.id) + staked(c.id)).toFixed(8); delete sk[c.id]; commit({ h, stk: sk }); return Kit.toast(`${c.name} is back in your wallet. ${ex.out}.`); }
   // safety
-  const sa = t.closest('[data-safe]'); if (sa) { if (sa.dataset.safe === 'apps') return Kit.go('apps'); if (sa.dataset.safe === 'phrase') return openSheet(`<h2 id="sh-t">Written on paper?</h2><p class="say" style="margin:12px 0">In the real app, Ebb would show your 12 words once, on this phone only. This concept never shows real words. Keep them off screenshots, notes and cloud drives, and never type them into a website.</p><button class="bt pri wide" data-safe2="phrase">Yes, it’s on paper</button>`); S.safe = { ...(S.safe || {}), [sa.dataset.safe]: true }; commit(); return Kit.toast('Done.'); }
+  const sa = t.closest('[data-safe]'); if (sa) { if (sa.dataset.safe === 'apps') return Kit.go('apps'); if (sa.dataset.safe === 'phrase') return openSheet(`<h2 id="sh-t">Written on paper?</h2><p class="say" style="margin:12px 0">In the real app, Ebb would show your 12 words once, on this phone only. Keep them off screenshots, notes and cloud drives, and never type them into a website.</p><button class="bt pri wide" data-safe2="phrase">Yes, it’s on paper</button>`); S.safe = { ...(S.safe || {}), [sa.dataset.safe]: true }; commit(); return Kit.toast('Done.'); }
   const s2 = t.closest('[data-safe2]'); if (s2) { S.safe = { ...(S.safe || {}), [s2.dataset.safe2]: true }; closeSheet(); return commit(); }
   // card
   if (t.closest('[data-cflip]')) { S.cflip = !S.cflip; Kit.save(); const b = $('[data-cflip]'); b.classList.toggle('fl', S.cflip); b.setAttribute('aria-label', S.cflip ? 'Show the front of the card' : 'Show the back of the card'); return; }
@@ -216,7 +216,7 @@ const menu = () => {
     <a href="#earn">${ic('leaf')}<span>Earn<small>Sample rates</small></span></a>
     <a href="#safe">${ic('shield')}<span>Safety and recovery<small>${safeLeft()} left to do</small></span></a><hr>
     <button data-intro>${ic('play')}<span>Show the introduction</span></button>
-    <button data-restart>${ic('redo')}<span>Start the sample again<small>Clears what you changed</small></span></button>`;
+    <button data-restart>${ic('redo')}<span>Start again<small>Clears what you changed</small></span></button>`;
 };
 const menuOpen = on => { const m = $('#menu'), b = $('#avb'); if (on) menu(); m.hidden = !on; b.setAttribute('aria-expanded', on); $('#av').classList.toggle('dot', risky().length > 0); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { menuOpen(false); closeSheet(); } });
@@ -244,9 +244,9 @@ tabsOn();
   const o = document.createElement('section'); o.className = 'eo'; o.setAttribute('aria-labelledby', 'eo-h');
   const words = 'Know what you sign before you sign it.'.split(' ');
   const row = (a, ref) => a.split('-').map((g, gi) => `<span class="eo-g">${[...g].map((ch, ci) => { const k = gi * 5 + ci, df = ref && ref[k] !== ch; return `<i class="${df ? 'df' : ''}" style="--k:${k}">${ch}</i>`; }).join('')}</span>`).join('');
-  o.innerHTML = `<header class="eo-top"><span class="logo"><span class="mk" aria-hidden="true"><i></i><i></i><i></i></span>ebb</span><span class="eo-note">Concept, sample data</span></header>
+  o.innerHTML = `<header class="eo-top"><span class="logo"><span class="mk" aria-hidden="true"><i></i><i></i><i></i></span>ebb</span><span class="eo-note"></span></header>
   <div class="eo-body"><div class="eo-tx"><h1 id="eo-h">${words.map(w => `<span class="eo-w"><span>${w}</span></span>`).join(' ')}</h1>
-    <p class="eo-p">Ebb is a concept crypto wallet. Before anything leaves, it says in plain words where your coins are going, stops an address that only looks right, and shows which sites can still spend your coins.</p>
+    <p class="eo-p">Before anything leaves, it says in plain words where your coins are going, stops an address that only looks right, and shows which sites can still spend your coins.</p>
     <button class="eo-go" type="button">Open Ebb${ic('chev', 'i sm')}</button></div>
   <div class="eo-st" role="img" aria-label="Ebb lays the address from Kai's last message against Kai's saved address. Three characters in the middle differ, so Ebb offers the saved address instead.">
     <div class="eo-msg"><span class="av2" aria-hidden="true">KM</span><div><b>Kai Mensah</b><p>here’s my address for the rent split</p><span class="eo-adr">${bad}</span></div></div>

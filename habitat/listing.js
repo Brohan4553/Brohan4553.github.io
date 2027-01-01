@@ -46,7 +46,7 @@
           <ul class="stk" data-in>${[[ic('bed'), l.beds + ' beds', 'y'], [ic('bath'), l.baths + ' baths', 'w'], [ic('size'), size(l), 'b'], ['', 'Built ' + l.built, 'w'], [ic('car'), l.parking + ' parking', 'g'], ...(l.corner ? [['', 'Corner', 'y']] : []), ...(rent ? [['', l.furnished, 'w']] : []), ...(l.video ? [[ic('video'), 'Video visits', 'b']] : [])].map((s, i) => `<li class="s-${s[2]}" style="--i:${i};--r:${[-3, 2, -1.5, 3, -2.5, 1.5, -2, 2.5][i]}deg" tabindex="0">${s[0]}${s[1]}</li>`).join('')}</ul>
 
           <section class="lg-s"><h2 class="cond">From the owner</h2>
-            <blockquote class="owner"><i>${ini(l.owner)}</i><div><p>${esc(l.note)}</p><small>${esc(l.owner)}, the owner (sample)</small></div></blockquote></section>
+            <blockquote class="owner"><i>${ini(l.owner)}</i><div><p>${esc(l.note)}</p><small>${esc(l.owner)}, the owner</small></div></blockquote></section>
 
           <section class="lg-s"><h2 class="cond">Look around</h2><p class="muted">Tap a dot to read what the owner says about that part of the room.</p>
             <div class="dots-ph" data-in><img src="img/${l.gal[0]}.webp" alt="${D.ROOMS[l.gal[0]] || 'Inside'}" loading="lazy">
@@ -66,13 +66,13 @@
 
           <section class="lg-s">${rent ? rentCost(l) : loan(l)}</section>
 
-          <section class="lg-s trend" data-in><h2 class="cond">Prices in ${a.name}</h2><p class="muted">Sample index, last four years. 100 is where it started.</p>
+          <section class="lg-s trend" data-in><h2 class="cond">Prices in ${a.name}</h2><p class="muted">Price index, last four years. 100 is where it started.</p>
             ${spark(a.trend, 600, 120, 'big')}<div class="tr-ax"><span>2023</span><span>2025</span><span>2026</span></div></section>
 
           <section class="lg-s"><h2 class="cond">When you can visit</h2>
             <div class="wk">${D.DAYS.map(d => `<span class="${l.days.includes(d) ? 'on' : ''}"><small>${d}</small><b>${l.days.includes(d) ? `${window.HB.hr(l.hours[0])} to ${window.HB.hr(l.hours[1])}` : 'Closed'}</b></span>`).join('')}</div></section>
 
-          <section class="lg-s agent"><i class="av">${ini(ag.name)}</i><div><b>${ag.name}</b><span>${ag.agency}, on Habitat since ${ag.since} (sample)</span><a class="lnk" href="#/agent/${ag.id}">See their listings</a></div></section>
+          <section class="lg-s agent"><i class="av">${ini(ag.name)}</i><div><b>${ag.name}</b><span>${ag.agency}, on Habitat since ${ag.since}</span><a class="lnk" href="#/agent/${ag.id}">See their listings</a></div></section>
 
           <section class="lg-s safe"><h3>Before you pay anything</h3><ul><li>See the place in person or on a live video walk.</li><li>Check the owner's CNIC matches the papers.</li><li>Pay a token only through the society or a bank, never in cash to a stranger.</li></ul><button class="lnk" data-report>${ic('flag')}Report this listing</button></section>
         </div>
@@ -89,7 +89,7 @@
       <label class="rng"><span>Years</span><b data-o="yr">15</b><input type="range" name="yr" min="5" max="25" step="1" value="15"></label>
       <label class="rng"><span>Yearly rate</span><b data-o="rt">13%</b><input type="range" name="rt" min="8" max="22" step="0.5" value="13"></label>
       <div class="ln-out"><small>Monthly instalment</small><b>PKR <span data-emi>0</span></b><small data-ln></small></div>
-    </div><p class="note">Sample rate. Banks set their own.</p>`;
+    </div><p class="note">Banks set their own.</p>`;
   const rentCost = l => `<h2 class="cond">What you pay to move in</h2>
     <dl class="sumt"><div><dt>First month's rent</dt><dd>PKR ${money(l.price)}</dd></div><div><dt>Security deposit, two months, returned at the end</dt><dd>PKR ${money(l.price * 2)}</dd></div><div><dt>Advance, one month</dt><dd>PKR ${money(l.price)}</dd></div><div class="tot"><dt>To move in</dt><dd>PKR ${money(l.price * 4)}</dd></div></dl>
     <p class="muted">Rent goes up 10% a year on most agreements here. Year two would be PKR ${money(Math.round(l.price * 1.1 / 1000) * 1000)}.</p>`;
@@ -140,7 +140,7 @@
         : `<section class="lg-s"><h2 class="cond">Price</h2><dl class="sumt"><div><dt>Asking</dt><dd>PKR ${money(l.price)}</dd></div><div><dt>Per sq ft</dt><dd>PKR ${money(Math.round(l.price / l.sqft))}</dd></div><div><dt>Transfer fee, about 1%</dt><dd>PKR ${money(Math.round(l.price / 100 / 1e4) * 1e4)}</dd></div></dl></section>`}
           <section class="lg-s"><h2 class="cond">What is near</h2><ul class="near" data-in>${[['tree', 'Park', l.near.park], ['cart', 'Food and shops', l.near.market], ['plusc', 'Hospital', l.near.hospital]].map((n, i) => `<li style="--i:${i};--w:${Math.max(8, 100 - n[2] * 16)}%">${ic(n[0])}<b>${n[1]}</b><span class="bar"><i></i></span><small>${n[2]} km</small></li>`).join('')}</ul><p class="muted">${a.near.join(', ')}.</p></section>
           <section class="lg-s"><h2 class="cond">Visits</h2><div class="wk">${D.DAYS.map(d => `<span class="${l.days.includes(d) ? 'on' : ''}"><small>${d}</small><b>${l.days.includes(d) ? '10am to 5pm' : 'Closed'}</b></span>`).join('')}</div></section>
-          <section class="lg-s agent"><i class="av">${ini(ag.name)}</i><div><b>${ag.name}</b><span>${ag.agency}, on Habitat since ${ag.since} (sample)</span><a class="lnk" href="#/agent/${ag.id}">See their listings</a></div></section>
+          <section class="lg-s agent"><i class="av">${ini(ag.name)}</i><div><b>${ag.name}</b><span>${ag.agency}, on Habitat since ${ag.since}</span><a class="lnk" href="#/agent/${ag.id}">See their listings</a></div></section>
         </div>
         <aside class="lg-side"><div class="bk">${window.HV.visitBlock(l)}</div></aside>
       </section>

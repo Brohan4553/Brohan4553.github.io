@@ -1,4 +1,4 @@
-/* Elsewhere trips: sample group trips for a concept. Itineraries, prices, dates and seats are samples. */
+/* Elsewhere trips: sample group trips for a concept. */
 'use strict';
 
 // places a trip stays that are not stations in the timetable (no bookable legs to them)
@@ -81,7 +81,7 @@ const TOURS = [
       ['vlc', 1, ['Ferry to Valencia. Paella by the sea to finish.']]],
     inc: ['A trip leader from Barcelona to Valencia', '7 nights in small hotels, breakfast daily', '3 dinners with the group', 'Ibiza coast boat day'] },
   { id: 'dalmatian-islands-by-catamaran', n: 'Split, Hvar and Dubrovnik by catamaran', type: 'island', reg: 'Croatia', img: 'dubrovnik', img2: 'split', base: 1190, single: 320, max: 14, min: 4, age: '16+', pace: 'Easy', every: 7, months: [5, 6, 7, 8, 9, 10],
-    line: 'The fast catamarans of the Dalmatian coast, on a sample timetable.',
+    line: '',
     stays: [['spu', 2, ['Meet in Split at 18:00 inside Diocletian’s palace.', 'A walk up Marjan hill, the afternoon free.'], 'ferry'],
       ['hvr', 2, ['An hour to Hvar. The fortress at sunset.', 'A boat to the Pakleni islands.'], 'ferry'],
       ['spu', 1, ['Back to Split for one more night.'], 'ferry'],

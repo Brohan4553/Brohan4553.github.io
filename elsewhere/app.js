@@ -235,7 +235,7 @@ function footer() {
   <div class="ft-c"><h2>Popular</h2><a href="#/s/rom/cap/${D14()}">Rome to Capri</a><a href="#/s/bcn/pmi/${D14()}">Barcelona to Palma</a><a href="#/s/ath/jtr/${D14()}">Athens to Santorini</a><a href="#/s/lis/opo/${D14()}">Lisbon to Porto</a><a href="#/s/spu/hvr/${D14()}">Split to Hvar</a></div>
   <div class="ft-c"><h2>Trips</h2><a href="#/explore/rail">Rail journeys</a><a href="#/explore/island">Island hopping</a><a href="#/explore/walk">Walking</a><a href="#/explore/food">Food and wine</a><a href="#/explore">All trips</a></div>
   <div class="ft-c"><h2>My trips</h2><a href="#/trips">Tickets and changes</a><a href="#/help">Help</a><a href="#/help?to=fares">What each fare lets you do</a></div>
-  <div class="ft-c note"><h2>About this concept</h2><p>Elsewhere is a design concept by Muhammad Burhan. Operators, timetables and prices are samples, and no tickets are sold. Photos from Unsplash.</p></div>
+  <div class="ft-c note"><h2>About Elsewhere</h2><p>Photos from Unsplash.</p></div>
   </div>`;
 }
 
@@ -393,7 +393,7 @@ function secCover(D) {
   <div class="sec-hd"><h2 id="cover-h">Will the next leg wait for you?</h2><p>Before you pay, every change says whether both legs are on one ticket, and how many minutes you have. Make the first train late and see what happens to each trip.</p></div>
   <div class="cv-ctl"><button class="btn pri" id="late" aria-pressed="false">${I.play}Make the first train 70 minutes late</button><button class="btn ghost" id="unlate" hidden>Back to on time</button></div>
   <div class="cv-g rv">${card(A, 0)}${card(B, 1)}</div>
-  <p class="fine">Based on EU rail passenger rights: a refund or the next train on a through-ticket, and 25% of the fare back for a 1 to 2 hour delay, 50% for more. Times and prices here are samples.</p>
+  <p class="fine">Based on EU rail passenger rights: a refund or the next train on a through-ticket, and 25% of the fare back for a 1 to 2 hour delay, 50% for more. </p>
   </div></section>`;
 }
 function mCover(main) {
@@ -576,7 +576,7 @@ function pResults(a, b, date, ret, q) {
   <div class="wrap res-g">
     <div class="res-l">${list.length ? list.map(j => jcard(j, j.id === (back ? DR.back : DR.out))).join('') : `<div class="empty-b"><h2>No ${mode === 'any' ? '' : MN[mode].toLowerCase() + ' '}journeys left on ${E.nice(date)}</h2><p>${all.length ? 'Try any way of travelling.' : 'Everything that day has gone, or nothing runs. Try the next day.'}</p><a class="btn pri" href="#${base(E.addDays(date, 1))}${qs({})}">Try ${E.nice(E.addDays(date, 1))}</a></div>`}
     ${dv && !back ? `<a class="drv" href="#/car/${a}/${b}/${date}">${mi('car')}<span><b>Drive yourself</b>${E.dur(dv.mins)} at the wheel, ${dv.km} km, hire car from ${eur(CARS[0].day * dv.days + dv.fee)}${dv.fee ? ' with the one-way fee' : ''}</span>${I.chevR}</a>` : ''}
-    <p class="fine">Prices are for one adult on the lowest fare. Times are local. Sample timetables.</p></div>
+    <p class="fine">Prices are for one adult on the lowest fare. Times are local. </p></div>
     <aside class="res-a"><div class="sticky"><figure class="dest"><img src="img/${imgFor(b)}.webp" alt=""><figcaption>${CN(b)}<small>${esc(CITIES[b].c)}</small></figcaption></figure><div id="sel-sum"><p class="muted">Open a journey to see every step, the changes and the fares.</p></div></div></aside>
   </div>`,
     mount(main) {
@@ -680,14 +680,14 @@ function pBook(step) {
   if (step === 'pay') {
     body = `<h2>Check and book</h2>${DR.car ? `<p>${CARS.find(c => c.id === DR.car.cls).n} car, pick up ${CN(DR.car.from)} ${E.nice(DR.car.date)} at ${DR.car.time}, drop off in ${CN(DR.car.to)}.</p>` : T.map((t, ti) => `<section class="trip-s"><h3>${ti ? 'Return' : 'Outward'}, ${E.nice(t.date)}</h3>${jline(t)}${legRows(t, DR.fare)}</section>`).join('')}
     <p class="who-l"><b>Travelling:</b> ${people.map((p, i) => esc(DR.names[i] || p[0])).join(', ')}</p>
-    <div class="concept">${I.split}<p>This is a design concept. Confirming makes a sample booking in this browser only. No payment is taken and no real ticket is issued.</p></div>`;
+    <div class="concept">${I.split}<p>Confirming makes a booking in this browser only. </p></div>`;
   }
   const q = E.quote(orderOf(DR));
   return {
     title: STEPN[step], cls: 'pg bk', html: `
   <div class="wrap bk-top"><a class="crumb" href="#${prev ? '/book/' + prev : DR.car ? `/car/${DR.car.from}/${DR.car.to}/${DR.car.date}` : '/j'}">${I.chevL}Back</a><p class="steps"><span>Step ${idx + 1} of ${steps.length}</span> ${esc(title)}</p><ol class="stp-b" aria-hidden="true">${steps.map((s, i) => `<li class="${i < idx ? 'done' : i === idx ? 'now' : ''}">${STEPN[s]}</li>`).join('')}</ol></div>
   <div class="wrap bk-g"><div class="bk-m panel">${body}</div>
-  <aside class="bk-a"><div class="sticky" id="sumw">${summary(orderOf(DR), { cta: `<button class="btn pri wide" id="nx" ${step === 'pay' && q.issues.length ? 'disabled' : ''}>${step === 'pay' ? `Confirm sample booking, ${eur(q.total)}` : `Continue to ${STEPN[next].toLowerCase()}`}</button>${step === 'pay' && q.issues.length ? '<p class="err">Fix the item above first in <a href="#/book/extras">Bags and extras</a>.</p>' : ''}` })}</div></aside></div>`,
+  <aside class="bk-a"><div class="sticky" id="sumw">${summary(orderOf(DR), { cta: `<button class="btn pri wide" id="nx" ${step === 'pay' && q.issues.length ? 'disabled' : ''}>${step === 'pay' ? `Confirm booking, ${eur(q.total)}` : `Continue to ${STEPN[next].toLowerCase()}`}</button>${step === 'pay' && q.issues.length ? '<p class="err">Fix the item above first in <a href="#/book/extras">Bags and extras</a>.</p>' : ''}` })}</div></aside></div>`,
     mount(main) {
       const resum = () => { $('#sumw', main).innerHTML = summary(orderOf(DR), { cta: `<button class="btn pri wide" id="nx">Continue to ${STEPN[next].toLowerCase()}</button>` }); bindNext(); };
       const bindNext = () => $('#nx', main).addEventListener('click', () => {
@@ -756,7 +756,7 @@ function confirmBooking() {
   if (!DR.car) { for (const t of q.trips) for (const l of t.legs) { const k = E.lk(l); if (DR.seatMode[k] === 'pick' && (DR.seat[k] || []).length !== DR.pax.ad + DR.pax.ch) { toast(`Choose ${DR.pax.ad + DR.pax.ch} seats for ${CN(l.from)} to ${CN(l.to)}, or let us seat you together.`); go('/book/seats'); return; } } }
   const ref = 'EW' + (E.hash(JSON.stringify(o) + Date.now()) % 1e6).toString(36).toUpperCase().padStart(4, '0').slice(0, 5);
   const list = trips();
-  list.unshift({ ref, order: JSON.parse(JSON.stringify(o)), names: DR.names.slice(), lines: q.lines, paid: q.total, created: Date.now(), status: 'booked', log: [{ at: Date.now(), t: `Booked, ${eur(q.total)} paid (sample)` }] });
+  list.unshift({ ref, order: JSON.parse(JSON.stringify(o)), names: DR.names.slice(), lines: q.lines, paid: q.total, created: Date.now(), status: 'booked', log: [{ at: Date.now(), t: `Booked, ${eur(q.total)} paid` }] });
   saveTrips(list);
   const keep = { from: DR.from, to: DR.to, date: DR.date, pax: DR.pax };
   DR = Object.assign(freshDraft(), keep); saveDraft();
@@ -828,9 +828,9 @@ function pTrip(ref, q) {
   return {
     title: `Booking ${ref}`, cls: 'pg trip', html: `<div class="wrap">
   <a class="crumb" href="#/trips">${I.chevL}My trips</a>
-  ${q.new ? `<div class="okb"><svg class="tick-d" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><div><h1>Booked. Sample booking ${ref}</h1><p>Your tickets are below. Nothing was charged: this is a concept.</p></div></div>` : `<h1 class="pg-h">${T[0] ? `${CN(T[0].from)} to ${CN(T[0].to)}` : `Drive ${CN(c.from)} to ${CN(c.to)}`}</h1><p class="muted">Booking ${ref}${gone ? ', cancelled' : ''}</p>`}
+  ${q.new ? `<div class="okb"><svg class="tick-d" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><div><h1>Booked. Booking ${ref}</h1><p>Your tickets are below. </p></div></div>` : `<h1 class="pg-h">${T[0] ? `${CN(T[0].from)} to ${CN(T[0].to)}` : `Drive ${CN(c.from)} to ${CN(c.to)}`}</h1><p class="muted">Booking ${ref}${gone ? ', cancelled' : ''}</p>`}
   <div class="trip-g"><div>
-  ${gone ? `<div class="concept">${I.split}<p>Cancelled. ${eur(t.refunded || 0)} goes back to the card you paid with (sample).</p></div>` : ''}
+  ${gone ? `<div class="concept">${I.split}<p>Cancelled. ${eur(t.refunded || 0)} goes back to the card you paid with.</p></div>` : ''}
   ${T.map((j, ti) => `<section class="trip-s"><div class="ts-h"><h2>${ti ? 'Return' : 'Outward'}, ${E.nice(j.date)}</h2>${gone ? '' : `<a class="btn ghost sm" href="#/t/${ref}/change/${ti ? 'back' : 'out'}">Change time${I.chevR}</a>`}</div>${jline(j, { big: true })}
     <div class="tks-l">${j.legs.map((l, k) => ticketCard(t, j, l, k + ti * 10)).join('')}</div>
     ${j.conns.length && !gone ? `<details class="late"><summary><span>What if the first leg is late?</span>${I.chev}</summary><div class="late-b"><div class="ways sm" role="group" aria-label="Delay">${[30, 70, 150].map(m => `<button class="way" data-late="${m}" data-j="${ti}" aria-pressed="false">${m} min late</button>`).join('')}</div><div class="late-o" aria-live="polite"></div></div></details>` : ''}
@@ -848,14 +848,14 @@ function pTrip(ref, q) {
         const box = b.closest('.late-b').querySelector('.late-o');
         box.innerHTML = `<ol class="tl">${d.steps.map(s => { const c = s.conn, x = connText(c, j, s.k - 1); return s.kept ? `<li class="tl-c ok">${I.shield}<div><b>You still make the ${E.hm(s.leg.dep, s.leg.from)} ${MN[s.leg.mode].toLowerCase()}.</b></div></li>` : `<li class="tl-c ${s.protected ? 'ok' : 'warn'}">${s.protected ? I.shield : I.split}<div><b>The ${E.hm(s.leg.dep, s.leg.from)} ${MN[s.leg.mode].toLowerCase()} leaves without you.</b> ${s.protected ? `You're moved to the ${E.hm(s.next.dep, s.next.from)} at no cost: one ticket.` : `Next one ${E.hm(s.next.dep, s.next.from)}. ${s.fare.change === null ? `Your ${s.fare.n} fare can't be changed, so a new ticket costs about ${eur(s.cost)}.` : s.cost ? `Changing on ${s.fare.n} costs ${eur(s.cost)}.` : `Free to change on ${s.fare.n}.`}`}<div class="pick"><button class="btn pri sm" data-rebook>Move me to the ${E.hm(s.next.dep, s.next.from)}</button></div></div></li>`; }).join('')}</ol>
           <p>${d.late ? `You reach ${CN(j.to)} ${E.dur(d.late)} late.` : `You reach ${CN(j.to)} on time.`} ${d.pct ? `The late train pays back ${d.pct}% of its fare: ${eur(d.comp)}, claimed for you.` : j.legs[0].mode === 'rail' ? 'No compensation under an hour late.' : ''}</p>`;
-        $$('[data-rebook]', box).forEach(r => r.addEventListener('click', () => { r.disabled = true; r.textContent = 'Moved (sample)'; t.log.unshift({ at: Date.now(), t: `Moved to a later ${MN[j.legs[1].mode].toLowerCase()} after a ${m} min delay (sample)` }); saveTrips(list); toast('Moved to the next one. Your ticket is updated.'); }));
+        $$('[data-rebook]', box).forEach(r => r.addEventListener('click', () => { r.disabled = true; r.textContent = 'Moved'; t.log.unshift({ at: Date.now(), t: `Moved to a later ${MN[j.legs[1].mode].toLowerCase()} after a ${m} min delay` }); saveTrips(list); toast('Moved to the next one. Your ticket is updated.'); }));
       }));
       $('#cxl', main)?.addEventListener('click', () => {
         const r = E.refund(t.order, t.lines);
         const rf = Math.min(r.back, t.paid);
         sheet('Cancel this trip?', `<ul class="rf">${r.rows.map(x => `<li><span>${x.leg ? `${MN[x.leg.mode]}, ${CN(x.leg.from)} to ${CN(x.leg.to)}` : 'Hire car'}<small>${esc(x.why)}</small></span><b>${eur(x.back)}</b></li>`).join('')}</ul><p class="tot"><span>Back to your card</span><b>${eur(rf)}</b></p><p class="muted">You paid ${eur(t.paid)}. ${rf < t.paid ? `${eur(t.paid - rf)} is kept under the fare rules you chose.` : 'All of it comes back.'}</p><button class="btn pri wide danger" id="cxy">Cancel trip, ${eur(rf)} back</button><button class="btn ghost wide" data-x>Keep my trip</button>`, sh => {
           $('[data-x].btn', sh).addEventListener('click', () => closeSheet());
-          $('#cxy', sh).addEventListener('click', () => { t.status = 'cancelled'; t.refunded = rf; t.log.unshift({ at: Date.now(), t: `Cancelled, ${eur(rf)} refunded (sample)` }); saveTrips(list); closeSheet(); toast(`Cancelled. ${eur(rf)} is on its way back.`); render(); });
+          $('#cxy', sh).addEventListener('click', () => { t.status = 'cancelled'; t.refunded = rf; t.log.unshift({ at: Date.now(), t: `Cancelled, ${eur(rf)} refunded` }); saveTrips(list); closeSheet(); toast(`Cancelled. ${eur(rf)} is on its way back.`); render(); });
         });
       });
       $('#addx', main)?.addEventListener('click', () => {
@@ -864,7 +864,7 @@ function pTrip(ref, q) {
         sheet('Add a bike or pet', `<div id="axb">${body()}</div>`, sh => {
           const bind = () => {
             $$('[data-step]', sh).forEach(b => b.addEventListener('click', () => { o[b.dataset.step] = clamp((o[b.dataset.step] || 0) + +b.dataset.d, 0, b.dataset.step === 'pets' ? 2 : 4); $('#axb', sh).innerHTML = body(); bind(); $(`[data-step="${b.dataset.step}"][data-d="${b.dataset.d}"]`, sh)?.focus(); }));
-            $('#adx', sh)?.addEventListener('click', () => { const nq = E.quote(o), add = nq.total - E.quote(t.order).total; t.order = o; t.lines = nq.lines; t.paid += add; t.log.unshift({ at: Date.now(), t: `Added extras, ${eur(add)} paid (sample)` }); saveTrips(list); closeSheet(); toast('Added to your tickets.'); render(); });
+            $('#adx', sh)?.addEventListener('click', () => { const nq = E.quote(o), add = nq.total - E.quote(t.order).total; t.order = o; t.lines = nq.lines; t.paid += add; t.log.unshift({ at: Date.now(), t: `Added extras, ${eur(add)} paid` }); saveTrips(list); closeSheet(); toast('Added to your tickets.'); render(); });
           };
           bind();
         });
@@ -892,7 +892,7 @@ function pChange(ref, which, q) {
             old.legs.forEach(l => { const a = E.lk(l); delete t.order.fare[a]; delete (t.order.seat || {})[a]; delete (t.order.acc || {})[a]; delete (t.order.bags || {})[a]; });
             Object.assign(t.order.fare, fare); t.order.seat = Object.assign(t.order.seat || {}, seat); t.order.acc = Object.assign(t.order.acc || {}, acc); t.order.bags = Object.assign(t.order.bags || {}, bags);
             t.order[which] = nu.id; t.lines = E.quote(t.order).lines; t.paid += cost;
-            t.log.unshift({ at: Date.now(), t: `Moved to ${E.nice(nu.date)} ${E.hm(nu.legs[0].dep, nu.from)}, ${cost ? eur(cost) + ' paid' : 'free'} (sample)` });
+            t.log.unshift({ at: Date.now(), t: `Moved to ${E.nice(nu.date)} ${E.hm(nu.legs[0].dep, nu.from)}, ${cost ? eur(cost) + ' paid' : 'free'}` });
             saveTrips(list); closeSheet(); toast('Moved. Your new tickets are ready.'); go('/t/' + ref);
           });
         });

@@ -1,4 +1,4 @@
-/* Ellwork: made-up archive store. Labels, pieces and people are invented for a portfolio demo. */
+/* */
 const LABELS = [
   { id: 'okker', name: 'Okker', city: 'Antwerp', makes: 'Soft tailoring and outerwear', seasons: 'AW 2014 to SS 2021', note: 'Cut roomy. An Okker 48 usually measures like a 50 elsewhere, so most people take one size down.' },
   { id: 'corvain', name: 'Corvain', city: 'Milan', makes: 'Leather and sharp suiting', seasons: 'SS 2012 to AW 2019', note: 'Cut close and short in the body. A Corvain 48 is about 3 cm narrower across the chest than the same number from Okker.' },

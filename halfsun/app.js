@@ -28,7 +28,7 @@
     zout: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5M7.5 10.5h6"/></svg>'
   };
   const X = (k, ...a) => typeof MORE !== 'undefined' ? MORE[k](...a) : '';
-  const SKNOTE = `<p class="sk-note">${ICON.info}<span>You hear a short sketch made in your browser, not the recording. Halfsun is a made-up label.</span></p>`;
+  const SKNOTE = `<p class="sk-note">${ICON.info}<span>You hear a short sketch made in your browser, not the recording. </span></p>`;
   const toast = (t) => { const el = $('[data-toast]'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2800) };
   const today = () => new Date(new Date().toDateString());
   const upcomingDates = () => DATES.filter(d => dt(d.date) >= today());
@@ -371,7 +371,7 @@
           <label class="opt"><input type="checkbox" name="news"><span><b>Tell me about new shows in ${esc(d.city)}</b><small>At most one email a month</small></span></label>
           <p class="btn-row"><button class="btn" type="submit">Continue</button><button class="btn ghost" type="button" data-back-seats>Change seats</button></p></form>
         <div data-step="3" hidden><fieldset style="border:0;padding:0;margin:0"><legend class="h3" style="margin-bottom:12px">Pay with</legend><div class="opts two-up">${['Card', 'PayPal', 'Apple Pay', 'Google Pay'].map((m, i) => `<label class="opt"><input type="radio" name="pay" value="${m}" ${i ? '' : 'checked'}><span><b>${m}</b></span></label>`).join('')}</div></fieldset>
-          <p class="warn" style="margin-top:16px">This is a sample checkout. Paying places a pretend order and no money moves.</p><div data-review class="small" style="margin-top:12px"></div>
+          <p class="warn" style="margin-top:16px"></p><div data-review class="small" style="margin-top:12px"></div>
           <p class="btn-row"><button class="btn sea" type="button" data-pay>Pay</button><button class="btn ghost" type="button" data-prev>Back</button></p></div>
       </div>
       <aside class="side panel" data-side><h2 class="h3">Your order</h2><div data-sum><p class="small" style="margin:10px 0 0">Choose how many tickets, then a section on the map or in the list.</p></div>
@@ -514,7 +514,7 @@
       return `<article class="stub${dead ? ' dead' : ''}${isNew ? ' tear' : ''}" id="t-${t.id}" style="--k:${Math.min(k, 4)}"><div class="stub-main"><p class="stub-where">${where}</p><p class="small">${t.comp ? 'Companion ticket, free' : `${money(t.face)} + ${money(t.fee)} fee`}, ticket ${t.id}</p>
         ${st ? `<p class="stub-st">${st}</p>` : ''}
         ${t.status === 'valid' ? `<div class="t-acts"><button class="btn ghost" type="button" data-send="${t.id}">Send to a friend</button>${t.comp ? '' : `<button class="btn ghost" type="button" data-sell="${t.id}">Sell at face value</button>`}</div>` : ''}
-        ${t.status === 'listed' ? `<div class="t-acts"><button class="btn ghost" type="button" data-unlist="${t.id}">Take off sale</button><button class="btn ghost" type="button" data-resold="${t.id}">Show a buyer</button></div><p class="note">The second button stands in for a fan buying it, in this demo.</p>` : ''}
+        ${t.status === 'listed' ? `<div class="t-acts"><button class="btn ghost" type="button" data-unlist="${t.id}">Take off sale</button><button class="btn ghost" type="button" data-resold="${t.id}">Show a buyer</button></div><p class="note"></p>` : ''}
         <div class="t-inline" data-inline="${t.id}"></div></div>
         <div class="stub-code" aria-hidden="true"><div class="code">${QR(t.id)}</div><small>${dead ? 'Not valid' : 'Scan at the door'}</small></div></article>` };
     const orderCard = o => { const ts = all.filter(t => t.order === o), t0 = ts[0], d = D(t0.show), a = A(d.artist), isNew = o === nw; const validN = ts.filter(t => t.status === 'valid').length; const days = (dt(d.date) - today()) / 864e5;
@@ -614,7 +614,7 @@
   }
   function ics(order) {
     const ts = tix().filter(t => t.order === order), d = D(ts[0].show), [h, m] = d.doors.split(':'), day = d.date.replace(/-/g, '');
-    const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Halfsun demo//EN', 'BEGIN:VEVENT', `UID:${order}@halfsun.demo`, `DTSTART:${day}T${h}${m}00`, `SUMMARY:${dateTitle(d)} at ${d.v.name}`, `LOCATION:${d.v.name}, ${d.city}`, `DESCRIPTION:${ts.length} tickets. Order ${order}. Demo ticket.`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Halfsun demo//EN', 'BEGIN:VEVENT', `UID:${order}@halfsun.demo`, `DTSTART:${day}T${h}${m}00`, `SUMMARY:${dateTitle(d)} at ${d.v.name}`, `LOCATION:${d.v.name}, ${d.city}`, `DESCRIPTION:${ts.length} tickets. Order ${order}. `, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const url = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); const l = document.createElement('a'); l.href = url; l.download = `halfsun-${order}.ics`; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); toast('Calendar file saved');
   }
   const saveT = (fn) => { const all = tix(); fn(all); store.set('tix', all); updTick() };

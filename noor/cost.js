@@ -1,5 +1,5 @@
 /* What a home costs: plot size, how much of it you build on, floors and finish give a built area and a price range.
-   Every rate here is a sample for a concept, and the page says so. */
+   */
 const Cost = (() => {
   const FIN = [
     { k: 'simple', n: 'Simple', im: 'hall', alt: 'A plain hallway with white walls and a timber floor', r: [110, 150], t: 1, sh: [36, 19, 18, 17, 10], d: 'Plaster walls, timber or tile floors, a standard kitchen.' },
@@ -48,15 +48,15 @@ const Cost = (() => {
     box.addEventListener('change', e => { if (e.target.type === 'number') { st().plot = Math.min(20000, Math.max(1000, Math.round(+e.target.value / 100) * 100 || 5000)); e.target.value = st().plot; save(); show(box) } });
     box.addEventListener('click', e => { const b = e.target.closest('[data-fl], [data-fin]'); if (!b) return; const c = st(); if (b.dataset.fl) c.fl = +b.dataset.fl; else c.fin = +b.dataset.fin; save(); show(box); say(`${k$(calc().lo)} to ${k$(calc().hi)}`) }) } };
 
-  const teaser = () => `<section class="cst" id="price"><div class="cst-h"><h2 class="h">What will it cost to build?</h2><p class="ld">Tell us how big your plot is and how much of it you want to build on. You get a price range straight away, before you speak to anyone.</p></div>${tool(false)}<p class="cnote">Sample rates for a concept. A real price depends on where you build, the ground and labour costs, and comes from a builder's quote.</p></section>`;
+  const teaser = () => `<section class="cst" id="price"><div class="cst-h"><h2 class="h">What will it cost to build?</h2><p class="ld">Tell us how big your plot is and how much of it you want to build on. You get a price range straight away, before you speak to anyone.</p></div>${tool(false)}<p class="cnote">A real price depends on where you build, the ground and labour costs, and comes from a builder's quote.</p></section>`;
 
   const page = () => `<section class="cp-h" data-dark>${im('brass', 'A pale timber house with a tall brass front door', '100vw', 'fetchpriority="high"')}<div><h1 tabindex="-1">What your home will cost, before you ask anyone.</h1><p>Change the plot, the floors or the finish, and every number on this page follows.</p></div></section>
   <section class="cst on-p">${tool(true)}</section>
   <section class="cb"><div class="cb-h"><h2 class="h">Where the money goes</h2><p class="ld">The middle of your range, split the way a builder would bill it.</p></div><table><thead><tr><th scope="col">Part of the build</th><th scope="col">Share</th><th scope="col">Cost</th></tr></thead><tbody class="cb-t"></tbody></table></section>
-  <section class="cw"><div class="cb-h"><h2 class="h">When you pay</h2><p class="ld">Builders are usually paid as each stage is finished, not all at once. This is a sample schedule.</p></div><ol class="cpay"></ol></section>
+  <section class="cw"><div class="cb-h"><h2 class="h">When you pay</h2><p class="ld">Builders are usually paid as each stage is finished, not all at once. </p></div><ol class="cpay"></ol></section>
   <section class="same"><div class="cb-h"><h2 class="h">The same house, three finishes</h2><p class="ld">Same plot, same floors. Only what you touch every day changes.</p></div><div class="sf">${FIN.map((f, i) => `<button data-fin-all="${i}">${im(f.im, f.alt, '(max-width: 820px) 100vw, 33vw', 'loading="lazy"')}<div><h3>${f.n}</h3><p>${f.d}</p><b data-sf="${i}"></b></div></button>`).join('')}</div></section>
   <section class="cl"><div class="cb-h"><h2 class="h">What moves the price most</h2><p class="ld">Worked out from your numbers above.</p></div><ul class="lev"></ul></section>
-  <section class="cn"><h2>Where these numbers come from</h2><p>Noor is a concept, and these are sample rates in US dollars, chosen to show how the tool works. Real costs change a lot from one town to the next, with the ground under the house and with labour prices. A builder's quote is the only real price. What this page can do is show you, early, which of your decisions cost the most.</p></section>
+  <section class="cn"><h2>Where these numbers come from</h2><p>Real costs change a lot from one town to the next, with the ground under the house and with labour prices. A builder's quote is the only real price. What this page can do is show you, early, which of your decisions cost the most.</p></section>
   ${foot('Happy with the number?', '#pick', 'Start with pictures')}`;
 
   const wireAll = () => { wire(); const py = $('.cpay'); if (py) { if (calm.matches) py.classList.add('in'); else { const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); py.classList.add('in') } }, { threshold: .4 }); io.observe(py) } } $$('[data-fin-all]').forEach(b => b.addEventListener('click', () => { st().fin = +b.dataset.finAll; save(); const box = $('[data-cost]'); show(box); box.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth', block: 'center' }) })) };

@@ -1,4 +1,4 @@
-/* Habitat sample data. Every listing, owner, agent, price and trend here is made up for the concept.
+/* 
    One schema: { id, kind: home|plot|com, type, mode: sale|rent, city, area, sqft, price, ... }
    Units: 1 marla = 225 sq ft (the size most Lahore societies use), 1 kanal = 20 marla, Karachi homes and plots in square yards. */
 (function () {
@@ -11,7 +11,7 @@
   const CITIES = [
     { id: 'lahore', name: 'Lahore' }, { id: 'karachi', name: 'Karachi' }, { id: 'islamabad', name: 'Islamabad' }];
 
-  /* x,y place the area on the schematic city map (0-100). rate = sale price of a built house per marla, in lakh (sample). */
+  /* x,y place the area on the schematic city map (0-100). rate = sale price of a built house per marla, in lakh. */
   const AREAS = [
     { id: 'gulberg', name: 'Gulberg III', city: 'lahore', x: 52, y: 38, rate: 42, note: 'Central, busy main roads, the canal a few minutes away.', near: ['Liberty market', 'Canal road', 'Hospitals on Main Boulevard'] },
     { id: 'model', name: 'Model Town', city: 'lahore', x: 58, y: 66, rate: 32, note: 'Old trees, wide plots, quiet inner streets and a big central park.', near: ['Model Town park', 'Link road markets', 'Schools on Bank Square'] },

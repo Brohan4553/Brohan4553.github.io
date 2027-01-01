@@ -1,4 +1,4 @@
-// Flowstate sample data. A concept: an online shop builds customer journeys without code.
+// A concept: an online shop builds customer journeys without code.
 const TYPES = {
   trigger: { name: 'Trigger', hint: 'What starts the journey', c: '#3557FF', ports: ['out'], noIn: true },
   wait: { name: 'Wait', hint: 'Pause before the next step', c: '#7C828D', ports: ['out'] },
@@ -31,7 +31,7 @@ const GOODS = {
 /* Time is counted in minutes from Tuesday 00:00. Today is Thursday; it is 11:20. */
 const DAY = 1440, NOW = 2 * DAY + 680, SMS_DOWN = 2 * DAY + 450;
 const at = (d, hm) => d * DAY + +hm.slice(0, 2) * 60 + +hm.slice(3);
-/* Invented customers. start: when they left the cart. The first three are the test customers. */
+/* start: when they left the cart. The first three are the test customers. */
 const CUSTOMERS = [
   { id: 'lena', name: 'Lena Fischer', country: 'DE', orders: 2, opened: false, app: true, phone: true, items: ['vest', 'beanie', 'mug'], start: at(2, '09:40'), test: '19:40' },
   { id: 'tom', name: 'Tom Reid', country: 'UK', orders: 0, opened: false, app: false, phone: true, items: ['socks', 'mug'], start: at(2, '09:31'), test: '14:05' },

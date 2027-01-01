@@ -112,14 +112,14 @@
         <h2 class="cond" data-in>Quick sums.</h2>
         <div class="ht-g">
           <div class="htc" data-in style="--i:0"><h3>Marla to square feet</h3><label class="fl"><span>Marla</span><input type="number" inputmode="decimal" min="0" value="10" data-cm></label><p class="tl-big"><span data-cmo>2,250</span> sq ft</p><small>At 225 sq ft a marla. <a class="lnk" href="#/tools/convert">More units</a></small></div>
-          <div class="htc" data-in style="--i:1"><h3>Monthly instalment</h3><label class="rng"><span>Price</span><b data-ep>PKR 3 crore</b><input type="range" min="5000000" max="100000000" step="500000" value="30000000" data-e></label><p class="tl-big">PKR <span data-eo>0</span></p><small>30% down, 15 years at a sample 13%. <a class="lnk" href="#/tools/loan">Change these</a></small></div>
+          <div class="htc" data-in style="--i:1"><h3>Monthly instalment</h3><label class="rng"><span>Price</span><b data-ep>PKR 3 crore</b><input type="range" min="5000000" max="100000000" step="500000" value="30000000" data-e></label><p class="tl-big">PKR <span data-eo>0</span></p><small>30% down, 15 years at 13%. <a class="lnk" href="#/tools/loan">Change these</a></small></div>
           <a class="htc dark" href="#/tools/build" data-in style="--i:2"><h3>What will it cost to build?</h3><p>Plot size, storeys and finish, and a rough cost with a breakdown.</p><span class="btn b-sun">Work it out</span></a>
         </div>
       </section>
 
       <section class="h-areas2">
         <div class="hf-t"><h2 class="cond" data-in>Know the area first.</h2><a class="btn b-white" href="#/areas">All area guides</a></div>
-        <div class="areas">${['gulberg', 'clifton', 'f7', 'model'].map((id, i) => { const a = D.AREA[id]; const ch = ((a.trend[7] / a.trend[0] - 1) * 100).toFixed(0); return `<a class="arc" href="#/area/${id}" data-in style="--i:${i}"><div class="ar-ph"><img src="img/${a.img}.webp" alt="" loading="lazy"></div><div class="ar-b"><b>${a.name}</b><small>${D.CITIES.find(c => c.id === a.city).name}</small>${spark(a.trend, 200, 44)}<span class="ar-ch">${ch > 0 ? '+' : ''}${ch}% in four years, sample index</span></div></a>`; }).join('')}</div>
+        <div class="areas">${['gulberg', 'clifton', 'f7', 'model'].map((id, i) => { const a = D.AREA[id]; const ch = ((a.trend[7] / a.trend[0] - 1) * 100).toFixed(0); return `<a class="arc" href="#/area/${id}" data-in style="--i:${i}"><div class="ar-ph"><img src="img/${a.img}.webp" alt="" loading="lazy"></div><div class="ar-b"><b>${a.name}</b><small>${D.CITIES.find(c => c.id === a.city).name}</small>${spark(a.trend, 200, 44)}<span class="ar-ch">${ch > 0 ? '+' : ''}${ch}% in four years</span></div></a>`; }).join('')}</div>
       </section>
 
       <section class="h-own" data-in>

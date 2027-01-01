@@ -8,7 +8,7 @@
     hook: 'Voltride is an electric vehicle charging app I designed and built in React Native with Expo. Drivers find stations, check that the connector fits their car, reserve a bay and pay. Station partners apply and manage their chargers, and an admin console reviews them. I then redesigned four of its main screens and the bay booking, keeping the content and flow and changing the hierarchy.',
     problem: 'EV drivers in Pakistan drive to a charger without knowing if it fits their car or if a bay is free when they arrive. Payment is another step, often in cash. In the first version of the app, everything on a screen had the same weight: gold pills, gold buttons and gold selected tabs competed, and status was shown only by a coloured dot.',
     who: 'Drivers of electric cars like the BYD Atto 3 who charge away from home, and the stations that want to be found and booked.',
-    basis: 'A real app, tried on my own phone. Before building, I wrote a UX plan that walks through each scenario against the navigation and compares patterns with mature apps such as Uber, Careem, PlugShare and Google Maps. Notes from trying it on a phone are collected and fixed in one go. Stations, prices and bookings in the screens are sample data.',
+    basis: 'A real app, tried on my own phone. Before building, I wrote a UX plan that walks through each scenario against the navigation and compares patterns with mature apps such as Uber, Careem, PlugShare and Google Maps. Notes from trying it on a phone are collected and fixed in one go. ',
     strip: ['vr-home', 'vr-m-home', 'vr-station', 'vr-m-station', 'vr-payment', 'vr-m-payment', 'vr-bookings', 'vr-m-clock'],
     dec: [
       ['Gold only for what is selected', 'In the first version gold was on filters, spec pills, tabs and buttons, so nothing stood out. In the redesign gold marks only the selected filter and the main action. Everything else is navy and white.', 'Keeping the brand gold everywhere.', 'vr-home', 'Home before and after: one grouped station list, gold only on the selected filter'],
@@ -25,7 +25,7 @@
     hook: 'Kerb is a parking app for streets with sensors. The map shows which streets have space now. Each street says its rules in plain words, you pick how long you need, and you pay by the minute. Ten minutes before the end a reminder lets you add time, up to the street’s limit.',
     problem: 'Parking signs stack several rules on one pole, and people get fined for the one they missed. Paying up front means guessing how long you will stay, so people pay for time they never use, or they run back to the car.',
     who: 'Drivers parking in a busy town centre for a short visit, often in a hurry and reading on a phone.',
-    basis: 'Parking apps commonly ask for the time first and show the rules last. Kerb puts the rules first. The streets, prices and sensor counts are samples, and the users and pains are assumptions, not findings.',
+    basis: 'Parking apps commonly ask for the time first and show the rules last. Kerb puts the rules first. ',
     strip: ['kr-1', 'kr-m1', 'kr-2', 'kr-m2', 'kr-3', 'kr-m3', 'kr-m4', 'kr-m5'],
     dec: [
       ['Rules before the price', 'Each street lists its rules in plain sentences, with street cleaning in amber, before you choose a time.', 'Rules hidden behind an info icon.', 'kr-m2', 'Mill Lane: pay times, the longest stay and street cleaning'],

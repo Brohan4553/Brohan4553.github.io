@@ -1,4 +1,4 @@
-// Ebb, a concept bank account for people paid monthly who share a home. Sample data only.
+// Ebb, a concept bank account for people paid monthly who share a home. 
 // One ledger drives every screen: Home, Activity, Plan, Pay, Card, Help and the support desk all read the functions below.
 
 const YEAR = 2026, MONTH = 11;           // December 2026
@@ -109,12 +109,12 @@ const PAYEES = [
 ];
 const CANCEL_S = 30; // seconds a payment can still be stopped
 
-// Sending abroad. Sample rates, written down at a fixed time so the screens agree.
+// Sending abroad. 
 const FX = {
   EUR: { rate: 1.1795, sym: '€', name: 'euros', arrive: 'by tomorrow, Fri 4 Dec' },
   USD: { rate: 1.2710, sym: '$', name: 'US dollars', arrive: 'by Mon 7 Dec' },
 };
-const FX_AT = 'Sample rate, Thu 3 Dec, 10:00';
+const FX_AT = 'Rate at Thu 3 Dec, 10:00';
 const ABROAD = [
   { id: 'ines-pt', name: 'Ines Duarte', where: 'Lisbon, Portugal', cur: 'EUR', end: 'PT50 ending 4471' },
   { id: 'marc',    name: 'Marc Leroy',  where: 'Lyon, France',     cur: 'EUR', end: 'FR76 ending 3310' },

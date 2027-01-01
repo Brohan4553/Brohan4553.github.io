@@ -1,6 +1,6 @@
 'use strict';
 /* Drop: a plain clothing store where clothes and shoes say which size to take, and a wrong size is swapped before it comes back.
-   Everything is local: the bag, your sizes, orders and swaps live in localStorage. Pieces, stock and cuts are samples. */
+   Everything is local: the bag, your sizes, orders and swaps live in localStorage. */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const eur = n => '€' + Number(n).toLocaleString('en-GB');
@@ -197,7 +197,7 @@ V.checkout = () => { if (!S.bag.length) return `<div class="pg wrap narrow"><h1 
   return `<div class="pg wrap co"><nav class="crumb" aria-label="You are here"><a href="#/" data-bag-open-link>Keep shopping</a></nav><h1 tabindex="-1">Checkout</h1>
   <form class="co-g" data-co novalidate><div class="co-m"><section class="card"><h2 class="h3">Delivery</h2>${f('name', 'Full name', 'text', 'name')}${f('email', 'Email', 'email', 'email', 'For order updates and the swap label')}${f('addr', 'Address', 'text', 'street-address')}<div class="two">${f('city', 'City', 'text', 'address-level2')}${f('post', 'Postcode', 'text', 'postal-code')}</div></section>
     <section class="card"><h2 class="h3">Delivery speed</h2><div class="opts">${[['std', 'Standard, 3 to 5 working days', sub >= 100 ? 'Free' : '€5'], ['next', 'Next working day', '€9']].map(([k, l, c]) => `<label class="opt"><input type="radio" name="how" value="${k}" ${CO.how === k ? 'checked' : ''}><span><b>${l}</b><small>${c}</small></span></label>`).join('')}</div></section>
-    <p class="demo-n2">This is a demo. Placing the order takes no payment and sends nothing.</p></div>
+    <p class="demo-n2"></p></div>
   <aside class="card co-s"><h2 class="h3">Your order</h2><ul class="mini">${S.bag.map(l => { const p = lineP(l); return `<li><span>${esc(p.n)}, ${esc(l.size)}</span><span>${eur(p.price)}</span></li>` }).join('')}</ul><dl class="sum"><div><dt>Pieces</dt><dd>${eur(sub)}</dd></div><div><dt>Delivery</dt><dd>${d ? eur(d) : 'Free'}</dd></div><div class="t"><dt>Total</dt><dd>${eur(sub + d)}</dd></div></dl><button class="btn pr wide" type="submit">Place order, ${eur(sub + d)}</button><p class="note">Free size swaps and returns for 30 days.</p></aside></form></div>${foot()}`;
 };
 const STEPS = [['Paid', 'We have your order.'], ['Packed', 'Checked and folded, with a swap label in the box.'], ['On its way', 'With the courier, tracked to your door.'], ['Delivered', 'Swap a size or send it back within 30 days.']];
@@ -237,7 +237,7 @@ V.help = k => { const h = HELP[k] || HELP.sizes; return `<div class="pg wrap nar
 V.nf = () => `<div class="pg wrap narrow"><h1 tabindex="-1">Not here</h1><p class="ld">That page doesn’t exist, or the piece has gone.</p><a class="btn" href="#/shop/all">Shop everything</a></div>${foot()}`;
 const foot = () => `<footer class="ft"><div class="wrap ft-g"><div class="ft-b"><p class="ft-lg">Drop</p><p>Clothes, shoes and jewellery for women, men and children, with the size to take on clothes and shoes.</p></div>
   ${[['Shop', [['#/shop/women', 'Women'], ['#/shop/men', 'Men'], ['#/shop/kids', 'Children'], ['#/shop/unisex', 'Unisex'], ['#/shop/all', 'Everything']]], ['Help', [['#/help/sizes', 'Size guide'], ['#/help/delivery', 'Delivery'], ['#/help/returns', 'Swaps and returns']]], ['You', [['#/fit', 'Your sizes'], ['#/orders', 'Orders']]]].map(([h, L]) => `<nav aria-label="${h}"><p class="ft-h">${h}</p><ul>${L.map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul></nav>`).join('')}</div>
-  <p class="wrap fine">Drop is a made-up store for a design portfolio. Nothing is for sale, no payment is taken and nothing is sent. Pieces, prices, stock and cuts are samples. Photos from Unsplash, with printed names and logos removed.</p></footer>`;
+  <p class="wrap fine">Photos from Unsplash, with printed names and logos removed.</p></footer>`;
 
 /* ---------- router */
 let cur = null, VT = null;

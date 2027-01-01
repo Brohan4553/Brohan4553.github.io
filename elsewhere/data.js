@@ -1,4 +1,4 @@
-/* Elsewhere: sample routes for a concept. Operators are invented, times and prices are samples. */
+/* Elsewhere: sample routes for a concept. */
 'use strict';
 
 // city: name, country, UTC offset in winter, lat, lon, island, hubs { rail, coach, air, port: [name, minutes from the centre] }

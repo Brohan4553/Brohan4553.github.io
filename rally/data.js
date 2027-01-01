@@ -1,4 +1,4 @@
-/* Rally: sample data for a made-up tennis and padel club in Karachi. Every name, price and booking is a sample. */
+/* */
 (() => {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const COURTS = [

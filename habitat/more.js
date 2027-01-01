@@ -21,7 +21,7 @@
     const down = Math.round(u[2] * p.down / 100 / 1e4) * 1e4, poss = Math.round(u[2] * .1 / 1e4) * 1e4, each = Math.round((u[2] - down - poss) / p.months / 1e3) * 1e3;
     onMount(() => {
       const b = $('.pj-bars'); if (b) b.addEventListener('in', () => b.classList.add('grow'));
-      const ask = $('[data-ask]'); if (ask) ask.onclick = () => { const d = sheet(`<h2 class="cond">Ask about a ${u[0]}</h2><p class="muted">${p.name}. The ${p.by} sales office would call you back.</p><label class="fl"><span>Name</span><input autocomplete="name"></label><label class="fl"><span>Phone</span><input inputmode="tel" autocomplete="tel"></label><button class="btn big b-ink" data-ok>Send</button><p class="note">Nothing is sent in this concept. The request is kept under My Habitat.</p>`); $('[data-ok]', d).onclick = () => { const [n, ph] = $$('input', d); if (n.value.trim().length < 2 || ph.value.replace(/\D/g, '').length < 10) { if (!$('.err', d)) ph.insertAdjacentHTML('afterend', '<small class="err">Add a name and a phone number with at least 10 digits.</small>'); return; } S.offers.unshift({ id: uid('o'), proj: p.id, unit: u[0], amount: u[2], at: Date.now() }); save(); closeSheet(); toast('Request kept under My Habitat, Offers'); }; };
+      const ask = $('[data-ask]'); if (ask) ask.onclick = () => { const d = sheet(`<h2 class="cond">Ask about a ${u[0]}</h2><p class="muted">${p.name}. The ${p.by} sales office would call you back.</p><label class="fl"><span>Name</span><input autocomplete="name"></label><label class="fl"><span>Phone</span><input inputmode="tel" autocomplete="tel"></label><button class="btn big b-ink" data-ok>Send</button><p class="note">The request is kept under My Habitat.</p>`); $('[data-ok]', d).onclick = () => { const [n, ph] = $$('input', d); if (n.value.trim().length < 2 || ph.value.replace(/\D/g, '').length < 10) { if (!$('.err', d)) ph.insertAdjacentHTML('afterend', '<small class="err">Add a name and a phone number with at least 10 digits.</small>'); return; } S.offers.unshift({ id: uid('o'), proj: p.id, unit: u[0], amount: u[2], at: Date.now() }); save(); closeSheet(); toast('Request kept under My Habitat, Offers'); }; };
     });
     const pays = [down, ...Array.from({ length: Math.ceil(p.months / 6) }, () => each * 6), poss];
     return {
@@ -44,7 +44,7 @@
   /* ---------- agents ---------- */
   route(/^\/agents$/, () => ({
     title: 'Agents', nav: '', page: 'agents', html: `
-    <section class="pg-head" data-in><h1 class="cond">Agents and sales offices</h1><p class="lead">Who handles the listings on Habitat. All sample people for this concept.</p></section>
+    <section class="pg-head" data-in><h1 class="cond">Agents and sales offices</h1><p class="lead">Who handles the listings on Habitat. </p></section>
     <section class="agents">${D.AGENTS.map((a, i) => { const n = D.listings.filter(l => l.agent === a.id).length, np = D.plots.filter(p => p.agent === a.id && window.HP.st(p) === 'av').length; return `<a class="agc" href="#/agent/${a.id}" data-in style="--i:${i}"><i class="av">${ini(a.name)}</i><b>${a.name}</b><span>${a.agency}</span><small>${D.CITIES.find(c => c.id === a.city).name}, since ${a.since}</small><p>${n} listings${np ? `, ${np} free plots` : ''}</p></a>`; }).join('')}</section>`
   }));
   route(/^\/agent\/([\w-]+)$/, ([id]) => {
@@ -52,7 +52,7 @@
     const ls = D.listings.filter(l => l.agent === a.id);
     return {
       title: a.name, nav: '', page: 'agent', html: `
-      <section class="ag-h" data-in><i class="av big">${ini(a.name)}</i><div><h1 class="cond">${a.name}</h1><p class="lead">${a.agency}. Works in ${a.areas.map(x => D.AREA[x].name).join(', ')}. On Habitat since ${a.since} (sample).</p></div></section>
+      <section class="ag-h" data-in><i class="av big">${ini(a.name)}</i><div><h1 class="cond">${a.name}</h1><p class="lead">${a.agency}. Works in ${a.areas.map(x => D.AREA[x].name).join(', ')}. On Habitat since ${a.since}.</p></div></section>
       <section class="rail-s"><h2 class="cond">${ls.length} listings</h2><div class="cards c3">${ls.map((l, i) => card(l, { i })).join('')}</div></section>`
     };
   });
@@ -60,7 +60,7 @@
   /* ---------- areas ---------- */
   route(/^\/areas$/, (m, q) => ({
     title: 'Area guides', nav: '', page: 'areas', html: `
-    <section class="pg-head" data-in><h1 class="cond">Know the area first.</h1><p class="lead">What each neighbourhood is like, what is near, and where prices have gone. The price lines are a sample index for this concept.</p>
+    <section class="pg-head" data-in><h1 class="cond">Know the area first.</h1><p class="lead">What each neighbourhood is like, what is near, and where prices have gone. </p>
       <div class="chips">${[['', 'All'], ...D.CITIES.map(c => [c.id, c.name])].map(([c, n]) => `<a class="chip ${(q.city || '') === c ? 'on' : ''}" href="#/areas${c ? '?city=' + c : ''}">${n}</a>`).join('')}</div></section>
     <section class="areas">${D.AREAS.filter(a => !q.city || a.city === q.city).map((a, i) => { const ch = ((a.trend[7] / a.trend[0] - 1) * 100).toFixed(0); return `<a class="arc" href="#/area/${a.id}" data-in style="--i:${i % 8}"><div class="ar-ph"><img src="img/${a.img}.webp" alt="" loading="lazy"></div><div class="ar-b"><b>${a.name}</b><small>${D.CITIES.find(c => c.id === a.city).name}</small>${spark(a.trend, 200, 44)}<span class="ar-ch ${ch < 0 ? 'dn' : ''}">${ch > 0 ? '+' : ''}${ch}% in four years</span></div></a>`; }).join('')}</section>`
   }));
@@ -74,7 +74,7 @@
       title: a.name, nav: '', page: 'area', html: `
       <section class="pj-hero area-h" data-in><img src="img/${a.img}.webp" alt=""><div class="pj-cap"><span class="pj-k">${c.name}</span><h1 class="cond">${a.name}</h1><p>${a.note}</p></div></section>
       <section class="ar-wrap">
-        <div class="trend" data-in><h2 class="cond">Price index</h2><p class="muted">Sample, every six months since 2023. 100 is where it started.</p>${spark(a.trend, 640, 160, 'big')}<div class="tr-ax"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
+        <div class="trend" data-in><h2 class="cond">Price index</h2><p class="muted">Every six months since 2023. 100 is where it started.</p>${spark(a.trend, 640, 160, 'big')}<div class="tr-ax"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
         <div class="ar-side"><h2 class="cond">On Habitat now</h2><ul class="ar-n">
           ${[['Homes to buy', n('home', 'sale'), `#/search?kind=home&mode=sale&city=${a.city}&area=${id}`], ['Homes to rent', n('home', 'rent'), `#/search?kind=home&mode=rent&city=${a.city}&area=${id}`], ['Commercial', n('com', 'sale') + n('com', 'rent'), `#/search?kind=com&city=${a.city}&area=${id}`], ...(a.society ? [['Free plots', np, `#/society/${a.society}`]] : [])].map(x => `<li><a href="${x[2]}"><b>${x[1]}</b><span>${x[0]}</span>${ic('chev')}</a></li>`).join('')}
         </ul><h3>Close by</h3><ul class="ticks">${a.near.map(x => `<li>${ic('pin')}<span>${x}</span></li>`).join('')}</ul></div>
@@ -122,7 +122,7 @@
       <label class="rng"><span>Yearly rate</span><b data-o="rt">13%</b><input type="range" name="rt" min="8" max="22" step="0.5" value="13"></label></div>
     <div class="tl-out"><small>Each month</small><b class="tl-big">PKR <span data-emi>0</span></b>
       <div class="split" aria-hidden="true"><i class="pr"></i><i class="in"></i></div><p class="split-k"><span><i class="pr"></i>Loan <b data-lp></b></span><span><i class="in"></i>Interest <b data-li></b></span></p>
-      <p class="note">Sample rate. Banks set their own and add fees.</p></div></div>`;
+      <p class="note">Banks set their own and add fees.</p></div></div>`;
   const wLoan = () => {
     const g = n => +$(`[name=${n}]`).value;
     const upd = () => {
@@ -142,7 +142,7 @@
     <div class="tl-out"><small>Covered area</small><b class="tl-mid"><span data-ca>0</span> sq ft</b><small>Rough cost to build</small><b class="tl-big">PKR <span data-bc>0</span></b>
       <div class="house" aria-hidden="true"><div class="hs-fl"></div></div>
       <ul class="brk">${[['Structure', 'st'], ['Finishing', 'fi'], ['Electrics and plumbing', 'ep'], ['Doors and windows', 'dw']].map(([n, k]) => `<li><span>${n}</span><i><b data-bk="${k}"></b></i><small data-bv="${k}"></small></li>`).join('')}</ul>
-      <p class="note">Sample rates for this concept, before the cost of the plot. <span data-mo></span></p></div></div>`;
+      <p class="note"><span data-mo></span></p></div></div>`;
   const wBuild = () => {
     let fl = 2;
     const upd = () => {

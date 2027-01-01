@@ -41,7 +41,7 @@
   route(/^\/hours$/, () => {
     const w = wallet(), nf = nextFirst(), P = w.P;
     onMount(() => { const n = $('[data-hn]'); if (n) count(n, w.total, w.total % 1 ? 1 : 0, 1000);
-      $$('[data-buy]').forEach(b => b.onclick = () => { const k = D.PACKS.find(x => x.id === b.dataset.buy); const d2 = sheet(`<h2 class="r-h2 sm">${k.h} hours</h2><p class="r-lead">${money(k.price)}, ${money(k.price / k.h)} an hour. Pack hours never lapse and are used after your plan hours.</p><p class="r-muted">Nothing is charged in this concept.</p><button class="r-btn big r-b-amber wide" data-bok>Add ${k.h} hours</button>`);
+      $$('[data-buy]').forEach(b => b.onclick = () => { const k = D.PACKS.find(x => x.id === b.dataset.buy); const d2 = sheet(`<h2 class="r-h2 sm">${k.h} hours</h2><p class="r-lead">${money(k.price)}, ${money(k.price / k.h)} an hour. Pack hours never lapse and are used after your plan hours.</p><p class="r-muted"></p><button class="r-btn big r-b-amber wide" data-bok>Add ${k.h} hours</button>`);
         $('[data-bok]', d2).onclick = () => { S.packs += k.h; S.buys.unshift({ id: uid('p'), k: k.id, at: Date.now() }); S.log.unshift({ at: Date.now(), txt: `Bought ${k.h} hours`, h: k.h, money: k.price }); save(); closeSheet(); window.RB.render(); toast(`${k.h} hours added`); }; }); });
     return { title: 'Your hours', nav: 'hours', html: `
       <section class="hr r-wrap">
@@ -62,7 +62,7 @@
 
   /* ---------- plans ---------- */
   route(/^\/plans$/, () => {
-    onMount(() => { $$('[data-plan]').forEach(b => b.onclick = () => { const p = D.PLANS.find(x => x.id === b.dataset.plan); const d2 = sheet(`<h2 class="r-h2 sm">Switch to ${p.n}</h2><p class="r-lead">${money(p.fee)} a month from ${dateTxt(nextFirst(), { day: 'numeric', month: 'long' })}. Hours you have now stay yours.</p><p class="r-muted">Nothing is charged in this concept.</p><button class="r-btn big r-b-amber wide" data-pok>Switch plan</button>`);
+    onMount(() => { $$('[data-plan]').forEach(b => b.onclick = () => { const p = D.PLANS.find(x => x.id === b.dataset.plan); const d2 = sheet(`<h2 class="r-h2 sm">Switch to ${p.n}</h2><p class="r-lead">${money(p.fee)} a month from ${dateTxt(nextFirst(), { day: 'numeric', month: 'long' })}. Hours you have now stay yours.</p><p class="r-muted"></p><button class="r-btn big r-b-amber wide" data-pok>Switch plan</button>`);
       $('[data-pok]', d2).onclick = () => { const old = S.plan; S.plan = p.id; save(); closeSheet(); window.RB.render(); toast(`You're on ${p.n} from the 1st`, () => { S.plan = old; save(); window.RB.render(); }); }; }); });
     const rows = [['Monthly fee', p => money(p.fee)], ['Hours each month', p => String(p.h)], ['Peak times', p => p.peak ? 'Included' : 'Not included'], ['Book ahead', p => p.id === 'day' ? '7 days' : '14 days'], ['Unused hours', () => 'Up to 8 roll over'], ['People', p => p.id === 'fam' ? 'Up to 4 at one address' : 'Just you']];
     return { title: 'Plans and packs', nav: 'plans', html: `

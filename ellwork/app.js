@@ -669,7 +669,7 @@ PAGES.checkout = () => {
         </div>
       </div>
       <button class="btn wide" type="submit">Place demo order</button>
-      <p class="note center">A demo. No payment is taken and nothing is sent.</p>
+      <p class="note center"></p>
     </form>
     <aside class="side panel" data-co-sum>${coSum(items, d.speed)}</aside>
   </div></div><div class="gap"></div>`;
@@ -703,7 +703,7 @@ PAGES.order = (id) => {
 PAGES.sell = () => {
   const d = sess.get('sell', { step: 0 });
   const s = d.step || 0;
-  if (s === 4) return `<div class="wrap narrow"><div class="ph"><h1 class="h1">Sent.</h1><p class="lede">We reply within two working days with an offer or a no. If you accept, we email a prepaid label and pay you once the piece is checked.</p></div><div class="acts"><button class="btn" type="button" data-sell-new>Sell another piece</button><a class="btn ghost" href="#/shop">Shop the archive</a></div><p class="note">A demo: nothing was sent.</p></div><div class="gap"></div>`;
+  if (s === 4) return `<div class="wrap narrow"><div class="ph"><h1 class="h1">Sent.</h1><p class="lede">We reply within two working days with an offer or a no. If you accept, we email a prepaid label and pay you once the piece is checked.</p></div><div class="acts"><button class="btn" type="button" data-sell-new>Sell another piece</button><a class="btn ghost" href="#/shop">Shop the archive</a></div><p class="note"></p></div><div class="gap"></div>`;
   const head = `<div class="ph"><h1 class="h1">Sell to us</h1><p class="lede">We buy pieces from the ${nw(LABELS.length)} labels we stock. Tell us about yours and we reply within two working days with an offer or a no.</p></div><div class="prog" aria-hidden="true">${[0, 1, 2, 3].map(i => `<span class="${i <= s ? 'on' : ''}"></span>`).join('')}</div><p class="note step-of">Step ${s + 1} of 4</p>`;
   let body = '';
   if (s === 0) body = `<div class="form">
@@ -714,7 +714,7 @@ PAGES.sell = () => {
   if (s === 1) body = `<div class="form"><div class="field"><span class="lbl">How worn is it?</span><div class="opts">${[['A', 'No marks you would notice'], ['B', 'Light wear you can point to'], ['C', 'Clear wear, still sound']].map(([g, t]) => `<label class="opt"><input type="radio" name="grade" value="${g}" ${d.grade === g ? 'checked' : ''}><span><b>Grade ${g}</b><small>${t}</small></span></label>`).join('')}</div><span class="err" data-err="grade"></span></div>
       <div class="field"><label for="s-marks">Any marks, repairs or changes?</label><textarea class="ta" id="s-marks" name="marks" placeholder="For example a small repair at the left pocket">${esc(d.marks || '')}</textarea></div></div>`;
   if (s === 2) { const g = groupOf(d.type) || 'top', G = GROUPS[g]; const bagLike = !groupOf(d.type); body = `<div class="form">${bagLike ? `<p class="note">For ${typeName(d.type).toLowerCase()}, width, height and depth are enough.</p><div class="fields">${['w', 'h', 'd'].map((k, i) => `<div class="field"><label for="s-${k}">${['Width', 'Height', 'Depth'][i]}</label><div class="inp"><input id="s-${k}" name="${k}" type="number" inputmode="decimal" value="${d[k] || ''}"><span>cm</span></div></div>`).join('')}</div>` : `<p class="note">Lay it flat and measure in centimetres. Rough is fine; we measure again when it arrives.</p><div class="fields">${G.keys.map(([k, n, hint]) => `<div class="field"><label for="s-${k}">${n}</label><div class="inp"><input id="s-${k}" name="${k}" type="number" inputmode="decimal" value="${d[k] || ''}"><span>cm</span></div><small>${hint}</small></div>`).join('')}</div>`}
-      <div class="field"><span class="lbl">Photos</span><small>Front, back, the label and any marks. They stay in your browser in this demo.</small><div class="photos" data-photos></div><span class="btn ghost file-btn">Add photos<input type="file" accept="image/*" multiple data-files aria-label="Add photos"></span></div></div>`; }
+      <div class="field"><span class="lbl">Photos</span><small>Front, back, the label and any marks. </small><div class="photos" data-photos></div><span class="btn ghost file-btn">Add photos<input type="file" accept="image/*" multiple data-files aria-label="Add photos"></span></div></div>`; }
   if (s === 3) { const l = L(d.label); body = `<div class="form"><div class="panel"><h2 class="h3">Check and send</h2><table class="mtab plain"><tbody><tr><th>Label</th><td>${l ? esc(l.name) : 'Another label'}</td></tr><tr><th>Piece</th><td>${esc(typeName(d.type))}${d.season ? ', ' + esc(d.season) : ''}</td></tr><tr><th>Your grade</th><td>Grade ${esc(d.grade)}</td></tr><tr><th>Photos</th><td>${(d.photos || 0)} added</td></tr></tbody></table></div>${d.label === 'other' ? '<p class="note">We only buy from the eight labels we stock, so this one will likely be a no. You can still send it.</p>' : ''}</div>`; }
   return `<div class="wrap narrow">${head}<form data-sell novalidate>${body}<div class="acts">${s > 0 ? '<button class="btn ghost" type="button" data-sell-back>Back</button>' : ''}<button class="btn" type="submit">${s === 3 ? 'Send for an offer' : 'Continue'}</button></div></form></div><div class="gap"></div>`;
 };
