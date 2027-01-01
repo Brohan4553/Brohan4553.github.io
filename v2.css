@@ -684,3 +684,27 @@ body { background: var(--bg); color: var(--tx) }
 .xp { padding-top: 0 }
 .fn { grid-template-columns: 2fr 1fr 1fr 1fr } @media (max-width: 760px) { .fn { grid-template-columns: 1fr 1fr } .fn > p { grid-column: 1 / -1 } }
 .mail a.btn { font-size: 15px; font-weight: 600; letter-spacing: 0; line-height: 1.2 }
+
+/* hero7: no signature; room for the full stop; a soft glow, a faint dot grid and one sheen across the letters */
+.vd-sig { display: none }
+.vd-l { padding: 0 .1em .08em; margin: 0 -.1em -.08em;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.7) 50%, rgba(255,255,255,0) 58%),
+    linear-gradient(100deg, #7fe0b0 0%, #3fb6a8 24%, #5c8dff 52%, #a7c4ff 70%, #f0b85a 100%);
+  background-size: 160px 160px, 300% 100%, 200% 100%; background-repeat: repeat, no-repeat, no-repeat; background-position: 0 0, 130% 0, 0 0;
+  -webkit-background-clip: text; background-clip: text;
+  animation: vd-in 1s var(--e) both, vd-sheen 1.8s 1.1s cubic-bezier(.65, 0, .35, 1) both, vd-sh2 14s ease-in-out infinite alternate }
+.vd-l:nth-child(2) { animation-delay: .1s, 1.25s, 0s }
+@keyframes vd-sheen { from { background-position: 0 0, 130% 0, 0 0 } to { background-position: 0 0, -30% 0, 0 0 } }
+@keyframes vd-sh2 { to { background-position: 0 0, -30% 0, 100% 0 } }
+.vd-w::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 52%; width: 120%; height: 90%; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(76, 130, 255, .28), rgba(63, 182, 168, .12) 55%, rgba(0, 0, 0, 0)); animation: vd-glow 7s ease-in-out infinite alternate; pointer-events: none }
+@keyframes vd-glow { from { opacity: .7; scale: .94 } to { opacity: 1; scale: 1.04 } }
+.vd-bg::before { content: ''; position: absolute; inset: 0; z-index: 1; background-image: radial-gradient(rgba(200, 215, 255, .16) 1px, transparent 1.4px); background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(60% 55% at 50% 48%, #000 0%, rgba(0,0,0,.35) 55%, transparent 85%); mask-image: radial-gradient(60% 55% at 50% 48%, #000 0%, rgba(0,0,0,.35) 55%, transparent 85%) }
+.vd-tag b { animation: vd-dot 2.4s ease-in-out infinite }
+@keyframes vd-dot { 50% { box-shadow: 0 0 0 7px rgba(61, 220, 151, 0) } }
+.vd-k i { transform-origin: right; animation: vd-rule .7s .2s var(--e) both }
+@keyframes vd-rule { from { transform: scaleX(0) } }
+@media (prefers-reduced-motion: reduce) { .vd-l { animation: none } .vd-w::before, .vd-tag b, .vd-k i { animation: none } }

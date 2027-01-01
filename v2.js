@@ -101,7 +101,7 @@ const WALL = () => { const L = WORK.filter(w => !['wellnest', 'voltway', 'moneta
   return `<div class="wall" aria-label="All ${L.length} projects"><div class="wall-p">${rows.map((r, i) => `<div class="wr" style="--d:${i % 2 ? 'reverse' : 'normal'};--s:${70 + i * 12}s"><div class="wtk">${r.map(tile).join('')}${r.map(tile).join('').replaceAll('<a class="wt"', '<a class="wt" aria-hidden="true" tabindex="-1"')}</div></div>`).join('')}</div></div>` };
 const HV = (location.search.match(/hero=(a|b|c|d|old)/) || [])[1] || 'd';
 const HERO_D = () => `<section class="st0 vd" aria-labelledby="hero-h"><div class="vc-bg vd-bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><div class="vd-in wrap">
-    <h1 id="hero-h" tabindex="-1" class="vd-h"><span class="vd-k"><i aria-hidden="true"></i>Designing your</span><span class="vd-w"><span class="vd-l">next</span><span class="vd-l">product.</span><span class="vd-sig" aria-hidden="true">Burhan</span><span class="vd-tag"><b aria-hidden="true"></b>with Burhan.</span></span></h1>
+    <h1 id="hero-h" tabindex="-1" class="vd-h"><span class="vd-k"><i aria-hidden="true"></i>Designing your</span><span class="vd-w"><span class="vd-l">next</span><span class="vd-l">product.</span><span class="vd-tag"><b aria-hidden="true"></b>with Burhan.</span></span></h1>
     <p class="vd-lead">I’m Muhammad Burhan, a UI/UX designer. I design apps and websites that feel simple to use, from the first requirements to a working build.</p>
     <div class="acts vd-acts"><a class="btn pr" href="#work-s">See the work</a><a class="btn" href="#contact">Email me</a></div>
   </div></section>`;
