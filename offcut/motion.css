@@ -1,0 +1,15 @@
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mxRise { from { opacity: 0; transform: translateY(14px) } }
+  @keyframes mxPop { from { opacity: 0; transform: scale(.85) } }
+  @keyframes mxShake { 20%, 60% { transform: translateX(-5px) } 40%, 80% { transform: translateX(5px) } }
+
+  /* Offcut: the plate photo settles, rows slide in from the side, numbers and chips pop */
+  .mx-in .pic img { animation: mxSettle 1.2s cubic-bezier(.23, 1, .32, 1) both }
+  @keyframes mxSettle { from { transform: scale(1.12) rotate(-3deg); opacity: .4 } }
+  .mx-in .row, .mx-in .li { animation: mxSide .5s cubic-bezier(.23, 1, .32, 1) both } .mx-in .row:nth-child(2), .mx-in .li:nth-child(2) { animation-delay: .06s } .mx-in .row:nth-child(3), .mx-in .li:nth-child(3) { animation-delay: .12s } .mx-in .row:nth-child(n+4), .mx-in .li:nth-child(n+4) { animation-delay: .18s }
+  @keyframes mxSide { from { opacity: 0; transform: translateX(-16px) } }
+  .mx-in .num { animation: mxPop .5s .2s cubic-bezier(.34, 1.56, .64, 1) both }
+  .mx-in .chip { animation: mxPop .4s .25s cubic-bezier(.34, 1.56, .64, 1) both }
+  .b, .bt, .rb { transition: transform .12s ease } .b:active, .bt:active, .rb:active { transform: scale(.96) }
+}
