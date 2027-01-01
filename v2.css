@@ -618,3 +618,20 @@ body { background: var(--bg); color: var(--tx) }
 .vb-ph { width: min(27vw, 340px, calc((100svh - 200px) * .462)) }
 @media (max-width: 899px) { .va-h { font-size: clamp(60px, 18vw, 140px) } .vb-f { order: 0; margin-top: 8px } .vb-ph { width: min(60vw, 260px) } }
 @media (prefers-reduced-motion: reduce) { .va-h { animation: none } }
+
+/* hero5: no phone; soft light in blue, teal and amber drifts behind the words */
+.st0.vc { isolation: isolate }
+.vc-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; translate: var(--mx, 0) var(--my, 0); transition: translate 1.2s var(--e);
+  background: radial-gradient(120% 90% at 50% 110%, rgba(10, 12, 16, 0) 40%, #0b0d10 85%) }
+.vc-bg i { position: absolute; border-radius: 50%; opacity: .55 }
+.vc-bg .g1 { width: 78vmax; height: 78vmax; left: -18vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(47, 107, 255, .9), rgba(47, 107, 255, 0)); animation: vc-a 22s ease-in-out infinite alternate }
+.vc-bg .g2 { width: 64vmax; height: 64vmax; right: -20vmax; top: -8vmax; background: radial-gradient(closest-side, rgba(22, 170, 140, .85), rgba(22, 170, 140, 0)); animation: vc-b 26s ease-in-out infinite alternate }
+.vc-bg .g3 { width: 56vmax; height: 56vmax; left: 20vmax; bottom: -34vmax; background: radial-gradient(closest-side, rgba(232, 160, 40, .6), rgba(232, 160, 40, 0)); animation: vc-c 30s ease-in-out infinite alternate }
+.vc-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 13, 16, .15), rgba(11, 13, 16, .55) 70%, #0b0d10) }
+@keyframes vc-a { to { transform: translate(14vmax, 10vmax) scale(1.12) } }
+@keyframes vc-b { to { transform: translate(-16vmax, 12vmax) scale(.9) } }
+@keyframes vc-c { to { transform: translate(-12vmax, -14vmax) scale(1.15) } }
+.vc .st0-in { z-index: 2 }
+@media (min-width: 900px) { .vc .st0-h { font-size: clamp(76px, min(14vw, 24svh), 240px); max-width: none } .vc .st0-h .ln:nth-child(2) { padding-left: 12vw } .vc .st0-b { margin-left: auto; margin-right: 4vw } }
+@media (prefers-reduced-motion: reduce) { .vc-bg i { animation: none } .vc-bg { transition: none } }
+.vc-bg i { opacity: .68 } .vc-bg .g3 { background: radial-gradient(closest-side, rgba(232, 160, 40, .75), rgba(232, 160, 40, 0)); bottom: -26vmax }
