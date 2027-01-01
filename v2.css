@@ -365,23 +365,26 @@ body { background: var(--bg); color: var(--tx) }
 @keyframes inR { from { opacity: 0; transform: translateX(-10px) } }
 @media (prefers-reduced-motion: no-preference) { .av img { animation: avIn .9s .1s cubic-bezier(.34, 1.56, .64, 1) both } .intro p { animation: inR .7s .3s var(--e) both } }
 
-/* header (1 Jan, big photo): the portrait fills the right side of the header and runs off the edge; words on the left */
-.hero { min-height: max(640px, 92svh); padding-top: 112px }
-.hero-t { display: grid; grid-template-columns: minmax(0, 1fr); align-content: end }
-.hero-t > :not(.pic) { max-width: calc(54vw - var(--p, 24px) - 24px) }
-.pic { position: absolute; z-index: -1; top: 72px; right: 0; bottom: 0; width: 44vw; margin: 0; overflow: hidden; border-radius: 32px 0 0 32px; background: #9ACD1E }
-.pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; transform: scale(1.06); transition: transform 1.1s cubic-bezier(.23, 1, .32, 1) }
-.hero h1 { font-size: min(clamp(46px, 7vw, 120px), 15svh) }
-.hero-b { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 20px }
-.hero .lead { max-width: 44ch }
-@keyframes picIn { from { clip-path: inset(0 0 0 100% round 32px 0 0 32px) } to { clip-path: inset(0 0 0 0 round 32px 0 0 32px) } }
-@keyframes picImg { from { transform: scale(1.2) } }
-@media (prefers-reduced-motion: no-preference) { .pic { animation: picIn 1.1s .1s cubic-bezier(.77, 0, .175, 1) both } .pic img { animation: picImg 1.8s .1s cubic-bezier(.23, 1, .32, 1) both } }
+/* header (1 Jan, after research): words lead, a round sticker-style photo beside the headline, modest size */
+.hero { min-height: 0; padding-top: clamp(120px, 18svh, 200px) }
+.hero-t { display: grid; grid-template-columns: minmax(0, max-content) auto; justify-content: start; column-gap: clamp(28px, 4vw, 64px); align-items: center }
+.hero-t > :not(.pic) { grid-column: 1 }
+.pic { grid-column: 2; grid-row: 1 / span 2; margin: 0; width: clamp(190px, 19vw, 280px); aspect-ratio: 1; rotate: -4deg;
+  transition: rotate .8s cubic-bezier(.34, 1.56, .64, 1), transform .5s cubic-bezier(.34, 1.56, .64, 1) }
+.pic img { width: 100%; height: 100%; border-radius: 50%; display: block; box-shadow: 0 0 0 6px #fff, 0 18px 40px -18px rgba(18, 20, 22, .45) }
+@media (hover: hover) and (pointer: fine) { .pic:hover { transform: scale(1.05) } }
+.hero h1 { font-size: min(clamp(46px, 7vw, 112px), 16svh) }
+.hero-b { flex-direction: row; align-items: flex-end; justify-content: space-between }
+.hero .lead { max-width: 52ch }
+@keyframes picIn { from { opacity: 0; transform: scale(.7); rotate: -24deg } }
+@media (prefers-reduced-motion: no-preference) { .pic { animation: picIn 1s .2s cubic-bezier(.34, 1.56, .64, 1) both } }
 @media (prefers-reduced-motion: reduce) { .pic { animation: fade .6s both } }
 @keyframes fade { from { opacity: 0 } }
 @media (max-width: 760px) {
-  .hero { min-height: 0; padding-top: 96px }
-  .hero-t > :not(.pic) { max-width: none }
-  .pic { position: relative; z-index: 0; inset: auto; order: 9; width: auto; margin: 32px calc(-1 * var(--p, 20px)) 0 0; aspect-ratio: 1 / 1.05; border-radius: 28px 0 0 28px }
+  .hero { padding-top: 100px }
+  .hero-t { grid-template-columns: 1fr }
+  .pic { grid-column: 1; grid-row: auto; order: -1; width: 112px; margin: 0 0 18px 4px }
+  .pic img { box-shadow: 0 0 0 4px #fff, 0 10px 24px -12px rgba(18, 20, 22, .45) }
   .hero h1 { font-size: clamp(44px, 13vw, 72px) }
+  .hero-b { flex-direction: column; align-items: flex-start }
 }

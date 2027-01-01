@@ -79,7 +79,7 @@ const DOES = ['Product design', 'Online shops', 'Booking flows', 'Mobile apps', 
 V.home = () => `<section class="hero" aria-labelledby="hero-h">
   <div class="hx" aria-hidden="true"><i class="hx-a"></i><i class="hx-b"></i><i class="hx-s"></i></div>
   <div class="hero-t wrap">
-    <figure class="pic"><img src="img/me-card.webp" alt="Portrait of Muhammad Burhan" width="800" height="811" fetchpriority="high"></figure>
+    <figure class="pic"><img src="img/me.webp" alt="Portrait of Muhammad Burhan" width="800" height="800" fetchpriority="high"></figure>
     <div class="intro"><p><b>Muhammad Burhan</b><span class="st"><i></i>Open to freelance and full-time work</span></p></div>
     <h1 id="hero-h" tabindex="-1" aria-label="Product designer and builder."><span class="ln"><span class="w"><span style="--d:0"><i class="ch">P</i><i class="ch">r</i><i class="ch">o</i><i class="ch">d</i><i class="ch">u</i><i class="ch">c</i><i class="ch">t</i></span></span> <span class="w"><span style="--d:1"><i class="ch">d</i><i class="ch">e</i><i class="ch">s</i><i class="ch">i</i><i class="ch">g</i><i class="ch">n</i><i class="ch">e</i><i class="ch">r</i></span></span></span> <span class="ln"><span class="w"><span style="--d:2"><i class="ch">a</i><i class="ch">n</i><i class="ch">d</i></span></span> <span class="w"><span style="--d:3"><i class="ch">b</i><i class="ch">u</i><i class="ch">i</i><i class="ch">l</i><i class="ch">d</i><i class="ch">e</i><i class="ch">r</i><i class="ch">.</i></span></span></span></h1>
     <div class="hero-b"><p class="lead">I design web and mobile products from the first question to a working build, and use AI-assisted development to build what I design.</p><div class="acts"><a class="btn pr" href="#work-s">See the work</a><a class="btn" href="#contact">Email me</a></div></div>
@@ -138,10 +138,10 @@ function galDraw(box, dir = 0) { const G = GAL[box.dataset.gal], f = +box.datase
 const HeroFx = (() => { let q = 0, x = 0, y = 0, hx, sp, tl, chs = [];
   const draw = () => { q = 0; if (!hx?.isConnected) return; const r = hx.getBoundingClientRect(); sp.style.transform = `translate(${x - r.left}px, ${y - r.top}px)`;
     for (const c of chs) { const b = c.getBoundingClientRect(), d = Math.hypot(x - b.left - b.width / 2, y - b.top - b.height / 2), k = Math.max(0, 1 - d / 260); c.style.fontWeight = Math.round(560 + k * 240); c.style.transform = `translateY(${(-k * 6).toFixed(1)}px)` }
-    if (tl) { const b = tl.getBoundingClientRect(), dx = Math.max(-1, Math.min(1, (x - b.left - b.width / 2) / (innerWidth / 2))), dy = Math.max(-1, Math.min(1, (y - b.top - b.height / 2) / (innerHeight / 2))); tl.style.transform = `scale(1.06) translate(${(-dx * 12).toFixed(1)}px, ${(-dy * 9).toFixed(1)}px)` } };
+    if (tl) { const b = tl.getBoundingClientRect(), dx = Math.max(-1, Math.min(1, (x - b.left - b.width / 2) / (innerWidth / 2))), dy = Math.max(-1, Math.min(1, (y - b.top - b.height / 2) / (innerHeight / 2))); tl.style.rotate = `${(-4 + dx * 6).toFixed(2)}deg` } };
   const mv = e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; hx?.classList.add('on'); q ||= requestAnimationFrame(draw) };
   addEventListener('pointermove', mv, { passive: true });
-  return { on(root) { hx = $('.hx', root); sp = hx && $('.hx-s', hx); const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; tl = calm ? null : $('.pic img', root); chs = calm ? [] : [...root.querySelectorAll('.hero .ch')]; } } })();
+  return { on(root) { hx = $('.hx', root); sp = hx && $('.hx-s', hx); const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; tl = calm ? null : $('.pic', root); chs = calm ? [] : [...root.querySelectorAll('.hero .ch')]; } } })();
 const Rail = (() => { let rail = null, q = false, ro = null;
   const draw = () => { q = false; if (!rail || !rail.isConnected) return; const r = rail.getBoundingClientRect(), max = rail.scrollWidth - rail.clientWidth, cards = rail.children; let first = null;
     for (const li of cards) { const b = li.getBoundingClientRect(); if (b.right < r.left - 40 || b.left > r.right + 40) continue; if (!first && b.right > r.left + b.width * .5) first = li;
