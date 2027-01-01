@@ -116,7 +116,7 @@ V.work = () => { const g = GROUPS.find(x => x[0] === WF), list = g[2] ? WORK.fil
 V.study = w => { const c = CASE[w.id], J = JOURN[w.id] || [], nx = WORK[(WORK.indexOf(w) + 1) % N];
   const S = [['s-overview', 'Overview'], ['s-problem', 'The problem'], ['s-who', 'Who it is for'], ['s-flow', 'The user flow'], ['s-ia', 'How it is organised'], ...J.map((j, i) => [`s-j${i}`, j[0]]), ['s-decisions', 'Decisions'], ['s-system', 'Design system'], ...(c.wire ? [['s-structure', 'Structure first']] : []), ['s-outcome', 'Outcome'], ['s-next', 'What I would test next']];
   const cut = (t, n) => { const p = String(t || '').split(/(?<=[.!?”])\s+(?=[A-Z“"])/); return p.slice(0, n).join(' ') };
-  const DEC = w.dec.slice(0, 5);
+  const DEC = w.real ? w.dec : w.dec.slice(0, 5);
   const sec = (id, t, body, x = '') => `<section class="cs-s ${x}" id="${id}" aria-labelledby="${id}-h"><h2 id="${id}-h">${t}</h2>${body}</section>`;
   return `<article class="cs" style="--c:${w.c};--ac:${c.tx || '#fff'}">
   <div class="cs-o" data-v="${WORK.indexOf(w) % 3}"><header class="cs-h wrap"><a class="bk" href="#work">${IC.l} All work</a>${tags(w)}<h1 tabindex="-1">${w.name}</h1><p class="lead">${w.line}</p><div class="acts"><a class="btn pr" href="${build(w)}">${w.open}</a>${J.length ? '<a class="btn" href="#s-j0" data-to="s-j0">See the journeys</a>' : ''}</div></header>
@@ -133,7 +133,7 @@ V.study = w => { const c = CASE[w.id], J = JOURN[w.id] || [], nx = WORK[(WORK.in
   ${sec('s-decisions', 'Decisions, and what they cost', DEC.map(([h, t, no, i, alt, cost]) => `<div class="dc"><div class="dc-im ${mob(i) ? 'm' : ''}">${im(i, alt)}</div><div><h3>${h}</h3><p>${cut(t, 2)}</p>${no ? `<p class="aux"><b>Not chosen</b> ${no}</p>` : ''}${cost ? `<p class="aux"><b>What it costs</b> ${cost}</p>` : ''}</div></div>`).join(''))}
   ${sec('s-system', 'Design system', `<ul class="pal">${c.sys.colors.map(([h, n]) => `<li><i style="background:${h}"></i><b>${n}</b><span>${h}</span></li>`).join('')}</ul><div class="typ">${c.sys.fonts.map(([f, , use]) => `<div class="ty"><span class="aa" style="font-family:'${f}'">Aa</span><div><b>${f}</b><p>${use}</p><p class="abc" style="font-family:'${f}'">ABCDEFGHIJKLM abcdefghijklm 0123456789</p></div></div>`).join('')}</div><h3>Parts</h3><ul class="chips">${c.sys.parts.map(p => `<li>${p}</li>`).join('')}</ul>`)}
   ${!c.wire ? '' : sec('s-structure', 'Structure first', `<p>The same screens with colour, type and photos taken out. If the layout works in grey, it works in colour.</p><div class="wf">${c.wire.map(n => `<figure class="${mob(n) ? 'm' : ''}">${im(n, `${w.name} as a wireframe`)}</figure>`).join('')}</div>`)}
-  ${sec('s-outcome', 'Outcome', `<p>${w.real ? `${w.name} is a working app, tested on my own phone.` : `${w.name} is a concept with a working build. It has not launched and has no users yet.`}</p><h3>What it is based on</h3><p>${cut(w.basis, 2)}</p>`)}
+  ${sec('s-outcome', 'Outcome', `<p>${w.real ? `${w.name} is a working app.` : `${w.name} is a concept with a working build. It has not launched and has no users yet.`}</p><h3>What it is based on</h3><p>${cut(w.basis, 2)}</p>`)}
   ${sec('s-next', 'What I would test next', `<p>Proposed measures. Nothing here has been run yet.</p><ul class="tst">${w.next.map(([q, m]) => `<li><b>${q}</b><span>${m}</span></li>`).join('')}</ul>`)}
   </div></div>
   <section class="nx wrap" aria-label="Next case study"><p>Next case study</p><ol class="stk one">${panel(nx, 9)}</ol></section>
