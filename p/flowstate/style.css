@@ -582,3 +582,16 @@ button.pb{border-radius:8px}
 .nm{text-overflow:ellipsis}
 @media (max-width:760px){body:has(.ed.testing) .et .vt,body:has(.ed.testing) .et [data-test]{display:none}}
 @media (max-width:640px){.fo-n span{display:none}}
+
+/* cover polish: colour light behind the phone and the headline, the phone floats, the ribbon lifts */
+.fo::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(38% 46% at 84% 38%,rgba(53,87,255,.20),transparent 70%),radial-gradient(34% 40% at 10% 30%,rgba(18,128,92,.12),transparent 70%),radial-gradient(40% 30% at 50% 100%,rgba(245,165,36,.10),transparent 70%)}
+.fo{isolation:isolate}
+.fo-ph{position:relative;box-shadow:0 40px 80px -30px rgba(53,87,255,.45),0 34px 60px -26px rgba(20,24,32,.6),0 0 0 1px #2A2E36}
+.fo-ph::after{content:"";position:absolute;inset:-28px;z-index:-1;border-radius:60px;background:conic-gradient(from 140deg,rgba(53,87,255,.0),rgba(53,87,255,.28),rgba(18,128,92,.22),rgba(53,87,255,.0));filter:blur(26px)}
+.fo-rb{background:rgba(255,255,255,.72);backdrop-filter:blur(10px);border-radius:18px;padding:14px 16px;box-shadow:0 20px 40px -30px rgba(20,24,32,.35),inset 0 0 0 1px var(--ln)}
+@media (prefers-reduced-motion:no-preference){
+.fo-ph{animation:fo-float 6s ease-in-out infinite alternate}
+@keyframes fo-float{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-10px) rotate(1deg)}}
+.fo-ph::after{animation:fo-spin 9s linear infinite}
+@keyframes fo-spin{to{transform:rotate(360deg)}}
+}

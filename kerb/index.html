@@ -75,6 +75,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tabs{display:flex;gap:6px;margin:4px 0 2px}
 .tabs button{padding:8px 12px;border-radius:10px;font-size:14px;color:var(--mu)}
 .tabs button[aria-pressed=true]{background:var(--as3);color:var(--tx)}
+
+/* richer map: park trees grow in, water moves, your position breathes */
+@media (prefers-reduced-motion:no-preference){
+.tree{transform-box:fill-box;transform-origin:center;animation:kt .7s var(--e) both;animation-delay:calc(var(--i)*40ms + .3s)}
+@keyframes kt{from{transform:scale(.2);opacity:0}}
+.wave{animation:kwv 6s ease-in-out infinite alternate}
+@keyframes kwv{to{transform:translateX(18px)}}
+.me-acc{transform-box:fill-box;transform-origin:center;animation:kacc 2.8s ease-in-out infinite}
+@keyframes kacc{50%{transform:scale(.82);opacity:.6}}
+.poi g{animation:kp .6s var(--e) both}.poi g:nth-child(2){animation-delay:.1s}.poi g:nth-child(3){animation-delay:.2s}.poi g:nth-child(4){animation-delay:.3s}
+@keyframes kp{from{opacity:0;transform:translateY(6px)}}
+}
 /* motion: each part its own */
 @media (prefers-reduced-motion:no-preference){
 .bays rect{transform-box:fill-box;transform-origin:center;animation:pop .6s var(--e) both;animation-delay:calc(var(--i)*45ms + .2s)}
@@ -126,14 +138,23 @@ const X='<button class="close" type="button" data-a="home" aria-label="Close"><s
 /* map: a made-up block of streets */
 function drawMap(sel){const m=$('#map'),W=900,H=620;m.setAttribute('viewBox',`0 0 ${W} ${H}`);m.setAttribute('preserveAspectRatio','xMidYMid slice');
  const roads=[[0,250,900,250],[0,400,900,400],[0,120,900,120],[0,520,900,520],[420,0,420,620],[160,0,160,620],[680,0,680,620],[900,20,520,620]];
- let s=`<rect width="${W}" height="${H}" fill="#181B20"/><path d="M0 585 C200 560 380 610 560 580 S 820 560 900 575 V620 H0Z" fill="#1A2838"/><rect x="460" y="140" width="200" height="92" rx="14" fill="#1B2A22"/>`;
+ let s=`<defs><pattern id="kg" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1E2228" stroke-width="1"/></pattern><radialGradient id="kv" cx="50%" cy="45%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".45"/></radialGradient><linearGradient id="kw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D3550"/><stop offset="1" stop-color="#15263A"/></linearGradient></defs><rect width="${W}" height="${H}" fill="#171A1F"/><rect width="${W}" height="${H}" fill="url(#kg)"/>`;
+ const XS=[0,160,420,680,900],YS=[0,120,250,400,520,590];let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+ for(let i=0;i<4;i++)for(let j=0;j<5;j++){const x=XS[i]+17,y=YS[j]+17,w=XS[i+1]-XS[i]-34,h=YS[j+1]-YS[j]-34;if(w<20||h<20)continue;
+  if(i===2&&j===1){s+=`<rect class="park" x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#18301F"/><path d="M${x+14} ${y+h-16} C ${x+w*.35} ${y+h*.3}, ${x+w*.6} ${y+h*.9}, ${x+w-14} ${y+18}" fill="none" stroke="#24452E" stroke-width="6" stroke-linecap="round"/>`;for(let t=0;t<14;t++){const tx=x+14+rnd()*(w-28),ty=y+12+rnd()*(h-24),r=5+rnd()*6;s+=`<circle class="tree" cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${r.toFixed(1)}" fill="#22502F" style="--i:${t}"/>`}s+=`<text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="11" fill="#4F8A60">Mill Green</text>`;continue}
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#1D2127"/>`;
+  const cols=Math.max(1,Math.round(w/46)),rows=Math.max(1,Math.round(h/40)),cw=(w-10)/cols,rh=(h-10)/rows;
+  for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){if(rnd()<.18)continue;const bx=x+5+c*cw+2,by=y+5+r*rh+2,bw=cw-4-rnd()*6,bh=rh-4-rnd()*6;s+=`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${Math.max(6,bw).toFixed(1)}" height="${Math.max(6,bh).toFixed(1)}" rx="3" fill="${rnd()<.5?'#242A32':'#21262D'}"/>`}}
+ s+=`<path d="M0 585 C200 560 380 610 560 580 S 820 560 900 575 V620 H0Z" fill="url(#kw)"/><path class="wave" d="M40 600 q18 -6 36 0 t36 0 M300 606 q18 -6 36 0 t36 0 M620 598 q18 -6 36 0 t36 0" fill="none" stroke="#2A4A6C" stroke-width="2" stroke-linecap="round"/>`;
+ roads.forEach(([a,b,c,d],i)=>s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#101216" stroke-width="${i<4||i===7?30:26}" stroke-linecap="round"/>`);
  roads.forEach(([a,b,c,d],i)=>s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#2A2F37" stroke-width="${i<4||i===7?26:22}" stroke-linecap="round"/>`);
+ [120,250,400,520].forEach(y=>[160,420,680].forEach(x=>{for(let k=-2;k<=2;k++){s+=`<rect x="${x-19}" y="${y+k*4.6-1.2}" width="6" height="2.4" rx="1" fill="#4A515C"/><rect x="${x+13}" y="${y+k*4.6-1.2}" width="6" height="2.4" rx="1" fill="#4A515C"/>`}}));
  roads.forEach(([a,b,c,d])=>s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#343A43" stroke-width="1.5" stroke-dasharray="10 12"/>`);
- s+=`<g font-size="11" fill="#6C7480" font-family="inherit" letter-spacing=".02em"><text x="30" y="242">Quay Street</text><text x="30" y="392">Orchard Road</text><text x="30" y="112">Station Row</text><text x="30" y="512">Canal Walk</text><text x="428" y="600" transform="rotate(-90 428 600)">Mill Lane</text></g><g class="bays">`;
+ s+=`<g font-size="11" fill="#6C7480" font-family="inherit" letter-spacing=".02em"><text x="30" y="242">Quay Street</text><text x="30" y="392">Orchard Road</text><text x="30" y="112">Station Row</text><text x="30" y="512">Canal Walk</text><text x="428" y="600" transform="rotate(-90 428 600)">Mill Lane</text></g><g class="poi" font-size="11" font-family="inherit">${[[90,185,'Café','#F5A524'],[560,460,'Market','#34C47C'],[790,185,'Station','#2F7BF6'],[300,460,'Library','#A4ACB6']].map(([x,y,t,c])=>`<g><circle cx="${x}" cy="${y}" r="9" fill="#14171B" stroke="${c}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3" fill="${c}"/><text x="${x+15}" y="${y+4}" fill="#8D96A2">${t}</text></g>`).join('')}</g><g class="bays">`;
  BAYS.forEach((b,i)=>{const [x1,y1,x2,y2]=b.seg,w=Math.abs(x2-x1)||8,h=Math.abs(y2-y1)||8,on=sel===b.id;s+=`<rect x="${Math.min(x1,x2)-(w===8?4:0)}" y="${Math.min(y1,y2)-(h===8?4:0)}" width="${w}" height="${h}" rx="4" fill="${col(b)}" opacity="${sel&&!on?.35:1}" ${on?'stroke="#fff" stroke-width="3"':''} data-b="${b.id}" style="--i:${i};cursor:pointer"/>`});
- s+=`</g><circle class="me-dot" cx="300" cy="330" r="9" fill="var(--bl)"/><circle cx="300" cy="330" r="8" fill="var(--bl)" stroke="#fff" stroke-width="3"/>`;
+ s+=`</g><circle class="me-acc" cx="300" cy="330" r="46" fill="rgba(47,123,246,.13)" stroke="rgba(47,123,246,.35)" stroke-width="1"/><circle class="me-dot" cx="300" cy="330" r="9" fill="var(--bl)"/><circle cx="300" cy="330" r="8" fill="var(--bl)" stroke="#fff" stroke-width="3"/>`;
  if(sel){const b=BAYS.find(x=>x.id===sel),[x1,y1,x2,y2]=b.seg,cx=(x1+x2)/2,cy=(y1+y2)/2;s+=`<g class="pin"><path d="M${cx} ${cy-6} l-12 -22 a14 14 0 1 1 24 0z" fill="#fff"/><circle cx="${cx}" cy="${cy-38}" r="5" fill="${col(b)}"/></g>`}
- m.innerHTML=s}
+ s+=`<rect width="${W}" height="${H}" fill="url(#kv)" pointer-events="none"/>`;m.innerHTML=s}
 const sheet=$('#sheet');
 function home(){drawMap(S.sess?.bay);const open=BAYS.filter(b=>b.kind!=='full').sort((a,b)=>a.dist-b.dist);
  sheet.innerHTML=`${S.sess?`<button class="bay" data-a="sess" style="background:var(--bl2)"><span class="dot" style="background:var(--gr);color:#0c2a1a">P</span><span><b>Parked on ${BAYS.find(b=>b.id===S.sess.bay).st}</b><small>Ends at ${clock(new Date(S.sess.end))}</small></span>${chev}</button>`:''}
