@@ -272,3 +272,55 @@ html.vo-on,html.vo-on body{overflow:hidden}
 .vo::after{animation:vo-ring 18s linear infinite}
 @keyframes vo-ring{to{transform:scale(1.08);opacity:.6}}
 }
+
+/* polish, 2 Jan: the overview opens on the next case, not on a row of numbers */
+.nx{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;margin:4px 0 16px;padding:clamp(20px,3vw,32px);border-radius:16px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(60% 90% at 18% 50%,#1F6F5C55,transparent 70%),radial-gradient(40% 60% at 90% 10%,#2B4E7A40,transparent 70%),#111A25;color:#EEF2F5}
+.nx::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background-image:repeating-radial-gradient(circle at 18% 50%,transparent 0 22px,#ffffff08 22px 23px)}
+.nx-cd{container-type:inline-size;aspect-ratio:1.586;max-width:440px;width:100%;justify-self:center;transform:rotate(-2.5deg);filter:drop-shadow(0 30px 40px #000a)}
+.nx-cd .idc{height:100%}
+.nx-tx .mu{color:#9FB0BF;margin:0 0 10px;font-size:13px}
+.nx h2{display:flex;align-items:center;gap:14px;font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0 0 18px}
+.nx h2 span{display:grid;gap:4px}.nx h2 small{font-size:14px;font-weight:400;color:#9FB0BF;letter-spacing:0}
+.nx .rg text,.nx .rg b{color:#fff;fill:#fff}
+.nx-why{display:grid;gap:4px;margin:0 0 18px;padding:12px 14px;border-radius:10px;background:#FF8A801a;border:1px solid #FF8A8040}
+.nx-why b{display:flex;gap:8px;align-items:flex-start;font-weight:600;color:#FFB4AC}.nx-why b .ic{margin-top:1px}
+.nx-why span{font-size:14px;color:#C9D3DC;padding-left:26px;font-variant-numeric:tabular-nums}
+.nx-t{display:grid;gap:8px;margin:0 0 20px;font-size:13px;color:#C9D3DC}
+.nx-t i{display:block;height:6px;border-radius:3px;background:#ffffff1a;overflow:hidden;position:relative}
+.nx-t i::after{content:"";position:absolute;inset:0;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,#5EC2A6,#F2B55C)}
+.nx-t.late{color:#FFB4AC}.nx-t.late i::after{background:linear-gradient(90deg,#F2B55C,#FF8A80)}
+.nx-a{display:flex;flex-wrap:wrap;gap:10px}
+.nx .bt{background:#ffffff10;border-color:#ffffff2a;color:#fff}.nx .bt:hover{background:#ffffff1c}
+.nx .bt.pr{background:#5EC2A6;border-color:#5EC2A6;color:#0E1A17;font-weight:600}.nx .bt.pr:hover{background:#7FD1B9}
+.kp b{font-variant-numeric:tabular-nums}
+@media (max-width:760px){.nx{grid-template-columns:minmax(0,1fr)}.nx-cd{max-width:320px}}
+
+/* audit: grouped by day, with a count strip */
+.as{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.as li{display:grid;gap:2px;padding:12px 14px;border-radius:var(--r);background:#fff;border:1px solid var(--ln);position:relative;overflow:hidden}
+.as li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,#94A3B8)}
+.as b{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}.as span{font-size:13px;color:var(--mu)}
+.as-approved{--c:var(--acc)}.as-rejected{--c:var(--red)}.as-asked{--c:var(--amb)}.as-policy{--c:#3B5BA9}
+.at tr.gr th{text-align:left;background:#F6F7F9;padding:10px 14px;font-size:13px;font-weight:600;color:var(--ink);border-top:1px solid var(--ln)}
+.at tr.gr small{margin-left:10px;font-weight:400;color:var(--mu)}
+.at tbody:first-of-type tr.gr th{border-top:0}
+@media (max-width:640px){.as{grid-template-columns:1fr 1fr}}
+
+/* policy: the sliders on the left, the waiting cases moving on the right */
+.pg2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.pg2 .pol{margin:0}
+.mv{position:sticky;top:72px}
+.mvl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.mvl li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:#fff;transition:background-color .3s,border-color .3s,transform .35s cubic-bezier(.23,1,.32,1)}
+.mvl li span{display:grid;gap:2px;min-width:0}.mvl small{color:var(--mu);font-size:12.5px}
+.mvl em{font-style:normal;font-size:12.5px;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.mv-a em{background:var(--acc2);color:var(--acc)}.mv-m em{background:#EEF1F5;color:var(--ink)}.mv-x em{background:var(--red2);color:var(--red)}
+.mvl li.moved{border-color:#F2B55C;background:#FFFBF1;animation:mv-b .5s cubic-bezier(.23,1,.32,1)}
+@keyframes mv-b{from{transform:translateX(8px)}}
+@media (max-width:900px){.pg2{grid-template-columns:minmax(0,1fr)}.mv{position:static}}
+@media (prefers-reduced-motion:reduce){.mvl li.moved{animation:none}}
+
+/* card: boxes no longer overlap, the stamp sits clear of the expiry date */
+.vo-hit{height:10.5%;margin-top:.6%}
+.spec{top:70%;right:-3%}

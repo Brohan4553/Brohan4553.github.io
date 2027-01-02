@@ -93,3 +93,17 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.hd{height:62px}.hd
 .tbl figcaption b.num,.tbl figcaption b.alt{font-size:inherit;font-weight:inherit;display:inline}
 @media(min-width:861px){.hero{grid-template-columns:minmax(0,1fr) min(54vh,44vw);padding:92px var(--pad) 30px;grid-template-rows:1fr auto}.show{grid-row:1/3;grid-column:2}.try{margin-top:20px}.hero .try button{width:clamp(48px,4.6vw,66px)}
 .mis{overflow:hidden}.mis .pic{align-self:stretch;position:relative;min-height:600px;margin:calc(clamp(84px,11vw,168px)*-1) calc(var(--pad)*-1) calc(clamp(84px,11vw,168px)*-1) 0}.mis .pl{position:absolute;width:min(860px,60vw);left:4%;top:50%;translate:0 -50%;margin:0}}
+
+/* polish, 2 Jan: rounded corners instead of pills, a link that looks like one, less empty scrolling */
+.b{border-radius:14px}
+.hd nav a{border-radius:10px}
+.chip{border-radius:12px}
+.seg{border-radius:16px}.seg button{border-radius:12px}
+.sf{border-radius:14px}
+.ln{text-decoration:underline;gap:6px}
+.ln::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:2px;transition:translate .2s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){.ln:hover::after{translate:3px 0}}
+@media (min-width:900px){.roll{height:230vh}}
+.calm .days{margin-top:36px}
+.wk li:not(:has(.pl))::before{content:"";width:min(64px,80%);aspect-ratio:1;border-radius:50%;border:2px dashed #3A1A2F33;margin-bottom:6px}
+@media (max-width:899px){.wk li:not(:has(.pl))::before{display:none}}
