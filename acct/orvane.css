@@ -1,0 +1,17 @@
+/* Orvane skin: white page, Bodoni italic headings, square black buttons, hairlines */
+.ac-s-orvane{--ac-bg:#fff;--ac-card:#f5f3f0;--ac-ink:#141312;--ac-mu:#6b6660;--ac-ln:#e6e2dc;--ac-ac:#141312;--ac-aci:#fff;--ac-go:#141312;--ac-ok:#3f5b3a;--ac-bad:#9b2c1f;--ac-r:0px;--ac-rs:0px;--ac-hf:BodoniI,Georgia,serif;--ac-hw:400;--ac-hls:-.01em;--ac-hsz:clamp(46px,7vw,78px);--ac-f:Hanken,system-ui,sans-serif}
+.ac-s-orvane .ac-h{font-style:italic;line-height:.95}
+.ac-s-orvane .ac-brand{font-family:BodoniI,Georgia,serif;font-style:italic;font-weight:400;font-size:26px}
+.ac-s-orvane .ac-top{border-bottom:1px solid #e6e2dc;padding:12px clamp(16px,4vw,48px)}
+.ac-s-orvane .btn-x{display:inline-flex;align-items:center;justify-content:center;border:1px solid #141312;cursor:pointer;font:inherit;font-weight:500;text-decoration:none;min-width:0}
+.ac-s-orvane .btn-x.ac-dark{background:#141312;color:#fff}
+.ac-s-orvane .ac-tile,.ac-s-orvane .ac-row,.ac-s-orvane .ac-oc,.ac-s-orvane .ac-opt,.ac-s-orvane .ac-pick{border-color:#e6e2dc}
+.ac-s-orvane .ac-tile b{font-family:BodoniI,Georgia,serif;font-style:italic;font-weight:400;font-size:22px}
+.ac-s-orvane .ac-tiles{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0;border-top:1px solid #e6e2dc;border-left:1px solid #e6e2dc}
+.ac-s-orvane .ac-tile{border-width:0 1px 1px 0;border-radius:0;min-height:140px}
+.ac-s-orvane .ac-th{border-radius:0;object-fit:contain;background:#f5f3f0}
+.ac-s-orvane .ac-av,.ac-s-orvane .ac-hi{border-radius:0}
+.ac-s-orvane .ac-ov-sig{grid-template-columns:auto 1fr;align-items:center}
+.ac-s-orvane .ac-ov-sig span{display:grid;gap:3px}.ac-s-orvane .ac-ov-sig small{color:#6b6660}
+.ac-s-orvane .ac-trk li.done i,.ac-s-orvane .ac-trk li.done::after{background:#141312;border-color:#141312}
+.top .top-end .ac-hb.ac-ov-btn{min-height:44px;color:inherit}

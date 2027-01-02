@@ -1,0 +1,12 @@
+/* Halfsun skin: night blue page, Sofia XC headlines, sea teal for what is live */
+.ac-s-halfsun{--ac-bg:#0c1823;--ac-card:#15263a;--ac-ink:#eef0f0;--ac-mu:#9fb0bc;--ac-ln:#25394f;--ac-ac:#eef0f0;--ac-aci:#0c1823;--ac-go:#5fc4cc;--ac-ok:#5fc4cc;--ac-bad:#ff8a7a;--ac-r:16px;--ac-rs:10px;--ac-hf:'Sofia XC','Arial Narrow',sans-serif;--ac-hw:800;--ac-hls:-.01em;--ac-hsz:clamp(52px,9vw,96px)}
+.ac-s-halfsun .ac-h{line-height:.86;text-transform:none}
+.ac-s-halfsun .ac-brand{font-family:'Sofia XC','Arial Narrow',sans-serif;font-size:26px}
+.ac-s-halfsun .ac-top{border-color:#25394f}
+.ac-s-halfsun .ac-in{background:#0f1f2f;border-color:#2c4560}
+.ac-s-halfsun .ac-tile,.ac-s-halfsun .ac-row{background:#15263a;border-color:#25394f}
+.ac-s-halfsun .ac-tile svg{color:#5fc4cc}
+.ac-s-halfsun .btn{background:#eef0f0;color:#0c1823;border-color:#eef0f0}
+.ac-s-halfsun .btn.ghost{background:transparent;color:#eef0f0;border-color:#eef0f0}
+.ac-s-halfsun .ac-toast{background:#5fc4cc;color:#0c1823}
+.ac-s-halfsun .ac-sv .ac-th.sq{aspect-ratio:1;border-radius:50%}

@@ -1,0 +1,14 @@
+/* Averin skin: frosted mist dialog, petrol ink, copper round buttons (the clinic's own), soft shadows */
+.ac-s-averin{--ac-bg:rgba(246,249,249,.92);--ac-card:rgba(230,238,240,.8);--ac-ink:#0a2a32;--ac-mu:#4d6a71;--ac-ln:#cfdde0;--ac-ac:#123f49;--ac-aci:#fff;--ac-go:#2a6470;--ac-ok:#2a6470;--ac-bad:#a9481c;--ac-r:24px;--ac-rs:14px;--ac-f:Geologica,system-ui,sans-serif;--ac-hw:500;--ac-hls:-.02em;--ac-hsz:clamp(30px,4vw,38px)}
+.ac-s-averin .ac-p{-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 40px 90px -30px rgba(10,42,50,.45),inset 0 0 0 1px rgba(255,255,255,.7)}
+.ac-s-averin .ac-scrim{background:rgba(10,42,50,.35)}
+.ac-s-averin .ac-brand{font-weight:600;font-size:22px;letter-spacing:-.03em;text-transform:lowercase}
+.ac-s-averin .ac-top{border-color:#cfdde0}
+.ac-s-averin .cta{border:0;cursor:pointer;font:inherit;font-weight:450}
+.ac-s-averin .ac-av-ghost{background:transparent!important;color:#123f49!important;box-shadow:inset 0 0 0 1px #123f49!important}
+.ac-s-averin .ac-tile,.ac-s-averin .ac-row,.ac-s-averin .ac-oc{background:rgba(255,255,255,.7);border-color:#fff}
+.ac-s-averin .ac-tile svg{color:#a9481c}
+.ac-s-averin .ac-rx{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.ac-s-averin .ac-rx th,.ac-s-averin .ac-rx td{padding:8px 6px;text-align:left;border-bottom:1px solid #cfdde0}
+.ac-s-averin .ac-rx thead th{font-size:12px;color:#4d6a71;font-weight:500}
+.top .top-end .ac-hb.ac-av-btn{width:44px;height:44px;border-radius:50%;color:inherit}

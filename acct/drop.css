@@ -1,0 +1,6 @@
+/* Drop skin: white drawer like the bag, warm off-white cards, cobalt only for delivery progress */
+.ac-s-drop{--ac-bg:#fff;--ac-card:#f6f6f4;--ac-ink:#141414;--ac-mu:#55554f;--ac-ln:#e3e3de;--ac-ac:#141414;--ac-aci:#fff;--ac-go:#1f45c9;--ac-ok:#1d6b3a;--ac-bad:#b3261e;--ac-r:14px;--ac-rs:10px;--ac-hw:700;--ac-hls:-.02em;--ac-w:480px}
+.ac-s-drop .ac-brand{font-weight:800;letter-spacing:-.03em;font-size:20px}
+.ac-s-drop .ac-tile svg{color:#1f45c9}
+.ac-s-drop .btn{min-height:48px}
+.hd .tools .ac-hb.tl{width:auto;min-width:40px}

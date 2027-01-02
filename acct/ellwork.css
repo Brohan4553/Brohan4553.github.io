@@ -1,0 +1,14 @@
+/* Ellwork skin: full page on archive grey, white cards, condensed Archivo headings, tape yellow marks */
+.ac-s-ellwork{--ac-bg:#f3f3f2;--ac-card:#fff;--ac-ink:#111;--ac-mu:#5c5c59;--ac-ln:#d8d8d5;--ac-ac:#111;--ac-aci:#fff;--ac-go:#1d5640;--ac-ok:#1d5640;--ac-bad:#a42a1c;--ac-r:16px;--ac-rs:10px;--ac-hw:800;--ac-hls:-.005em;--ac-hsz:clamp(48px,8vw,84px)}
+.ac-s-ellwork .ac-h{font-stretch:62%;line-height:.88}
+.ac-s-ellwork .ac-brand{font-stretch:62%;font-weight:800;font-size:24px;text-transform:uppercase}
+.ac-s-ellwork .ac-top{background:#111;color:#f1f0ec;border:0;padding:12px clamp(16px,4vw,40px)}
+.ac-s-ellwork .ac-top .ac-ib{background:#2a2926;color:#f1f0ec}
+.ac-s-ellwork .ac-tile{background:#fff;border-color:transparent}
+.ac-s-ellwork .ac-tile svg{color:#111;background:#f2c230;border-radius:6px;padding:4px;width:30px;height:30px}
+.ac-s-ellwork .ac-tiles{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.ac-s-ellwork .ac-trk li.now i{border-color:#111;background:#f2c230}
+.ac-s-ellwork .ac-card,.ac-s-ellwork .ac-empty{border:1px solid var(--ac-ln)}
+.ac-s-ellwork .btn{justify-self:stretch;margin-top:0}
+.ac-s-ellwork .ac-live{border-left:6px solid #f2c230}
+.top .tools .ac-hb.tool{color:inherit}

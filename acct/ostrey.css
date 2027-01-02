@@ -1,0 +1,10 @@
+/* Ostrey skin: warm paper drawer, Newsreader italic headings, brown buttons, silver lines */
+.ac-s-ostrey{--ac-bg:#faf8f5;--ac-card:#f2eee9;--ac-ink:#2a1c14;--ac-mu:#6a5546;--ac-ln:#e3ddd6;--ac-ac:#6b3f24;--ac-aci:#fff;--ac-go:#6b3f24;--ac-ok:#4d6b3a;--ac-bad:#a1361f;--ac-r:1.25rem;--ac-rs:.75rem;--ac-hf:'Newsreader',Georgia,serif;--ac-hw:500;--ac-hls:-.01em;--ac-hsz:clamp(32px,4vw,40px);--ac-f:'Albert Sans',system-ui,sans-serif;--ac-w:500px}
+.ac-s-ostrey .ac-h{font-style:italic}
+.ac-s-ostrey .ac-brand{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:24px}
+.ac-s-ostrey .ac-top{background:#241812;color:#f6f1eb;border:0}
+.ac-s-ostrey .ac-top .ac-ib{background:#3a2a20;color:#f6f1eb}
+.ac-s-ostrey .ac-tile svg{color:#6b3f24}
+.ac-s-ostrey .ac-tile{background:#fff}
+.ac-s-ostrey .btn{justify-content:center}
+.ac-s-ostrey .ac-live{background:#ece7e1;border:1px solid #c9c6c1}

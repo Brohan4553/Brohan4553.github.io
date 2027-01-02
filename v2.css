@@ -715,3 +715,27 @@ body { background: var(--bg); color: var(--tx) }
   .sc-d, .pj:nth-of-type(even) .sc-d { border-radius: 14px !important; width: 100% }
   .sc-p, .pj:nth-of-type(even) .sc-p { width: 28%; right: 4%; left: auto; bottom: -10% }
 }
+
+/* phone edge guard, 2 Jan: nothing in a project row may pass either screen edge */
+.pj { scroll-margin-top: 0 }
+.pj .sc-in > * { min-width: 0 }
+@media (max-width: 899px) {
+  .sc-v, .pj:nth-of-type(even) .sc-v { width: 100%; max-width: 100% }
+  .sc-d, .pj:nth-of-type(even) .sc-d { max-width: 100%; box-sizing: border-box }
+  .sc-d img { max-width: 100%; height: auto; display: block }
+  .pj h3 { padding-left: 2px; overflow-wrap: anywhere }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) { .pj h3 { animation-name: sc-hm } }
+  }
+}
+@keyframes sc-hm { from { opacity: 0; transform: translateY(24%) } }
+@media (max-width: 400px) {
+  .hd-in { gap: 14px }
+  .hd nav { gap: 14px }
+}
+@media (max-width: 374px) {
+  .hd .lg { font-size: 15px }
+  .hd nav { gap: 11px }
+  .hd nav a { font-size: 14px }
+}
+@media (max-width: 339px) { .hd .lg { font-size: 14px } .hd nav { gap: 9px } .hd nav a { font-size: 13.5px } .hd-in { gap: 10px } }
