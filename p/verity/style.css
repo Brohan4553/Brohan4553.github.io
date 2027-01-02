@@ -263,3 +263,12 @@ html.vo-on,html.vo-on body{overflow:hidden}
 #app h1[tabindex="-1"]:focus{outline:none}
 .bars rect{transform-box:fill-box;transform-origin:50% 100%}
 @media (max-width:959px){.vo-lift{top:86%;right:-3%;width:min(250px,60%)}.vo-ck{margin-top:96px}}
+
+/* cover polish: teal and blue light behind the card, a scan line that reads the card, a faint guilloche grid */
+.vo{isolation:isolate;background:#0F1822}
+.vo::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 76% 42%,rgba(45,180,160,.20),transparent 70%),radial-gradient(36% 44% at 96% 90%,rgba(70,120,255,.16),transparent 70%),radial-gradient(30% 36% at 6% 12%,rgba(70,120,255,.10),transparent 70%)}
+.vo::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:repeating-radial-gradient(circle at 76% 42%,rgba(255,255,255,.035) 0 1px,transparent 1px 22px);-webkit-mask-image:radial-gradient(45% 55% at 76% 42%,#000,transparent 80%);mask-image:radial-gradient(45% 55% at 76% 42%,#000,transparent 80%)}
+@media (prefers-reduced-motion:no-preference){
+.vo::after{animation:vo-ring 18s linear infinite}
+@keyframes vo-ring{to{transform:scale(1.08);opacity:.6}}
+}
