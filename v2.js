@@ -15,7 +15,7 @@ const SV = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const IC = { r: SV('<path d="m9 5 7 7-7 7"/>'), l: SV('<path d="m15 5-7 7 7 7"/>'), d: SV('<path d="m5 9 7 7 7-7"/>'), ps: SV('<path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>'), pl: SV('<path class="f" d="M8 4.5 19 12 8 19.5z"/>'), cp: SV('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>') };
 
 /* ---------- content */
-const SHOW = ['voltride', 'orvane', 'drop', 'elsewhere', 'habitat'];
+const SHOW = ['voltride', 'verity', 'orvane', 'elsewhere', 'drop'];
 const FEAT = ['drop', 'orvane', 'elsewhere', 'verity', 'flowstate'];
 const V2CASE = ['orvane', 'verity', 'flowstate', 'mindspace', 'ebb', 'drop', 'elsewhere', 'ellwork', 'halfsun', 'tendwell', 'habitat', 'rally', 'averin', 'noor', 'ostrey', 'offcut', 'voltride', 'kerb'];
 const caseHref = id => V2CASE.includes(id) ? `#${id}` : `cases.html#${id}`;

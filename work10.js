@@ -73,3 +73,11 @@
       ['kr-m5', 'Receipts', 'Charged for the minutes you stayed.']]]]
   });
 }
+
+// Best work first (2 Jan): the real working app, then the KYC desk, the most finished store,
+// the two largest products, then the rest from deepest to smallest.
+{
+  const BEST = ['voltride', 'verity', 'orvane', 'elsewhere', 'drop', 'habitat', 'ebb', 'halfsun', 'ellwork', 'flowstate', 'mindspace', 'averin', 'noor', 'tendwell', 'ostrey', 'offcut', 'rally', 'kerb'];
+  const rank = id => { const i = BEST.indexOf(id); return i < 0 ? 999 : i };
+  WORK.sort((a, b) => rank(a.id) - rank(b.id));
+}
