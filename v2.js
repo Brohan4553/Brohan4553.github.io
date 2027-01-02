@@ -7,7 +7,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)'), small = matchMedia(
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), by = id => WORK.find(w => w.id === id), N = WORK.length;
 const NW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'][N] || String(N), NWc = NW[0].toUpperCase() + NW.slice(1);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const RV = { 'vr-web-over': 2, 'vr-web-pol': 2, 'vr-web-audit': 2, 'vr-m-over': 2, 'eb-web-home': 2, 'eb-web-coin': 2, 'eb-web-earn': 2, 'eb-web-swap': 2, 'eb-m-home': 2, 'eb-m-coin': 2, 'eb-m-earn': 2, 'eb-m-swap': 2 }, src = n => `img/${n}.webp${RV[n] ? '?v=' + RV[n] : ''}`, dims = n => SIZE[n] ? `width="${SIZE[n][0]}" height="${SIZE[n][1]}"` : '';
+const RV = { 'p-verity': 2, 'vr-web': 2, 'vr-web-dob': 2, 'vr-web-back': 2, 'vr-web-rej': 2, 'vr-m-case': 2, 'vr-zoom': 2, 'c-verity-d': 2, 'c-verity-m': 2, 'f-verity-d': 2, 'f-verity-m': 2, 'vr-web-over': 2, 'vr-web-pol': 2, 'vr-web-audit': 2, 'vr-m-over': 2, 'eb-web-home': 2, 'eb-web-coin': 2, 'eb-web-earn': 2, 'eb-web-swap': 2, 'eb-m-home': 2, 'eb-m-coin': 2, 'eb-m-earn': 2, 'eb-m-swap': 2 }, src = n => `img/${n}.webp${RV[n] ? '?v=' + RV[n] : ''}`, dims = n => SIZE[n] ? `width="${SIZE[n][0]}" height="${SIZE[n][1]}"` : '';
 const mob = n => /-m\d|-m-|^p-/.test(n);
 const im = (n, alt = '', x = 'loading="lazy"') => `<img src="${src(n)}" alt="${esc(alt)}" ${dims(n)} decoding="async" ${x}>`;
 const cur = (el, on, v = 'true') => on ? el.setAttribute('aria-current', v) : el.removeAttribute('aria-current');
@@ -97,7 +97,7 @@ const ME = 'img/me.webp';
 const DOES = ['Product design', 'Online shops', 'Booking flows', 'Mobile apps', 'Dashboards', 'Design systems', 'Front-end builds'];
 /* the wall: every project's real screen, tilted in 3D and drifting; hover pauses a row and lifts a screen, a click opens the case study */
 const WALL = () => { const L = WORK.filter(w => !['wellnest', 'voltway', 'moneta'].includes(w.id)), rows = [0, 1, 2].map(r => L.filter((_, i) => i % 3 === r));
-  const tile = w => `<a class="wt" href="${caseHref(w.id)}" style="--c:${w.c}"><img src="img/f-${w.id}-d.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><span>${w.name}</span></a>`;
+  const tile = w => `<a class="wt" href="${caseHref(w.id)}" style="--c:${w.c}"><img src="${src(`f-${w.id}-d`)}" alt="" width="1600" height="1000" loading="lazy" decoding="async"><span>${w.name}</span></a>`;
   return `<div class="wall" aria-label="All ${L.length} projects"><div class="wall-p">${rows.map((r, i) => `<div class="wr" style="--d:${i % 2 ? 'reverse' : 'normal'};--s:${70 + i * 12}s"><div class="wtk">${r.map(tile).join('')}${r.map(tile).join('').replaceAll('<a class="wt"', '<a class="wt" aria-hidden="true" tabindex="-1"')}</div></div>`).join('')}</div></div>` };
 const HV = (location.search.match(/hero=(a|b|c|d|old)/) || [])[1] || 'd';
 const HERO_D = () => `<section class="st0 vd" aria-labelledby="hero-h"><div class="vc-bg vd-bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><div class="vd-in wrap">
@@ -210,16 +210,16 @@ const Hero4 = (() => { let h, f, q = 0, px = 0;
 const Pv = (() => { let img, x = 0, y = 0, cx = 0, cy = 0, run = 0;
   const loop = () => { cx += (x - cx) * .18; cy += (y - cy) * .18; img.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${((x - cx) * .04).toFixed(2)}deg)`; run = Math.abs(x - cx) + Math.abs(y - cy) > .3 ? requestAnimationFrame(loop) : 0 };
   return { on(root) { img = $('.pv', root); if (!img || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const box = img.parentElement;
-    box.addEventListener('pointerover', e => { const li = e.target.closest('[data-pv]'); if (!li) return; const s = `img/f-${li.dataset.pv}-d.webp`; if (!img.src.endsWith(s)) img.src = s; if (!img.classList.contains('on')) { cx = x; cy = y } img.classList.add('on') });
+    box.addEventListener('pointerover', e => { const li = e.target.closest('[data-pv]'); if (!li) return; const s = src(`f-${li.dataset.pv}-d`); if (!img.src.endsWith(s)) img.src = s; if (!img.classList.contains('on')) { cx = x; cy = y } img.classList.add('on') });
     box.addEventListener('pointerout', e => { if (!e.relatedTarget?.closest?.('[data-pv]')) img.classList.remove('on') });
     box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); x = e.clientX - r.left; y = e.clientY - r.top; run ||= requestAnimationFrame(loop) }) } } })();
 /* header: the three kinds of work are buttons in the sentence; each fans out real screens from those projects, cycling on its own until touched */
 const Fan = (() => { const G = { shop: ['drop', 'elsewhere', 'ostrey', 'averin', 'habitat', 'orvane', 'halfsun', 'ellwork', 'voltride'], tool: ['verity', 'tendwell', 'flowstate', 'mindspace'], app: ['rally', 'offcut', 'kerb', 'ebb', 'noor'] }, ORD = ['shop', 'tool', 'app'];
   let box, B, C, at = 'shop', step = { shop: 0, tool: 0, app: 0 }, timer = 0, busy = 0, calm;
   const pick = g => { const L = G[g], n = step[g]; step[g] = (n + 3) % L.length; return [0, 1, 2].map(i => by(L[(n + i) % L.length])).filter(Boolean) };
-  const fill = list => C.forEach((c, i) => { const w = list[i % list.length]; c.href = caseHref(w.id); c.querySelector('img').src = `img/f-${w.id}-d.webp`; c.querySelector('span').textContent = w.name; c.setAttribute('aria-label', `${w.name}, open the case study`) });
+  const fill = list => C.forEach((c, i) => { const w = list[i % list.length]; c.href = caseHref(w.id); c.querySelector('img').src = src(`f-${w.id}-d`); c.querySelector('span').textContent = w.name; c.setAttribute('aria-label', `${w.name}, open the case study`) });
   const show = async g => { if (busy || !box?.isConnected) return; busy = 1; at = g; B.forEach(b => b.setAttribute('aria-pressed', b.dataset.g === g)); const list = pick(g);
-    await Promise.all(list.map(w => new Promise(r => { const i = new Image(); i.src = `img/f-${w.id}-d.webp`; i.decode().then(r, r); setTimeout(r, 500) })));
+    await Promise.all(list.map(w => new Promise(r => { const i = new Image(); i.src = src(`f-${w.id}-d`); i.decode().then(r, r); setTimeout(r, 500) })));
     if (!calm) await Promise.all(C.map((c, i) => c.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 24px' }], { duration: 180, delay: i * 30, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished.catch(() => { })));
     fill(list); C.forEach(c => c.getAnimations().forEach(a => a.cancel()));
     if (!calm) C.forEach((c, i) => c.animate([{ opacity: 0, translate: '0 40px', scale: .92 }, { opacity: 1, translate: '0 0', scale: 1 }], { duration: 650, delay: i * 70, easing: 'cubic-bezier(.34,1.4,.64,1)', fill: 'backwards' }));
