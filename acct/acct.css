@@ -152,7 +152,7 @@ textarea.ac-in{resize:vertical;min-height:96px}
 .ac-toast.on{translate:-50% 0;opacity:1}
 .ac-hb{display:grid;place-items:center;min-width:40px;height:40px;border:0;background:none;color:inherit;cursor:pointer;padding:0}
 @media (prefers-reduced-motion:reduce){.ac-p,.ac-scrim,.ac-v,.ac-msg,.ac-mailnote{transition:opacity .2s!important;animation:none!important;transform:none!important;translate:none!important;scale:none!important}.ac-dialog .ac-p{translate:-50% -50%!important}@media (max-width:640px){.ac-dialog .ac-p{translate:0 0!important}}}
-html.ac-lock #bk-tab{display:none}
+html.ac-lock #bk-tab{display:none!important}
 /* guard against store-wide element styles */
 .acr .ac-faq summary::after,.acr .ac-faq summary::before{content:none!important;display:none!important}
 .acr .ac-p,.acr .ac-top,.acr .ac-b{opacity:1;visibility:visible;filter:none}

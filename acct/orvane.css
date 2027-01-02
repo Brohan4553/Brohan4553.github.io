@@ -15,3 +15,5 @@
 .ac-s-orvane .ac-ov-sig span{display:grid;gap:3px}.ac-s-orvane .ac-ov-sig small{color:#6b6660}
 .ac-s-orvane .ac-trk li.done i,.ac-s-orvane .ac-trk li.done::after{background:#141312;border-color:#141312}
 .top .top-end .ac-hb.ac-ov-btn{min-height:44px;color:inherit}
+
+@media (max-width:640px){.ac-s-orvane .ac-tiles{grid-template-columns:1fr 1fr}.ac-s-orvane .ac-tile{min-height:118px}.ac-s-orvane .ac-tile b{font-size:20px}}
