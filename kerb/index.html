@@ -204,5 +204,5 @@ if(location.hash==='#warn'){S.sess={bay:2,start:Date.now()-50*6e4,end:Date.now()
 if(location.hash==='#live'){S.sess={bay:2,start:Date.now()-18*6e4,end:Date.now()+42*6e4}}
 if(location.hash.startsWith('#bay')){bay(+location.hash.slice(4))}else if(S.sess&&location.hash)sess();else if(location.hash==='#hist')hist();else home();
 </script>
-</body>
+<script src="/back.js?v=2" defer></script></body>
 </html>

@@ -48,7 +48,7 @@ function pic(id, v = 'c', alt = '', o = {}) {
   else if (v === 's') { src = `${b}-s.webp`; w = 360; h = 450 }
   else if (v === 'd1' || v === 'd2') { src = `${b}-${v}.webp`; w = 1000; h = 1250 }
   else { src = `${b}.webp`; [w, h] = DIM[id] || [1500, 2000] }
-  return `<img src="${src}"${set ? ` srcset="${set}" sizes="${o.sizes || '(min-width:1100px) 24vw, (min-width:700px) 32vw, 48vw'}"` : ''} alt="${esc(alt)}" width="${w}" height="${h}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${o.cls ? ` class="${o.cls}"` : ''}>`;
+  return `<img loading="lazy" decoding="async" src="${src}"${set ? ` srcset="${set}" sizes="${o.sizes || '(min-width:1100px) 24vw, (min-width:700px) 32vw, 48vw'}"` : ''} alt="${esc(alt)}" width="${w}" height="${h}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${o.cls ? ` class="${o.cls}"` : ''}>`;
 }
 const thumb = id => pic(id, 's', '');
 
@@ -301,7 +301,7 @@ function checkSection() {
   return `<section class="chk-sec"><div class="wrap chk-grid">
     <div class="chk-fig" data-chk style="--ar:${(W / H).toFixed(4)}">
       ${pic('p06', 'f', 'Brown wool tweed chore jacket on a hanger against dark boards', { sizes: '(min-width:1000px) 50vw, 92vw' })}
-      <div class="chk-lens" aria-hidden="true"><img src="img/p06.webp" alt="" width="${W}" height="${H}" decoding="async"></div>
+      <div class="chk-lens" aria-hidden="true"><img loading="lazy" decoding="async" src="img/p06.webp" alt="" width="${W}" height="${H}" decoding="async"></div>
       ${CHECKS.map((c, i) => `<button class="chk-pt" type="button" style="--x:${(c.x / W * 100).toFixed(2)}%;--y:${(c.y / H * 100).toFixed(2)}%" data-pt="${i}" aria-label="Look at: ${esc(c.t)}"></button>`).join('')}
     </div>
     <div class="chk-copy">
@@ -1144,7 +1144,7 @@ function wireSell() {
   $$('[data-stype]').forEach(b => b.onclick = () => { d.type = b.dataset.stype; save(); $$('[data-stype]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('[data-err="type"]').textContent = '' });
   form.oninput = () => { $$('input[name],select[name],textarea[name]', form).forEach(i => { if (i.type === 'radio') { if (i.checked) d[i.name] = i.value } else if (i.type !== 'file') d[i.name] = i.value }); save() };
   const files = $('[data-files]');
-  if (files) files.onchange = () => { const box = $('[data-photos]'); [...files.files].slice(0, 8).forEach(f => { const u = URL.createObjectURL(f); box.insertAdjacentHTML('beforeend', `<img src="${u}" alt="Your photo">`) }); d.photos = $$('img', box).length; save() };
+  if (files) files.onchange = () => { const box = $('[data-photos]'); [...files.files].slice(0, 8).forEach(f => { const u = URL.createObjectURL(f); box.insertAdjacentHTML('beforeend', `<img loading="lazy" decoding="async" src="${u}" alt="Your photo">`) }); d.photos = $$('img', box).length; save() };
   const back = $('[data-sell-back]'); if (back) back.onclick = () => { d.step = Math.max(0, d.step - 1); save(); route() };
   form.onsubmit = e => {
     e.preventDefault(); form.oninput();
