@@ -20,6 +20,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .brand i{width:18px;height:18px;border-radius:5px;background:var(--bl);display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
 .srch{flex:1;display:flex;align-items:center;gap:10px;background:rgba(20,23,27,.86);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:12px;padding:0 14px;height:46px;color:var(--mu);font-size:15px;max-width:420px}
 .srch svg{flex:none}
+.srch input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:var(--tx);font:inherit;font-size:16px}
+.srch input::placeholder{color:var(--mu)}
+.srch:focus-within{border-color:rgba(47,123,246,.7);box-shadow:0 0 0 3px rgba(47,123,246,.2)}
+.srch input::-webkit-search-cancel-button{filter:invert(1);opacity:.6;cursor:pointer}
+.empty{margin-top:18px;padding:22px 18px;border-radius:16px;background:var(--as3);text-align:center}
+.empty i{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:14px;background:var(--as2);color:var(--mu);font-style:normal}
+.empty b{display:block;font-size:17px}.empty p{color:var(--mu);font-size:14px;margin:6px 0 14px}
+.empty .cta{margin-top:0}
+.sk{height:64px;border-radius:14px;background:linear-gradient(90deg,var(--as3) 0%,#2f353e 50%,var(--as3) 100%);background-size:200% 100%}
+.sk.t{height:26px;width:70%;margin-top:10px}.sk.s{height:16px;width:90%;margin:8px 0 14px}
+@media (prefers-reduced-motion:no-preference){.sk{animation:sk 1.2s linear infinite}@keyframes sk{from{background-position:100% 0}to{background-position:-100% 0}}}
 .key{position:absolute;right:16px;top:calc(max(14px,env(safe-area-inset-top)) + 58px);z-index:5;background:rgba(20,23,27,.86);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:13px;display:grid;gap:6px}
 .key span{display:flex;align-items:center;gap:8px}.key b{width:14px;height:6px;border-radius:3px;display:block}
 /* sheet */
@@ -111,7 +122,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <body>
 <div class="app">
   <svg id="map" aria-label="Map of nearby streets with parking bays" role="img"></svg>
-  <div class="top"><div class="brand"><i>K</i>Kerb</div><div class="srch" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Near Quay Street</div></div>
+  <div class="top"><div class="brand"><i>K</i>Kerb</div><label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search a street" aria-label="Search streets near you" autocomplete="off" enterkeyhint="search"></label></div>
   <div class="key" aria-label="Map key"><span><b style="background:var(--gr)"></b>Free now</span><span><b style="background:var(--bl)"></b>Paid, space free</span><span><b style="background:#59606B"></b>Full or no parking</span></div>
   <section class="sheet" id="sheet" aria-live="polite"></section>
   <div class="toast" id="toast" role="status"><i>!</i><p><b>10 minutes left</b>Mill Lane, ends at <span id="tEnd"></span></p><button type="button" id="tExt">Add 15 min</button></div>
@@ -156,10 +167,10 @@ function drawMap(sel){const m=$('#map'),W=900,H=620;m.setAttribute('viewBox',`0 
  if(sel){const b=BAYS.find(x=>x.id===sel),[x1,y1,x2,y2]=b.seg,cx=(x1+x2)/2,cy=(y1+y2)/2;s+=`<g class="pin"><path d="M${cx} ${cy-6} l-12 -22 a14 14 0 1 1 24 0z" fill="#fff"/><circle cx="${cx}" cy="${cy-38}" r="5" fill="${col(b)}"/></g>`}
  s+=`<rect width="${W}" height="${H}" fill="url(#kv)" pointer-events="none"/>`;m.innerHTML=s}
 const sheet=$('#sheet');
-function home(){drawMap(S.sess?.bay);const open=BAYS.filter(b=>b.kind!=='full').sort((a,b)=>a.dist-b.dist);
+function home(){drawMap(S.sess?.bay);const qi=$('#q'),q=(qi?qi.value:'').trim(),ql=q.toLowerCase();const all=BAYS.filter(b=>b.kind!=='full').sort((a,b)=>a.dist-b.dist),open=ql?all.filter(b=>(b.st+' '+b.side).toLowerCase().includes(ql)):all;const safe=q.replace(/[<>&"]/g,'');
  sheet.innerHTML=`${S.sess?`<button class="bay" data-a="sess" style="background:var(--bl2)"><span class="dot" style="background:var(--gr);color:#0c2a1a">P</span><span><b>Parked on ${BAYS.find(b=>b.id===S.sess.bay).st}</b><small>Ends at ${clock(new Date(S.sess.end))}</small></span>${chev}</button>`:''}
  <div class="tabs" role="group" aria-label="Show"><button aria-pressed="true">Near you</button><button data-a="hist" aria-pressed="false">Past parking</button></div>
- <h1 class="h" style="margin-top:8px">${open.length} streets with space near you</h1><p class="sub">Sorted by walk from where you are. Prices are charged by the minute.</p>
+ ${ql&&!open.length?`<div class="empty" role="status"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></i><b>No streets called “${safe}” near you</b><p>Kerb only shows streets within a 5 minute walk. Check the spelling, or try one of the ${all.length} streets with space now.</p><button class="cta" type="button" data-a="clearq">Show all ${all.length} streets</button></div>`:`<h1 class="h" style="margin-top:8px">${ql?`${open.length} ${open.length===1?'street':'streets'} match “${safe}”`:`${open.length} streets with space near you`}</h1><p class="sub">${ql?'Only streets with a free space are listed.':'Sorted by walk from where you are. Prices are charged by the minute.'}</p>`}
  <div class="list">${open.map((b,i)=>`<button class="bay" style="--i:${i}" data-a="bay" data-id="${b.id}"><span class="dot" style="background:${col(b)};color:${b.kind==='free'?'#0c2a1a':'#fff'}">${b.free}</span><span><b>${b.st}</b><small>${b.side}, ${Math.round(b.dist/80)} min walk</small></span><span class="pr">${b.rate?'£'+b.rate.toFixed(2):'Free'}<small>${b.rate?'an hour':'up to '+hm(b.max)}</small></span>${chev}</button>`).join('')}</div>
  <p class="fine">The number on each street is how many spaces sensors show free right now.</p>`}
 let pick=null,mins=60;
@@ -202,7 +213,9 @@ function go(k,id){sheet.onclick2=null;clearInterval(tick);const f={home,bay:()=>
 /* demo states for screenshots: #warn starts a session with 9 minutes left */
 if(location.hash==='#warn'){S.sess={bay:2,start:Date.now()-50*6e4,end:Date.now()+9*6e4+12e3}}
 if(location.hash==='#live'){S.sess={bay:2,start:Date.now()-18*6e4,end:Date.now()+42*6e4}}
-if(location.hash.startsWith('#bay')){bay(+location.hash.slice(4))}else if(S.sess&&location.hash)sess();else if(location.hash==='#hist')hist();else home();
+if(location.hash.startsWith('#bay')){bay(+location.hash.slice(4))}else if(S.sess&&location.hash)sess();else if(location.hash==='#hist')hist();else{sheet.innerHTML='<div class="sk t" aria-hidden="true"></div><div class="sk s" aria-hidden="true"></div><div class="list" role="status" aria-label="Finding spaces near you">'+'<div class="sk"></div>'.repeat(4)+'</div>';setTimeout(home,650)}
+$('#q').addEventListener('input',()=>home());
+document.addEventListener('click',e=>{const c=e.target.closest('[data-a=clearq]');if(!c)return;const qi=$('#q');qi.value='';home();qi.focus()});
 </script>
 <script src="/back.js?v=2" defer></script></body>
 </html>

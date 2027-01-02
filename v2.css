@@ -708,3 +708,10 @@ body { background: var(--bg); color: var(--tx) }
 .vd-k i { transform-origin: right; animation: vd-rule .7s .2s var(--e) both }
 @keyframes vd-rule { from { transform: scaleX(0) } }
 @media (prefers-reduced-motion: reduce) { .vd-l { animation: none } .vd-w::before, .vd-tag b, .vd-k i { animation: none } }
+
+/* phones: the project frame sits inside the margins, nothing runs off the right edge */
+@media (max-width: 899px) {
+  .sc-v, .pj:nth-of-type(even) .sc-v { margin: 0 !important }
+  .sc-d, .pj:nth-of-type(even) .sc-d { border-radius: 14px !important; width: 100% }
+  .sc-p, .pj:nth-of-type(even) .sc-p { width: 28%; right: 4%; left: auto; bottom: -10% }
+}
