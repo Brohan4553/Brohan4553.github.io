@@ -324,3 +324,5 @@ html.vo-on,html.vo-on body{overflow:hidden}
 /* card: boxes no longer overlap, the stamp sits clear of the expiry date */
 .vo-hit{height:10.5%;margin-top:.6%}
 .spec{top:70%;right:-3%}
+
+.nx-why span{font-variant-numeric:normal}
