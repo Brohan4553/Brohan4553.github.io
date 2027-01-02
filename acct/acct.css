@@ -159,3 +159,5 @@ html.ac-lock #bk-tab{display:none!important}
 .acr h2.ac-h,.acr h3.ac-h3{margin-top:0;color:inherit}
 .acr p{color:inherit}
 .acr button{letter-spacing:normal;text-transform:none}
+/* saved-password autofill keeps the panel's own colours */
+.ac-in:-webkit-autofill,.ac-in:-webkit-autofill:hover,.ac-in:-webkit-autofill:focus{-webkit-text-fill-color:var(--ac-ink);caret-color:var(--ac-ink);-webkit-box-shadow:0 0 0 1000px var(--ac-bg) inset;box-shadow:0 0 0 1000px var(--ac-bg) inset;transition:background-color 99999s ease 0s}
