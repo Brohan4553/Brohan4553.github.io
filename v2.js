@@ -7,7 +7,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)'), small = matchMedia(
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), by = id => WORK.find(w => w.id === id), N = WORK.length;
 const NW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'][N] || String(N), NWc = NW[0].toUpperCase() + NW.slice(1);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const RV = { 'vr-web-over': 2, 'vr-web-pol': 2, 'vr-web-audit': 2, 'vr-m-over': 2 }, src = n => `img/${n}.webp${RV[n] ? '?v=' + RV[n] : ''}`, dims = n => SIZE[n] ? `width="${SIZE[n][0]}" height="${SIZE[n][1]}"` : '';
+const RV = { 'vr-web-over': 2, 'vr-web-pol': 2, 'vr-web-audit': 2, 'vr-m-over': 2, 'eb-web-home': 2, 'eb-web-coin': 2, 'eb-web-earn': 2, 'eb-web-swap': 2, 'eb-m-home': 2, 'eb-m-coin': 2, 'eb-m-earn': 2, 'eb-m-swap': 2 }, src = n => `img/${n}.webp${RV[n] ? '?v=' + RV[n] : ''}`, dims = n => SIZE[n] ? `width="${SIZE[n][0]}" height="${SIZE[n][1]}"` : '';
 const mob = n => /-m\d|-m-|^p-/.test(n);
 const im = (n, alt = '', x = 'loading="lazy"') => `<img src="${src(n)}" alt="${esc(alt)}" ${dims(n)} decoding="async" ${x}>`;
 const cur = (el, on, v = 'true') => on ? el.setAttribute('aria-current', v) : el.removeAttribute('aria-current');

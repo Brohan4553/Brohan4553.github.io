@@ -81,3 +81,44 @@
   const rank = id => { const i = BEST.indexOf(id); return i < 0 ? 999 : i };
   WORK.sort((a, b) => rank(a.id) - rank(b.id));
 }
+
+// Step-by-step phone journeys for the five case studies that had none (2 Jan).
+Object.assign(SIZE, Object.fromEntries(['vr-m-flag', 'vr-m-sig', 'vr-m-dec', 'vr-m-aud', 'fs-m-set', 'fs-m-person', 'fs-m-fix', 'ms-m-themes', 'ms-m-hist', 'ms-m-docs', 'eb-m-earnok', 'or-m-scent', 'or-m-track'].map(n => [n, [780, 1688]])));
+Object.assign(MORE.journ, {
+  verity: [['Flagged, to decided', 'One risky application, from the top of the queue to a decision that is written down.', [
+    ['vr-m-over', 'What needs a person first', 'The overview opens on the riskiest waiting case and the reason it was flagged.'],
+    ['vr-m-queue', 'The queue, highest risk first', 'Each row shows the score, how long the person has waited and which checks failed.'],
+    ['vr-m-flag', 'The field that does not match', 'Tapping the date of birth puts the printed date next to the typed one, with the reason in one sentence.'],
+    ['vr-m-sig', 'Where the score came from', 'Every signal adds points, biggest first, so the reviewer can tell a typo from a pattern.'],
+    ['vr-m-compare', 'Typed, read and the back of the card', 'Three sources side by side. The back of the card settles what the front could not.'],
+    ['vr-m-dec', 'A reason before rejecting', 'Reject asks for the reason the applicant will see, and an optional note for the team.'],
+    ['vr-m-aud', 'Written down, for good', 'The audit log groups every decision by day. Entries cannot be edited.']]]],
+  flowstate: [['Broken, to fixed', 'A marketer starts the day with messages that did not send, and ends it with a journey that works.', [
+    ['fs-m-home', 'What needs fixing today', 'Problems come first: a disconnected channel, customers who got nothing, a journey that cannot publish.'],
+    ['fs-m-set', 'The cause, in settings', 'SMS was disconnected at 07:30. Connect sits next to it, with quiet hours and the message limit below.'],
+    ['fs-m-fix', 'Why it will not publish', 'Each unfinished step carries a warning, and empty branches say so, so the six problems are easy to find.'],
+    ['fs-m-person', 'One real customer to test with', 'Lena’s cart and the channels she can be reached on, before anything is sent.'],
+    ['fs-m-sheet', 'A test on the real clock', 'The test runs on real time and quiet hours, and ends on Lena’s lock screen.'],
+    ['fs-m-runs', 'Who went through', 'Everyone who entered since Tuesday, where each person is now and where they stopped.']]]],
+  mindspace: [['Question, to sourced answer', 'A product team asks why riders cancel, and gets an answer they can check line by line.', [
+    ['ms-m-src', 'Choose what the space can read', 'Interviews, tickets and notes are switched on per space, so answers only use what the team allows.'],
+    ['ms-m-new', 'Ask, or pick a question', 'Suggested questions come from what the sources cover.'],
+    ['ms-m-ask', 'Every sentence has its sources', 'Each sentence carries the numbers of the passages it came from.'],
+    ['ms-m-sheet', 'A number opens its passage', 'The passage opens highlighted, with who said it and when.'],
+    ['ms-m-themes', 'The same point, from different people', 'Themes group passages that agree, each with the person it came from.'],
+    ['ms-m-docs', 'From answer to document', 'A brief, release notes or a research summary, started from a template.'],
+    ['ms-m-hist', 'Back to any question', 'Pinned and recent questions, searchable by title.']]]],
+  ebb: [['Idle coins, to earning', 'Rosa has coins doing nothing. She checks what earning would bring, starts, then swaps some Solana.', [
+    ['eb-m-home', 'Everything in one number', 'The total, the change since yesterday, and a warning about an old swap site that can still spend her coins.'],
+    ['eb-m-coin', 'One coin, in plain words', 'Solana over the month, how much she holds and how much is already earning.'],
+    ['eb-m-earn', 'What a year could bring', 'The slider shows about £10.36 a year at today’s price, with what could go wrong beside it.'],
+    ['eb-m-earnok', 'Earning, and still hers', 'Lend USD Coin now shows 320 USDC earning. She can take it out any time.'],
+    ['eb-m-swap', 'A swap, with the fee first', '2 SOL gives about 357 USDC. The rate, the fee and how far the price may move are shown before the button.'],
+    ['eb-m-safe', 'Safety and recovery', 'Four steps to being able to get back in, one already done.']]]],
+  orvane: [['Chosen, to refilled', 'From not knowing which scent to wear, to a refill that arrives before the bottle runs out.', [
+    ['or-m2', 'Which one is yours?', 'Two sliders, fresh to warm and quiet to strong, narrow eleven perfumes to one.'],
+    ['or-m4', 'Not sure yet?', 'Six 2 ml sprays to try at home. The $28 comes off the first bottle.'],
+    ['or-m1', 'One perfume, one object', 'Basalt in its own stone bottle, with the size or a refill picked before Add to cart.'],
+    ['or-m-track', 'Where the order is', 'After signing in with an emailed code, the order shows each step and a Buy again beside every bottle.'],
+    ['or-m-scent', 'When it will run out', 'From the bottle size and two sprays a day, the account says when it will run out and can send one reminder a week before.']]]]
+});

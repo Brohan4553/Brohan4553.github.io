@@ -100,7 +100,7 @@ const V = {
       <div class="cgrid">
         <div class="gl pnl"><span class="lab">You hold</span><b class="mid">${units(hold(c.id), c.id)}</b><p class="fine">${gbp(hold(c.id) * c.price)}${staked(c.id) ? `, plus ${units(staked(c.id), c.id)} earning` : ''}</p>
           <div class="qa"><a class="bt pri" href="#send" data-pre="${c.id}">${ic('out', 'i sm')}Send</a><a class="bt" href="#recv/${c.id}">${ic('in', 'i sm')}Receive</a><a class="bt" href="#swap" data-swfrom="${c.id}">${ic('swap', 'i sm')}Swap</a></div></div>
-        <div class="gl pnl"><span class="lab">In plain words</span><p class="ab">${esc(c.about)}</p><p class="fine">Networks: ${c.nets.map(netName).join(', ')}.</p>${earn ? `<a class="lk" href="#earn" style="margin-top:10px;display:inline-flex">${esc(earn.name)}, sample ${earn.rate}% a year ${ic('chev', 'i sm')}</a>` : ''}</div>
+        <div class="gl pnl"><span class="lab">In plain words</span><p class="ab">${esc(c.about)}</p><p class="fine">Networks: ${c.nets.map(netName).join(', ')}.</p>${earn ? `<a class="lk" href="#earn" style="margin-top:10px;display:inline-flex">${esc(earn.name)}, ${earn.rate}% a year ${ic('chev', 'i sm')}</a>` : ''}</div>
       </div>
       <div class="gl pnl"><div class="hd"><h2>${c.name} activity</h2></div>${mine.length ? `<ul class="list">${mine.map(actRow).join('')}</ul>` : '<p class="fine">Nothing yet.</p>'}</div>
     </section>`;
@@ -286,7 +286,7 @@ const quote = f => {
   const gv = u * A1.price, fee = gv * .006, out = (gv - fee) / B.price;
   return { ok: true, u, gv, fee, out, rate: A1.price / B.price };
 };
-const quoteDl = (f, q) => q.ok ? `<div><dt>Rate</dt><dd>1 ${coin(f.from).sym} = ${q.rate.toLocaleString('en-GB', { maximumFractionDigits: coin(f.to).dp })} ${coin(f.to).sym}</dd></div><div><dt>Ebb’s fee, 0.6%</dt><dd>${gbp(q.fee)}</dd></div><div><dt>Price may move by</dt><dd>Up to 0.5% before it lands</dd></div>` : `<div><dt>Rate</dt><dd>1 ${coin(f.from).sym} = ${(coin(f.from).price / coin(f.to).price).toLocaleString('en-GB', { maximumFractionDigits: coin(f.to).dp })} ${coin(f.to).sym}</dd></div><div><dt>Ebb’s fee</dt><dd>0.6%, sample</dd></div>`;
+const quoteDl = (f, q) => q.ok ? `<div><dt>Rate</dt><dd>1 ${coin(f.from).sym} = ${q.rate.toLocaleString('en-GB', { maximumFractionDigits: coin(f.to).dp })} ${coin(f.to).sym}</dd></div><div><dt>Ebb’s fee, 0.6%</dt><dd>${gbp(q.fee)}</dd></div><div><dt>Price may move by</dt><dd>Up to 0.5% before it lands</dd></div>` : `<div><dt>Rate</dt><dd>1 ${coin(f.from).sym} = ${(coin(f.from).price / coin(f.to).price).toLocaleString('en-GB', { maximumFractionDigits: coin(f.to).dp })} ${coin(f.to).sym}</dd></div><div><dt>Ebb’s fee</dt><dd>0.6%</dd></div>`;
 const myAddr = n => NETS[n].pre + '-' + ({ btc: 'R0SA-7HQE-K2LM-WB4T-9DNC', eth: 'R0SA-PX3V-6TQA-MN8E-2KWY', sol: 'R0SA-ZE5G-H7DQ-41PB-XC9M' })[n];
 const codeCells = a => { const r = rng([...a].reduce((s, ch) => s * 31 + ch.charCodeAt(0) | 0, 7)), N = 21, out = []; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const cx = x - 10, cy = y - 10, d = Math.hypot(cx, cy); if (d > 10.4) continue; if (Math.abs(cx) < 4 && Math.abs(cy) < 2) continue; if (r() < .52) out.push(`<i style="--x:${x};--y:${y};--d:${(Math.atan2(cy, cx) + Math.PI + d * .9).toFixed(2)}"></i>`); } return out.join(''); };
 const SAFE = [
